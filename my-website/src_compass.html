@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) - الرابط الصحيح والدالة الصحيحة -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C9MHEHK6SR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C9MHEHK6SR');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>البوصلة - مركز الطحان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-1:#050a18;
+  --bg-2:#0c1730;
+  --bg-3:#13275a;
+  --ink:#ffffff;
+  --ink-dim:rgba(255,255,255,.62);
+  --ink-faint:rgba(255,255,255,.36);
+  --glass:rgba(255,255,255,.05);
+  --glass-border:rgba(255,255,255,.09);
+  --grad-a:#0EA5E9;
+  --grad-b:#6366F1;
+  --grad-c:#FFB800;
+  --grad-main:linear-gradient(120deg,var(--grad-a) 0%,var(--grad-b) 55%,var(--grad-c) 100%);
+  --c-tech:#0EA5E9;
+  --c-medical:#34D399;
+  --c-humanities:#818CF8;
+  --c-art:#FB7185;
+  --c-business:#FFB800;
+  --accent-cta:#FFB800;
+  --radius-xl:32px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Rubik','Segoe UI',Tahoma,sans-serif;-webkit-tap-highlight-color:transparent;}
+h1,.display{font-family:'Cairo','Rubik',sans-serif;}
+
+body{
+  background:
+    radial-gradient(circle at 15% 0%, rgba(14,165,233,.35), transparent 45%),
+    radial-gradient(circle at 100% 20%, rgba(99,102,241,.28), transparent 40%),
+    radial-gradient(circle at 20% 100%, rgba(255,184,0,.16), transparent 45%),
+    linear-gradient(160deg,var(--bg-1) 0%,var(--bg-2) 55%,var(--bg-3) 100%);
+  min-height:100vh;
+  display:flex;justify-content:center;align-items:center;
+  padding:16px;
+}
+
+.container{
+  max-width:500px;width:100%;
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--glass-border);
+  border-radius:40px;
+  box-shadow:0 30px 70px rgba(0,0,0,.55), 0 0 90px rgba(99,102,241,.16);
+  padding:22px 20px 18px;
+  position:relative;
+  overflow:hidden;
+}
+.container::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.06), transparent 30%);
+}
+
+/* هيدر */
+.header-brand{text-align:center;padding-bottom:14px;border-bottom:1px solid var(--glass-border);margin-bottom:14px;position:relative;z-index:1;}
+
+/* ====== الشعار بجانب الاسم ====== */
+.brand-name{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Cairo';font-size:19px;font-weight:800;color:var(--ink);}
+.brand-name .logo-img{height:40px;width:auto;border-radius:8px;object-fit:contain;}
+.brand-name .highlight{background:var(--grad-main);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+/* ====== نهاية الشعار بجانب الاسم ====== */
+
+.header-brand .brand-contact{font-size:13px;color:var(--ink-dim);margin-top:8px;direction:ltr;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.header-brand .brand-contact .phone-row{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:nowrap;}
+.header-brand .brand-contact .phone-row .phone-icon{font-size:18px;color:var(--grad-c);margin-left:4px;}
+.header-brand .brand-contact .phone{font-weight:700;color:#FFB800;white-space:nowrap;}
+.header-brand .brand-contact .wa-link{display:inline-flex;align-items:center;gap:6px;background:rgba(37,211,102,.12);padding:4px 14px 4px 16px;border-radius:30px;border:1px solid rgba(37,211,102,.25);text-decoration:none;transition:all .2s ease;}
+.header-brand .brand-contact .wa-link:hover{background:rgba(37,211,102,.2);border-color:rgba(37,211,102,.5);}
+.header-brand .brand-contact .wa-link .wa-icon{font-size:18px;color:#25D366;}
+.header-brand .brand-contact .wa-link .wa-text{color:#25D366;font-weight:700;}
+
+/* شريط التقدم */
+.progress-wrap{display:none;align-items:center;gap:10px;margin-bottom:18px;position:relative;z-index:1;}
+.progress-wrap.show{display:flex;}
+.progress-track{flex:1;height:10px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden;}
+.progress-fill{
+  position:relative;
+  height:100%;border-radius:20px;
+  background:linear-gradient(90deg,#0EA5E9,#6366F1,#FFB800,#FB7185,#0EA5E9);
+  background-size:300% 100%;
+  width:0%;
+  transition:width .5s cubic-bezier(.34,1.56,.64,1);
+  animation:flowGradient 1.4s linear infinite;
+  box-shadow:0 0 14px rgba(255,184,0,.75), 0 0 4px rgba(251,113,133,.6);
+  overflow:hidden;
+}
+.progress-fill::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(100deg, transparent 20%, rgba(255,255,255,.85) 50%, transparent 80%);
+  background-size:60% 100%;
+  animation:shimmerSweep 1.1s ease-in-out infinite;
+  mix-blend-mode:overlay;
+}
+@keyframes flowGradient{
+  0%{background-position:0% 50%;}
+  100%{background-position:100% 50%;}
+}
+@keyframes shimmerSweep{
+  0%{background-position:-100% 0;}
+  100%{background-position:200% 0;}
+}
+.progress-label{font-size:12px;font-weight:700;color:var(--ink-dim);white-space:nowrap;min-width:64px;text-align:left;direction:ltr;}
+
+/* فوتر (معدل) */
+.footer-copyright{text-align:center;font-size:11px;color:var(--ink-faint);border-top:1px solid var(--glass-border);padding-top:14px;margin-top:18px;line-height:1.8;position:relative;z-index:1;}
+.footer-copyright strong{color:rgba(255,255,255,.55);}
+
+/* صفحات */
+.page{display:none;animation:fadeSlide .5s cubic-bezier(.23,1,.32,1);position:relative;z-index:1;}
+.page.active{display:block;}
+@keyframes fadeSlide{0%{opacity:0;transform:translateY(14px) scale(.98);}100%{opacity:1;transform:translateY(0) scale(1);}}
+
+h1{font-size:26px;font-weight:900;color:var(--ink);margin-bottom:6px;letter-spacing:-.5px;}
+.subhead{font-size:15px;color:var(--ink-dim);margin-bottom:22px;line-height:1.6;}
+
+.question-number{display:inline-block;background:var(--grad-main);color:#050a18;font-size:12px;font-family:'Cairo';font-weight:800;padding:5px 16px;border-radius:40px;margin-bottom:14px;}
+.question-text{font-size:21px;font-weight:800;font-family:'Cairo';color:var(--ink);line-height:1.5;margin-bottom:22px;}
+
+/* خيارات */
+.options-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:8px;}
+.option-btn{
+  background:var(--glass);border:1.5px solid var(--glass-border);border-radius:20px;
+  padding:16px 18px;font-size:16px;font-weight:600;color:var(--ink);text-align:right;
+  cursor:pointer;transition:all .2s ease;display:flex;align-items:center;gap:13px;
+  position:relative;
+}
+.option-btn .emoji{font-size:26px;width:36px;text-align:center;transition:transform .3s;}
+.option-btn .label{flex:1;}
+.option-btn:active{transform:scale(.96);}
+.option-btn:hover{background:rgba(255,255,255,.09);}
+.option-btn[data-category="tech"]:hover,.option-btn[data-category="tech"].selected{border-color:var(--c-tech);}
+.option-btn[data-category="medical"]:hover,.option-btn[data-category="medical"].selected{border-color:var(--c-medical);}
+.option-btn[data-category="humanities"]:hover,.option-btn[data-category="humanities"].selected{border-color:var(--c-humanities);}
+.option-btn[data-category="art"]:hover,.option-btn[data-category="art"].selected{border-color:var(--c-art);}
+.option-btn[data-category="business"]:hover,.option-btn[data-category="business"].selected{border-color:var(--c-business);}
+.option-btn.selected{background:rgba(255,255,255,.1);box-shadow:0 0 0 1px currentColor inset;}
+.option-btn.selected .emoji{transform:scale(1.25) rotate(-6deg);}
+.option-btn.selected::after{content:'✓';position:absolute;left:16px;font-weight:900;color:var(--grad-c);}
+
+/* فرع / نسبة - تنسيق الأزرار الجديدة */
+.branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px;}
+.branch-grid .full-width{grid-column:span 2;}
+.branch-btn{
+  background:var(--glass);border:1.5px solid var(--glass-border);border-radius:20px;
+  padding:17px 16px;font-size:15px;font-weight:700;color:var(--ink);text-align:center;
+  cursor:pointer;transition:all .2s ease;display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.branch-btn .emoji{font-size:22px;flex-shrink:0;}
+.branch-btn:active{transform:scale(.96);}
+.branch-btn:hover{background:rgba(255,255,255,.1);border-color:var(--grad-a);}
+
+.score-grid{display:flex;flex-direction:column;gap:10px;margin:14px 0 8px;}
+.score-btn{
+  background:var(--glass);border:1.5px solid var(--glass-border);border-radius:20px;
+  padding:17px 20px;font-size:16px;font-weight:700;color:var(--ink);text-align:right;
+  cursor:pointer;transition:all .2s ease;display:flex;align-items:center;gap:13px;
+}
+.score-btn .emoji{font-size:24px;width:34px;text-align:center;}
+.score-btn:active{transform:scale(.96);}
+.score-btn:hover{background:rgba(255,255,255,.1);border-color:var(--grad-a);}
+
+/* البوصلة التفاعلية */
+.compass-hero{display:flex;justify-content:center;margin:6px 0 4px;}
+.compass-svg{filter:drop-shadow(0 8px 24px rgba(99,102,241,.5));}
+.needle{transform-origin:60px 60px;transition:transform 1.4s cubic-bezier(.34,1.56,.64,1);}
+.needle.spin{animation:idleSpin 5s linear infinite;}
+@keyframes idleSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+/* إيموجي نتيجة صفحة النتيجة */
+.result-emoji-badge{
+  width:92px;height:92px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%, rgba(255,184,0,.28), rgba(255,255,255,.05) 70%);
+  border:2px solid rgba(255,184,0,.45);
+  box-shadow:0 8px 26px rgba(255,184,0,.4), inset 0 0 18px rgba(255,255,255,.06);
+  animation:emojiPop .6s cubic-bezier(.34,1.56,.64,1), emojiFloat 2.6s ease-in-out .6s infinite;
+}
+.result-emoji{font-size:44px;line-height:1;}
+@keyframes emojiPop{0%{transform:scale(0) rotate(-25deg);opacity:0;}70%{transform:scale(1.15) rotate(8deg);opacity:1;}100%{transform:scale(1) rotate(0deg);}}
+@keyframes emojiFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+/* نتيجة */
+.result-card{background:rgba(255,255,255,.045);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:28px;padding:22px 18px;margin:6px 0 14px;}
+.result-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Cairo';background:var(--grad-main);color:#050a18;font-size:13px;font-weight:800;padding:6px 16px;border-radius:40px;margin-bottom:14px;}
+.result-headline{font-family:'Cairo';font-size:20px;font-weight:900;color:var(--ink);margin-bottom:14px;line-height:1.4;}
+.specializations{font-size:16px;font-weight:600;color:var(--ink);margin:10px 0 8px;line-height:1.6;}
+.spec-item{background:rgba(255,255,255,.045);padding:14px 16px;border-radius:16px;display:block;margin-bottom:10px;border-right:4px solid var(--grad-a);transition:.2s;}
+.spec-item:hover{background:rgba(255,255,255,.08);}
+.spec-item strong{font-family:'Cairo';}
+.spec-item .uni{font-weight:400;font-size:13px;color:var(--ink-dim);display:block;margin-top:5px;line-height:1.6;}
+.note{font-size:13px;color:var(--ink-faint);line-height:1.7;margin-top:12px;padding-top:12px;border-top:1px solid var(--glass-border);}
+.motivation{font-size:15px;font-weight:500;color:var(--ink);margin-top:16px;padding:16px 18px;background:rgba(14,165,233,.14);border-radius:16px;border-right:4px solid var(--grad-b);}
+.motivation .highlight{background:var(--grad-main);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:800;}
+
+/* أزرار رئيسية */
+.btn-restart,.btn-share{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--glass);color:var(--ink);font-size:16px;font-weight:700;padding:15px 28px;border-radius:40px;border:1.5px solid var(--glass-border);cursor:pointer;margin-top:10px;width:100%;transition:all .2s ease;}
+.btn-restart:active,.btn-share:active{transform:scale(.96);}
+.btn-restart:hover,.btn-share:hover{background:rgba(255,255,255,.1);border-color:var(--grad-a);}
+
+.btn-whatsapp{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;background:linear-gradient(120deg,#25D366,#1fa855);color:#08210f;font-family:'Cairo';font-size:16.5px;font-weight:900;padding:16px 24px;border-radius:40px;border:none;cursor:pointer;margin-top:14px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(37,211,102,.35);transition:all .2s ease;}
+.btn-whatsapp:active{transform:scale(.96);}
+.btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(37,211,102,.5);}
+
+/* زر القناة */
+.btn-channel{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08);color:var(--ink);font-size:15px;font-weight:700;padding:14px 20px;border-radius:40px;cursor:pointer;margin-top:8px;width:100%;text-align:center;transition:all .2s ease;}
+.btn-channel:active{transform:scale(.96);}
+.btn-channel:hover{background:rgba(255,255,255,.08);border-color:var(--grad-a);}
+.btn-channel .ch-icon{font-size:18px;}
+
+/* الزر: لمعرفة التخصصات حسب معدلك */
+.btn-direct{display:block;text-align:center;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08);border-radius:40px;color:var(--ink);font-family:'Cairo';font-size:16px;font-weight:700;padding:16px 24px;cursor:pointer;margin-top:12px;width:100%;transition:all .2s ease;text-decoration:none;}
+.btn-direct:active{transform:scale(.96);}
+.btn-direct:hover{background:rgba(255,255,255,.08);border-color:var(--grad-a);}
+
+.btn-start{display:block;font-family:'Cairo';background:var(--accent-cta);color:#050a18;font-size:19px;font-weight:900;padding:19px 30px;border-radius:40px;border:none;cursor:pointer;margin-top:10px;width:100%;text-align:center;box-shadow:0 10px 34px rgba(255,184,0,.40);transition:all .2s ease;}
+.btn-start:active{transform:scale(.96);}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 14px 42px rgba(255,184,0,.55);}
+
+.text-muted{color:var(--ink-faint);font-size:13px;}
+
+/* كونفيتي */
+.confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50;}
+.confetti-piece{position:absolute;top:-10%;font-size:22px;animation:confettiFall linear forwards;}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  100%{transform:translateY(115vh) rotate(540deg);opacity:0;}
+}
+
+@media (max-width:420px){
+  .container{padding:18px 15px 15px;border-radius:30px;}
+  h1{font-size:22px;}
+  .question-text{font-size:18px;}
+  .option-btn{font-size:14.5px;padding:14px 15px;}
+  .branch-btn{font-size:14px;padding:14px 12px;}
+  .branch-btn .emoji{font-size:18px;}
+  .score-btn{font-size:15px;padding:15px 16px;}
+  .header-brand .brand-name{font-size:17px;}
+  .header-brand .brand-contact{font-size:11px;gap:6px;}
+  .header-brand .brand-contact .phone-row{gap:10px;}
+}
+</style>
+</head>
+<body>
+<div class="container" id="app">
+
+  <div class="header-brand">
+    <!-- ====== الشعار بجانب الاسم ====== -->
+    <div class="brand-name">
+      <img src="logo.png" alt="شعار مركز الطحان" class="logo-img">
+      <span class="highlight">مركز الطحان</span> للخدمات الطلابية
+    </div>
+    <!-- ====== نهاية الشعار بجانب الاسم ====== -->
+    
+    <div class="brand-contact">
+      <div class="phone-row">
+        <span><span class="phone-icon">📞</span> <span class="phone">0947627404</span></span>
+        <span><span class="phone-icon">📞</span> <span class="phone">0999278956</span></span>
+      </div>
+      <a href="https://wa.me/963999278956?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D9%84%D9%8A" target="_blank" class="wa-link">
+        <span class="wa-icon">💬</span>
+        <span class="wa-text">واتساب</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">0 / 8</div>
+  </div>
+
+  <!-- صفحة البداية -->
+  <div class="page active" id="page-start">
+    <div style="text-align:center;padding:4px 0 8px;">
+      <div class="compass-hero">
+        <svg class="compass-svg" width="110" height="110" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0EA5E9"/>
+              <stop offset="55%" stop-color="#6366F1"/>
+              <stop offset="100%" stop-color="#FFB800"/>
+            </linearGradient>
+            <linearGradient id="needleGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFB800"/>
+              <stop offset="100%" stop-color="#6366F1"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.04)" stroke="url(#ringGrad)" stroke-width="4"/>
+          <text x="60" y="17" fill="rgba(255,255,255,.5)" font-size="9" font-weight="700" text-anchor="middle">N</text>
+          <text x="60" y="110" fill="rgba(255,255,255,.5)" font-size="9" font-weight="700" text-anchor="middle">S</text>
+          <text x="9" y="64" fill="rgba(255,255,255,.5)" font-size="9" font-weight="700" text-anchor="middle">W</text>
+          <text x="111" y="64" fill="rgba(255,255,255,.5)" font-size="9" font-weight="700" text-anchor="middle">E</text>
+          <g class="needle spin" id="start-needle">
+            <polygon points="60,16 67,60 60,104 53,60" fill="url(#needleGrad)"/>
+            <circle cx="60" cy="60" r="6" fill="#050a18" stroke="#fff" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <h1>البوصلة</h1>
+      <p class="subhead" style="font-size:17px;font-weight:700;color:#fff;font-family:'Cairo';">جهز حالك عالتخصص المناسب 🔥</p>
+      <p class="subhead" style="font-size:14.5px;color:var(--ink-dim);margin-bottom:22px;">
+        نتائجك عالأبواب ومحتار 🤔<br>
+        جاوب ٦ أسئلة سريعة، وخلّي البوصلة توجّهك.
+      </p>
+      <button class="btn-start" onclick="startTest()">🚀 يلا نبدأ</button>
+      <p style="font-size:12.5px;color:var(--ink-faint);margin-top:14px;">⏱️ ٣ دقائق · صفر تعقيد · صفر التزام</p>
+    </div>
+  </div>
+
+  <!-- الأسئلة 1-6 -->
+  <div class="page" id="page-q1">
+    <div class="question-number">السؤال ١ من ٦</div>
+    <div class="question-text">بأي نشاط بتحس إنّو الوقت بطير وانت عم تعمله؟</div>
+    <div class="options-grid">
+      <button class="option-btn" data-category="tech" onclick="selectOption(this,'tech')"><span class="emoji">⚙️</span><span class="label">أحل ألغاز، أفكّك أشياء، أحلل مشكلات</span></button>
+      <button class="option-btn" data-category="medical" onclick="selectOption(this,'medical')"><span class="emoji">🫂</span><span class="label">أساعد حدا، أشرح فكرة، نصائح صحية</span></button>
+      <button class="option-btn" data-category="humanities" onclick="selectOption(this,'humanities')"><span class="emoji">✍️</span><span class="label">أكتب، أناقش، أقرأ تاريخ ولغات</span></button>
+      <button class="option-btn" data-category="art" onclick="selectOption(this,'art')"><span class="emoji">🎨</span><span class="label">أرسم، أصفّف، أعزف، أشغال يدوية</span></button>
+      <button class="option-btn" data-category="business" onclick="selectOption(this,'business')"><span class="emoji">📊</span><span class="label">أحسب، أخطّط مالي، أبرمج</span></button>
+    </div>
+    <p class="text-muted" style="margin-top:12px;">👇 اختار الخيار الأقرب لك</p>
+  </div>
+
+  <div class="page" id="page-q2">
+    <div class="question-number">السؤال ٢ من ٦</div>
+    <div class="question-text">بغض النظر عن العلامات، شو كانت مادتك المفضلة بالمدرسة؟</div>
+    <div class="options-grid">
+      <button class="option-btn" data-category="tech" onclick="selectOption(this,'tech')"><span class="emoji">📐</span><span class="label">الرياضيات والفيزياء</span></button>
+      <button class="option-btn" data-category="medical" onclick="selectOption(this,'medical')"><span class="emoji">🧬</span><span class="label">العلوم (أحياء، كيمياء)</span></button>
+      <button class="option-btn" data-category="humanities" onclick="selectOption(this,'humanities')"><span class="emoji">📖</span><span class="label">اللغات، الفلسفة، التاريخ</span></button>
+      <button class="option-btn" data-category="art" onclick="selectOption(this,'art')"><span class="emoji">🖌️</span><span class="label">الرسم، التربية الفنية</span></button>
+      <button class="option-btn" data-category="business" onclick="selectOption(this,'business')"><span class="emoji">💼</span><span class="label">التجاري، المحاسبة، المعلوماتية</span></button>
+    </div>
+    <p class="text-muted" style="margin-top:12px;">👇 اختار الخيار الأقرب لك</p>
+  </div>
+
+  <div class="page" id="page-q3">
+    <div class="question-number">السؤال ٣ من ٦</div>
+    <div class="question-text">تخيل حالك بعد ١٠ سنين، وين بتحب تكون قاعد؟</div>
+    <div class="options-grid">
+      <button class="option-btn" data-category="medical" onclick="selectOption(this,'medical')"><span class="emoji">🏥</span><span class="label">بمختبر أو مستشفى</span></button>
+      <button class="option-btn" data-category="tech" onclick="selectOption(this,'tech')"><span class="emoji">🏗️</span><span class="label">بمكتب هندسي، ورشة، مصنع</span></button>
+      <button class="option-btn" data-category="tech" onclick="selectOption(this,'tech')"><span class="emoji">💻</span><span class="label">قدام شاشة كمبيوتر (برمجة، تصميم)</span></button>
+      <button class="option-btn" data-category="humanities" onclick="selectOption(this,'humanities')"><span class="emoji">🎤</span><span class="label">باستوديو، محكمة، أو قدام طلاب</span></button>
+      <button class="option-btn" data-category="business" onclick="selectOption(this,'business')"><span class="emoji">🏪</span><span class="label">بمشروعي الخاص (بوتيك، مطعم، شركة)</span></button>
+    </div>
+    <p class="text-muted" style="margin-top:12px;">👇 اختار الخيار الأقرب لك</p>
+  </div>
+
+  <div class="page" id="page-q4">
+    <div class="question-number">السؤال ٤ من ٦</div>
+    <div class="question-text">بأي بيئة شغل بتحس حتكون مرتاح؟</div>
+    <div class="options-grid">
+      <button class="option-btn" data-category="medical" onclick="selectOption(this,'medical')"><span class="emoji">📋</span><span class="label">منظمة وقوانين واضحة (مستشفى، مختبر)</span></button>
+      <button class="option-btn" data-category="business" onclick="selectOption(this,'business')"><span class="emoji">🌀</span><span class="label">مليانة حركة ومفاجآت (سياحة، طوارئ)</span></button>
+      <button class="option-btn" data-category="art" onclick="selectOption(this,'art')"><span class="emoji">✨</span><span class="label">حرة وإبداعية بلا روتين (استوديو، مسرح)</span></button>
+      <button class="option-btn" data-category="tech" onclick="selectOption(this,'tech')"><span class="emoji">🌿</span><span class="label">عملية بالهوا الطلق (بناء، مزرعة)</span></button>
+    </div>
+    <p class="text-muted" style="margin-top:12px;">👇 اختار الخيار الأقرب لك</p>
+  </div>
+
+  <div class="page" id="page-q5">
+    <div class="question-number">السؤال ٥ من ٦</div>
+    <div class="question-text">بالمشاريع الجماعية، شو دورك المفضل؟</div>
+    <div class="options-grid">
+      <button class="option-btn" data-category="business" onclick="selectOption(this,'business')"><span class="emoji">👑</span><span class="label">قائد: أنظم وأوزع المهام</span></button>
+      <button class="option-btn" data-category="tech" onclick="selectOption(this,'tech')"><span class="emoji">🔧</span><span class="label">منفذ صامت: أخلص شغلي بدقة</span></button>
+      <button class="option-btn" data-category="art" onclick="selectOption(this,'art')"><span class="emoji">💡</span><span class="label">مبدع: أطرح أفكار جديدة</span></button>
+      <button class="option-btn" data-category="humanities" onclick="selectOption(this,'humanities')"><span class="emoji">🤝</span><span class="label">مفاوض: أتواصل مع الناس وأعرض العمل</span></button>
+    </div>
+    <p class="text-muted" style="margin-top:12px;">👇 اختار الخيار الأقرب لك</p>
+  </div>
+
+  <div class="page" id="page-q6">
+    <div class="question-number">السؤال ٦ من ٦</div>
+    <div class="question-text">لو عندك مشروعك الخاص، شو بيكون؟</div>
+    <div class="options-grid">
+      <button class="option-btn" data-category="art" onclick="selectOption(this,'art')"><span class="emoji">👗</span><span class="label">بوتيك أزياء وخياطة</span></button>
+      <button class="option-btn" data-category="tech" onclick="selectOption(this,'tech')"><span class="emoji">🔩</span><span class="label">محل صيانة أو إلكترونيات</span></button>
+      <button class="option-btn" data-category="tech" onclick="selectOption(this,'tech')"><span class="emoji">🌱</span><span class="label">مشتل زراعي أو حديقة</span></button>
+      <button class="option-btn" data-category="business" onclick="selectOption(this,'business')"><span class="emoji">📱</span><span class="label">شركة برمجة أو تطبيقات</span></button>
+      <button class="option-btn" data-category="business" onclick="selectOption(this,'business')"><span class="emoji">🍽️</span><span class="label">مطعم أو حلويات</span></button>
+    </div>
+    <p class="text-muted" style="margin-top:12px;">👇 اختار الخيار الأقرب لك</p>
+  </div>
+
+  <!-- اختيار الفرع (أزرار منفصلة) -->
+  <div class="page" id="page-branch">
+    <div style="text-align:center;margin-bottom:10px;"><span style="font-size:44px;">🎯</span></div>
+    <h1 style="font-size:22px;text-align:center;">هلق جينا للجد</h1>
+    <p class="subhead" style="text-align:center;font-size:15px;">عشان نضبط النتيجة مع واقعك، اختر نوع شهادتك:</p>
+    <div class="branch-grid">
+      <button class="branch-btn" onclick="selectBranch('scientific')"><span class="emoji">🔬</span><span class="label">علمي</span></button>
+      <button class="branch-btn" onclick="selectBranch('literary')"><span class="emoji">📚</span><span class="label">أدبي</span></button>
+      <button class="branch-btn" onclick="selectBranch('religious')"><span class="emoji">🕌</span><span class="label">شرعية</span></button>
+      <button class="branch-btn" onclick="selectBranch('industrial')"><span class="emoji">🏭</span><span class="label">صناعي</span></button>
+      <button class="branch-btn" onclick="selectBranch('commercial')"><span class="emoji">💼</span><span class="label">تجاري</span></button>
+      <button class="branch-btn" onclick="selectBranch('artistic')"><span class="emoji">🎨</span><span class="label">فنون</span></button>
+      <button class="branch-btn" onclick="selectBranch('hospitality')"><span class="emoji">🏨</span><span class="label">فندقية</span></button>
+    </div>
+  </div>
+
+  <!-- اختيار النسبة المئوية -->
+  <div class="page" id="page-score">
+    <div style="text-align:center;margin-bottom:10px;"><span style="font-size:44px;">📊</span></div>
+    <h1 style="font-size:22px;text-align:center;">نسبتك المئوية (%)؟</h1>
+    <p class="subhead" style="text-align:center;font-size:14.5px;">اختر الشريحة المناسبة لنسبتك</p>
+    <div class="score-grid" id="score-options"></div>
+  </div>
+
+  <!-- صفحة النتيجة -->
+  <div class="page" id="page-result">
+    <div class="compass-hero" id="result-compass-hero">
+      <div class="result-emoji-badge">
+        <span class="result-emoji" id="result-emoji">🧭</span>
+      </div>
+    </div>
+    <h1 id="result-title" style="font-size:22px;text-align:center;">ها هي بوصلتك 🚀</h1>
+    <p class="subhead" id="result-subhead" style="text-align:center;font-size:14.5px;">بناءً على ميولك ونسبتك، هذه التخصصات بتناسبك:</p>
+    <div class="result-card" id="result-content"></div>
+    <a class="btn-whatsapp" id="whatsapp-cta" href="#" target="_blank">📞 استشارة مجانية على واتساب</a>
+    
+    <button class="btn-direct" onclick="startDirectMode()">🎯 لمعرفة التخصصات حسب معدلك</button>
+    
+    <a class="btn-channel" href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank">
+      <span class="ch-icon">📢</span> لمتابعة المنح الدراسية المجانية
+    </a>
+    <a class="btn-channel" href="https://whatsapp.com/channel/0029Vb8MZUwBKfhvMzgUyV0p" target="_blank">
+      <span class="ch-icon">📰</span> لمتابعة كل مايخص مفاضلة 2026
+    </a>
+    
+    <button class="btn-share" onclick="shareResult()">📤 انسخ نتيجتي</button>
+    <button class="btn-restart" onclick="restartTest()">🔄 ابدأ من جديد</button>
+  </div>
+
+  <!-- تذييل معدل -->
+  <div class="footer-copyright">
+    <strong>جميع الحقوق محفوظة © 2026</strong>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// قاعدة البيانات: التخصصات والجامعات حسب (الميول, الفرع, النسبة)
+// تم إضافة البيانات للفروع الجديدة: صناعي، تجاري، فنون، فندقية
+// ============================================================
+
+const DATABASE = {
+    // ============= الفرع العلمي =============
+    scientific: {
+        tech: {
+            '50-55': [
+                { spec: 'هندسة مدنية', unis: ['جامعة الشام الخاصة (ريف دمشق - التل)', 'جامعة المنارة', 'جامعة انطاكية السورية'], type: 'خاص', min: '50%' },
+                { spec: 'هندسة معلوماتية', unis: ['جامعة قرطبة الخاصة', 'جامعة الاتحاد الخاصة', 'الجامعة العربية الدولية'], type: 'خاص', min: '50%' },
+                { spec: 'معهد تقاني حاسوب', unis: ['المعهد التقاني للحاسوب - دمشق', 'المعهد التقاني للحاسوب - حلب'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'هندسة مدنية', unis: ['جامعة القلمون الخاصة', 'جامعة الوادي الدولية'], type: 'خاص', min: '55%' },
+                { spec: 'هندسة معلوماتية', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'هندسة اتصالات', unis: ['جامعة اليرموك الخاصة', 'جامعة إيبال الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'هندسة مدنية', unis: ['جامعة الشام الخاصة (حلب - أعزاز)', 'جامعة الرواد للعلوم والتقانة'], type: 'خاص', min: '60%' },
+                { spec: 'هندسة معلوماتية', unis: ['جامعة الرشيد الدولية', 'جامعة قاسيون الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'هندسة ميكاترونكس', unis: ['جامعة القلمون الخاصة', 'جامعة الشمال الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'كلية تطبيقية - تقنيات حاسوب', unis: ['الكلية التطبيقية - دمشق', 'الكلية التطبيقية - حلب'], type: 'حكومي تطبيقي', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'هندسة مدنية', unis: ['الجامعة الوطنية الخاصة', 'جامعة المنارة'], type: 'خاص', min: '65%' },
+                { spec: 'هندسة معلوماتية', unis: ['الجامعة السورية الخاصة', 'جامعة الزيتونة الدولية'], type: 'خاص', min: '65%' },
+                { spec: 'هندسة طبية', unis: ['جامعة الأندلس الخاصة', 'جامعة الشمال الخاصة'], type: 'خاص', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'هندسة مدنية', unis: ['جامعة حمص (حكومي)'], type: 'حكومي عام', min: '70%' },
+                { spec: 'هندسة معلوماتية', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '70%' },
+                { spec: 'هندسة كهربائية', unis: ['جامعة حلب (حكومي)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'هندسة مدنية', unis: ['جامعة اللاذقية (حكومي)', 'جامعة حلب (حكومي)'], type: 'حكومي عام', min: '75%' },
+                { spec: 'هندسة معلوماتية', unis: ['جامعة دمشق (حكومي)', 'جامعة حمص (حكومي)'], type: 'حكومي عام', min: '75%' },
+                { spec: 'هندسة ميكانيك', unis: ['جامعة حلب (حكومي)', 'جامعة اللاذقية (حكومي)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'هندسة مدنية', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '80%' },
+                { spec: 'هندسة معلوماتية', unis: ['جامعة حلب (حكومي)'], type: 'حكومي عام', min: '80%' },
+                { spec: 'هندسة اتصالات', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'هندسة مدنية', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '85%' },
+                { spec: 'هندسة معلوماتية', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '85%' },
+                { spec: 'هندسة ميكاترونكس', unis: ['جامعة حلب (حكومي)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'هندسة مدنية', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '90%' },
+                { spec: 'هندسة معلوماتية', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '90%' },
+                { spec: 'هندسة كهربائية', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'هندسة مدنية', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '95%' },
+                { spec: 'هندسة معلوماتية', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '95%' },
+                { spec: 'هندسة اتصالات', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        medical: {
+            '50-55': [
+                { spec: 'تمريض', unis: ['جامعة الأندلس الخاصة', 'جامعة الحواش الخاصة', 'جامعة الشام الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - دمشق', 'المعهد التقاني الصحي - حلب'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'تمريض', unis: ['الجامعة الدولية للعلوم والنهضة', 'جامعة باشاك شهير'], type: 'خاص', min: '55%' },
+                { spec: 'مختبرات طبية', unis: ['جامعة الشمال الخاصة', 'جامعة ماري الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'تمريض', unis: ['جامعة الأندلس الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'علوم صحية', unis: ['جامعة ماري الخاصة', 'جامعة الشمال الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - حمص', 'المعهد التقاني الصحي - دير الزور'], type: 'معهد', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'تمريض', unis: ['جامعة الأندلس الخاصة (حكومي موازي)'], type: 'موازي', min: '65%' },
+                { spec: 'علوم صحية', unis: ['جامعة الحواش الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'تمريض', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '70%' },
+                { spec: 'مختبرات طبية', unis: ['جامعة حلب (حكومي موازي)'], type: 'موازي', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'تمريض', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' },
+                { spec: 'علوم صحية', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'تمريض', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' },
+                { spec: 'مختبرات طبية', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'صيدلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' },
+                { spec: 'طب أسنان', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'صيدلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' },
+                { spec: 'طب بشري', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'طب بشري', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' },
+                { spec: 'صيدلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        humanities: {
+            '50-55': [
+                { spec: 'إدارة أعمال', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'محاسبة', unis: ['جامعة الاتحاد الخاصة', 'الجامعة العربية الدولية'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة أعمال', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'تسويق', unis: ['الجامعة الدولية الخاصة', 'جامعة إيبال الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة أعمال', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '60%' },
+                { spec: 'محاسبة', unis: ['جامعة قاسيون الخاصة', 'جامعة الشام الخاصة'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' },
+                { spec: 'اقتصاد', unis: ['جامعة حلب (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' },
+                { spec: 'محاسبة', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' },
+                { spec: 'اقتصاد', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' },
+                { spec: 'محاسبة', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' },
+                { spec: 'اقتصاد', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' },
+                { spec: 'محاسبة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' },
+                { spec: 'اقتصاد', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        art: {
+            '50-55': [
+                { spec: 'هندسة معمارية', unis: ['جامعة القلمون الخاصة', 'جامعة الوادي الدولية'], type: 'خاص', min: '50%' },
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'هندسة معمارية', unis: ['جامعة الحواش الخاصة', 'جامعة الجزيرة الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'تصميم داخلي', unis: ['الجامعة الدولية الخاصة', 'جامعة اليرموك الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'هندسة معمارية', unis: ['جامعة الرشيد الدولية', 'جامعة قاسيون الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'تصميم جرافيك', unis: ['جامعة القلمون الخاصة', 'جامعة باشاك شهير'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'هندسة معمارية', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' },
+                { spec: 'فنون جميلة', unis: ['جامعة حلب (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'هندسة معمارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' },
+                { spec: 'فنون جميلة', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'هندسة معمارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' },
+                { spec: 'فنون جميلة', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'هندسة معمارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' },
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'هندسة معمارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' },
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'هندسة معمارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' },
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'هندسة معمارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' },
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        business: {
+            '50-55': [
+                { spec: 'إدارة أعمال', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'محاسبة', unis: ['جامعة الاتحاد الخاصة', 'الجامعة العربية الدولية'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة أعمال', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'تمويل ومصارف', unis: ['الجامعة الدولية الخاصة', 'جامعة إيبال الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة أعمال', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '60%' },
+                { spec: 'محاسبة', unis: ['جامعة قاسيون الخاصة', 'جامعة الشام الخاصة'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' },
+                { spec: 'اقتصاد', unis: ['جامعة حلب (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' },
+                { spec: 'محاسبة', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' },
+                { spec: 'اقتصاد', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' },
+                { spec: 'محاسبة', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' },
+                { spec: 'تمويل ومصارف', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' },
+                { spec: 'اقتصاد', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' },
+                { spec: 'محاسبة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        }
+    },
+    // ============= الفرع الأدبي =============
+    literary: {
+        tech: {
+            '50-55': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'معهد حاسوب', unis: ['المعهد التقاني للحاسوب - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'تسويق رقمي', unis: ['الجامعة الدولية الخاصة', 'جامعة إيبال الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'نظم معلومات إدارية', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '60%' },
+                { spec: 'معهد حاسوب', unis: ['المعهد التقاني للحاسوب - حلب'], type: 'معهد', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        medical: {
+            '50-55': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'معهد صحي', unis: ['المعهد التقاني الصحي - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة الشمال الخاصة', 'جامعة ماري الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'إرشاد نفسي', unis: ['جامعة الشام الخاصة', 'جامعة باشاك شهير'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة الرشيد الدولية', 'جامعة قاسيون الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'معهد صحي', unis: ['المعهد التقاني الصحي - حمص'], type: 'معهد', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        humanities: {
+            '50-55': [
+                { spec: 'حقوق', unis: ['جامعة القلمون الخاصة', 'جامعة الوادي الدولية'], type: 'خاص', min: '50%' },
+                { spec: 'إعلام', unis: ['جامعة قرطبة الخاصة', 'جامعة الاتحاد الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'لغة إنجليزية', unis: ['جامعة الشهباء الخاصة', 'الجامعة العربية الدولية'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'حقوق', unis: ['جامعة الحواش الخاصة', 'جامعة الجزيرة الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'إعلام', unis: ['الجامعة الدولية الخاصة', 'جامعة إيبال الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'لغة إنجليزية', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'حقوق', unis: ['جامعة قاسيون الخاصة', 'جامعة الشام الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'إعلام', unis: ['جامعة المنارة', 'جامعة انطاكية السورية'], type: 'خاص', min: '60%' },
+                { spec: 'لغة إنجليزية', unis: ['جامعة الشمال الخاصة', 'جامعة ماري الخاصة'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'حقوق', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' },
+                { spec: 'إعلام', unis: ['جامعة حلب (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'حقوق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' },
+                { spec: 'إعلام', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'حقوق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' },
+                { spec: 'إعلام', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'حقوق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' },
+                { spec: 'إعلام', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'حقوق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' },
+                { spec: 'إعلام', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'حقوق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' },
+                { spec: 'إعلام', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'حقوق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' },
+                { spec: 'إعلام', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        art: {
+            '50-55': [
+                { spec: 'فنون جميلة', unis: ['جامعة القلمون الخاصة', 'جامعة الوادي الدولية'], type: 'خاص', min: '50%' },
+                { spec: 'تصميم جرافيك', unis: ['الجامعة الدولية الخاصة', 'جامعة اليرموك الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'فنون جميلة', unis: ['جامعة الحواش الخاصة', 'جامعة الجزيرة الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'تصميم داخلي', unis: ['جامعة الرشيد الدولية', 'جامعة قاسيون الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'فنون جميلة', unis: ['جامعة الشام الخاصة', 'جامعة المنارة'], type: 'خاص', min: '60%' },
+                { spec: 'تصميم جرافيك', unis: ['جامعة باشاك شهير', 'جامعة الزيتونة الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        business: {
+            '50-55': [
+                { spec: 'إدارة أعمال', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'محاسبة', unis: ['جامعة الاتحاد الخاصة', 'الجامعة العربية الدولية'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة أعمال', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'تمويل ومصارف', unis: ['الجامعة الدولية الخاصة', 'جامعة إيبال الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة أعمال', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '60%' },
+                { spec: 'محاسبة', unis: ['جامعة قاسيون الخاصة', 'جامعة الشام الخاصة'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        }
+    },
+    // ============= الفرع الصناعي =============
+    industrial: {
+        tech: {
+            '50-55': [
+                { spec: 'معهد تقاني صناعي', unis: ['المعهد التقاني للصناعات التطبيقية - دمشق', 'المعهد التقاني للصناعات التطبيقية - حلب'], type: 'معهد', min: '50%' },
+                { spec: 'كلية تطبيقية - ميكانيك', unis: ['الكلية التطبيقية - دمشق', 'الكلية التطبيقية - حلب'], type: 'حكومي تطبيقي', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'معهد تقاني صناعي', unis: ['المعهد التقاني للصناعات التطبيقية - حمص', 'المعهد التقاني للصناعات التطبيقية - اللاذقية'], type: 'معهد', min: '55%' },
+                { spec: 'هندسة ميكانيك', unis: ['جامعة حمص (حكومي)', 'جامعة حلب (حكومي)'], type: 'حكومي عام', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'هندسة ميكانيك', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '60%' },
+                { spec: 'هندسة كهربائية', unis: ['جامعة حلب (حكومي)'], type: 'حكومي عام', min: '60%' },
+                { spec: 'معهد تقاني صناعي', unis: ['المعهد التقاني للصناعات التطبيقية - دير الزور'], type: 'معهد', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'هندسة ميكانيك', unis: ['جامعة دمشق (حكومي)'], type: 'حكومي عام', min: '65%' },
+                { spec: 'هندسة كهربائية', unis: ['جامعة حلب (حكومي)'], type: 'حكومي عام', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'هندسة ميكانيك', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' },
+                { spec: 'هندسة كهربائية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'هندسة ميكانيك', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' },
+                { spec: 'هندسة كهربائية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'هندسة ميكانيك', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' },
+                { spec: 'هندسة كهربائية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'هندسة ميكانيك', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' },
+                { spec: 'هندسة كهربائية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'هندسة ميكانيك', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' },
+                { spec: 'هندسة كهربائية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'هندسة ميكانيك', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' },
+                { spec: 'هندسة كهربائية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        medical: {
+            '50-55': [
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - دمشق', 'المعهد التقاني الصحي - حلب'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - حمص', 'المعهد التقاني الصحي - اللاذقية'], type: 'معهد', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - دير الزور'], type: 'معهد', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - دمشق (موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - دمشق (عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - دمشق (عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - دمشق (عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - دمشق (عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - دمشق (عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'معهد تقاني صحي', unis: ['المعهد التقاني الصحي - دمشق (عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        humanities: {
+            '50-55': [
+                { spec: 'إدارة أعمال', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة أعمال', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة أعمال', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        art: {
+            '50-55': [
+                { spec: 'فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (موازي)'], type: 'موازي', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        business: {
+            '50-55': [
+                { spec: 'إدارة أعمال', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة أعمال', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة أعمال', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        }
+    },
+    // ============= الفرع التجاري =============
+    commercial: {
+        tech: {
+            '50-55': [
+                { spec: 'معهد تقاني تجاري', unis: ['المعهد التقاني إدارة الأعمال والتسويق - دمشق'], type: 'معهد', min: '50%' },
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'معهد تقاني تجاري', unis: ['المعهد التقاني إدارة الأعمال والتسويق - حلب'], type: 'معهد', min: '55%' },
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'معهد تقاني تجاري', unis: ['المعهد التقاني إدارة الأعمال والتسويق - اللاذقية'], type: 'معهد', min: '60%' },
+                { spec: 'نظم معلومات إدارية', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'نظم معلومات إدارية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        medical: {
+            '50-55': [
+                { spec: 'إدارة صحية', unis: ['الجامعة الدولية الخاصة', 'جامعة الشام الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة صحية', unis: ['جامعة الحواش الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة صحية', unis: ['جامعة الرشيد الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة صحية', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        humanities: {
+            '50-55': [
+                { spec: 'إدارة أعمال', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'محاسبة', unis: ['جامعة الاتحاد الخاصة', 'الجامعة العربية الدولية'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة أعمال', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'تمويل ومصارف', unis: ['الجامعة الدولية الخاصة', 'جامعة إيبال الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة أعمال', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '60%' },
+                { spec: 'محاسبة', unis: ['جامعة قاسيون الخاصة', 'جامعة الشام الخاصة'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' },
+                { spec: 'اقتصاد', unis: ['جامعة حلب (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' },
+                { spec: 'محاسبة', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' },
+                { spec: 'اقتصاد', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' },
+                { spec: 'محاسبة', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' },
+                { spec: 'تمويل ومصارف', unis: ['جامعة حلب (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' },
+                { spec: 'اقتصاد', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' },
+                { spec: 'محاسبة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        art: {
+            '50-55': [
+                { spec: 'تسويق رقمي', unis: ['الجامعة الدولية الخاصة', 'جامعة إيبال الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'تسويق رقمي', unis: ['جامعة الشمال الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'تسويق رقمي', unis: ['جامعة الرشيد الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'تسويق رقمي', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'تسويق رقمي', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'تسويق رقمي', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'تسويق رقمي', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'تسويق رقمي', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'تسويق رقمي', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'تسويق رقمي', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        business: {
+            '50-55': [
+                { spec: 'إدارة أعمال', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'محاسبة', unis: ['جامعة الاتحاد الخاصة', 'الجامعة العربية الدولية'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة أعمال', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'تمويل ومصارف', unis: ['الجامعة الدولية الخاصة', 'جامعة إيبال الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة أعمال', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '60%' },
+                { spec: 'محاسبة', unis: ['جامعة قاسيون الخاصة', 'جامعة الشام الخاصة'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        }
+    },
+    // ============= الفرع الفني =============
+    artistic: {
+        tech: {
+            '50-55': [
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (موازي)'], type: 'موازي', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        medical: {
+            '50-55': [
+                { spec: 'علاج فني', unis: ['الجامعة الدولية الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'علاج فني', unis: ['جامعة الشمال الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'علاج فني', unis: ['جامعة الرشيد الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'علاج فني', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'علاج فني', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'علاج فني', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'علاج فني', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'علاج فني', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'علاج فني', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'علاج فني', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        humanities: {
+            '50-55': [
+                { spec: 'فنون جميلة', unis: ['جامعة القلمون الخاصة', 'جامعة الوادي الدولية'], type: 'خاص', min: '50%' },
+                { spec: 'تصميم جرافيك', unis: ['الجامعة الدولية الخاصة', 'جامعة اليرموك الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'فنون جميلة', unis: ['جامعة الحواش الخاصة', 'جامعة الجزيرة الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'تصميم داخلي', unis: ['جامعة الرشيد الدولية', 'جامعة قاسيون الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'فنون جميلة', unis: ['جامعة الشام الخاصة', 'جامعة المنارة'], type: 'خاص', min: '60%' },
+                { spec: 'تصميم جرافيك', unis: ['جامعة باشاك شهير', 'جامعة الزيتونة الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        art: {
+            '50-55': [
+                { spec: 'فنون جميلة', unis: ['جامعة القلمون الخاصة', 'جامعة الوادي الدولية'], type: 'خاص', min: '50%' },
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'فنون جميلة', unis: ['جامعة الحواش الخاصة', 'جامعة الجزيرة الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (موازي)'], type: 'موازي', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'فنون جميلة', unis: ['جامعة الشام الخاصة', 'جامعة المنارة'], type: 'خاص', min: '60%' },
+                { spec: 'معهد فنون تطبيقية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق (عام)'], type: 'حكومي عام', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'فنون جميلة', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        business: {
+            '50-55': [
+                { spec: 'إدارة أعمال', unis: ['جامعة القلمون الخاصة', 'جامعة قرطبة الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة أعمال', unis: ['جامعة الشهباء الخاصة', 'جامعة الحواش الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة أعمال', unis: ['الجامعة الوطنية الخاصة', 'جامعة الرشيد الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة أعمال', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        }
+    },
+    // ============= الفرع الفندقي =============
+    hospitality: {
+        tech: {
+            '50-55': [
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - حلب'], type: 'معهد', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - اللاذقية'], type: 'معهد', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        medical: {
+            '50-55': [
+                { spec: 'سياحة صحية', unis: ['الجامعة الدولية الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'سياحة صحية', unis: ['جامعة الشمال الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'سياحة صحية', unis: ['جامعة الرشيد الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'سياحة صحية', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'سياحة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'سياحة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'سياحة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'سياحة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'سياحة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'سياحة صحية', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        humanities: {
+            '50-55': [
+                { spec: 'سياحة وفنادق', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'سياحة وفنادق', unis: ['المعهد التقاني للعلوم السياحية والفندقية - حلب'], type: 'معهد', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'سياحة وفنادق', unis: ['المعهد التقاني للعلوم السياحية والفندقية - اللاذقية'], type: 'معهد', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'سياحة وفنادق', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'سياحة وفنادق', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'سياحة وفنادق', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'سياحة وفنادق', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'سياحة وفنادق', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'سياحة وفنادق', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'سياحة وفنادق', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق (عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        art: {
+            '50-55': [
+                { spec: 'إدارة فعاليات', unis: ['جامعة القلمون الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة فعاليات', unis: ['جامعة الشهباء الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة فعاليات', unis: ['جامعة الرشيد الدولية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة فعاليات', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة فعاليات', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة فعاليات', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة فعاليات', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة فعاليات', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة فعاليات', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة فعاليات', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        business: {
+            '50-55': [
+                { spec: 'إدارة فنادق', unis: ['جامعة القلمون الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'إدارة فنادق', unis: ['جامعة الشهباء الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - حلب'], type: 'معهد', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'إدارة فنادق', unis: ['جامعة الرشيد الدولية'], type: 'خاص', min: '60%' },
+                { spec: 'معهد تقاني فندقي', unis: ['المعهد التقاني للعلوم السياحية والفندقية - اللاذقية'], type: 'معهد', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'إدارة فنادق', unis: ['جامعة دمشق (حكومي موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'إدارة فنادق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'إدارة فنادق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'إدارة فنادق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'إدارة فنادق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'إدارة فنادق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'إدارة فنادق', unis: ['جامعة دمشق (حكومي عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        }
+    },
+    // ============= الفرع الشرعي =============
+    religious: {
+        tech: {
+            '50-55': [
+                { spec: 'نظم معلومات إسلامية', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '50%' },
+                { spec: 'معهد حاسوب', unis: ['المعهد التقاني للحاسوب - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'نظم معلومات إسلامية', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'تسويق رقمي', unis: ['الجامعة الإسلامية'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'نظم معلومات إسلامية', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'معهد حاسوب', unis: ['المعهد التقاني للحاسوب - حلب'], type: 'معهد', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'نظم معلومات إسلامية', unis: ['جامعة بلاد الشام الخاصة (موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'نظم معلومات إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'نظم معلومات إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'نظم معلومات إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'نظم معلومات إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'نظم معلومات إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'نظم معلومات إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        medical: {
+            '50-55': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '50%' },
+                { spec: 'إرشاد أسري', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '55%' },
+                { spec: 'إرشاد أسري', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'إرشاد أسري', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة بلاد الشام الخاصة (موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'خدمة اجتماعية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        humanities: {
+            '50-55': [
+                { spec: 'الشريعة الإسلامية', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية', 'كلية الالهوت الخاصة'], type: 'خاص', min: '50%' },
+                { spec: 'الدراسات الإسلامية', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'الشريعة الإسلامية', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '55%' },
+                { spec: 'الدراسات الإسلامية', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'الشريعة الإسلامية', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '60%' },
+                { spec: 'الدراسات الإسلامية', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'القرآن وعلومه', unis: ['الجامعة الإسلامية'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'الشريعة الإسلامية', unis: ['جامعة بلاد الشام الخاصة (موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'الشريعة الإسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'الشريعة الإسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'الشريعة الإسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'الشريعة الإسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'الشريعة الإسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'الشريعة الإسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        art: {
+            '50-55': [
+                { spec: 'فنون إسلامية', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '50%' },
+                { spec: 'خط عربي', unis: ['المعهد التقاني للفنون التطبيقية - دمشق'], type: 'معهد', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'فنون إسلامية', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '55%' },
+                { spec: 'خط عربي', unis: ['المعهد التقاني للفنون التطبيقية - دمشق'], type: 'معهد', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'فنون إسلامية', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '60%' },
+                { spec: 'زخرفة إسلامية', unis: ['المعهد التقاني للفنون التطبيقية - دمشق'], type: 'معهد', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'فنون إسلامية', unis: ['جامعة بلاد الشام الخاصة (موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'فنون إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'فنون إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'فنون إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'فنون إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'فنون إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'فنون إسلامية', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        },
+        business: {
+            '50-55': [
+                { spec: 'الاقتصاد الإسلامي', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '50%' },
+                { spec: 'محاسبة', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '50%' }
+            ],
+            '56-60': [
+                { spec: 'الاقتصاد الإسلامي', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '55%' },
+                { spec: 'محاسبة', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '55%' }
+            ],
+            '61-65': [
+                { spec: 'الاقتصاد الإسلامي', unis: ['جامعة بلاد الشام الخاصة', 'الجامعة الإسلامية'], type: 'خاص', min: '60%' },
+                { spec: 'محاسبة', unis: ['جامعة بلاد الشام الخاصة'], type: 'خاص', min: '60%' }
+            ],
+            '66-70': [
+                { spec: 'الاقتصاد الإسلامي', unis: ['جامعة بلاد الشام الخاصة (موازي)'], type: 'موازي', min: '65%' }
+            ],
+            '71-75': [
+                { spec: 'الاقتصاد الإسلامي', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '70%' }
+            ],
+            '76-80': [
+                { spec: 'الاقتصاد الإسلامي', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '75%' }
+            ],
+            '81-85': [
+                { spec: 'الاقتصاد الإسلامي', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '80%' }
+            ],
+            '86-90': [
+                { spec: 'الاقتصاد الإسلامي', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '85%' }
+            ],
+            '91-95': [
+                { spec: 'الاقتصاد الإسلامي', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '90%' }
+            ],
+            '96-100': [
+                { spec: 'الاقتصاد الإسلامي', unis: ['جامعة بلاد الشام الخاصة (عام)'], type: 'حكومي عام', min: '95%' }
+            ]
+        }
+    }
+};
+
+// ============================================================
+// حالة التطبيق
+// ============================================================
+const state = {
+    currentPage: 'page-start',
+    mode: 'quiz',
+    answers: [],
+    categoryCounts: { tech:0, medical:0, humanities:0, art:0, business:0 },
+    branch: null,
+    scoreKey: null,
+    dominantCategory: null
+};
+
+const CATEGORY_LIST = [
+    { key: 'tech', name: '⚙️ تقني / هندسي', color: 'var(--c-tech)' },
+    { key: 'medical', name: '🫂 طبي / صحي', color: 'var(--c-medical)' },
+    { key: 'humanities', name: '✍️ إنساني / قانوني', color: 'var(--c-humanities)' },
+    { key: 'art', name: '🎨 فني / إبداعي', color: 'var(--c-art)' },
+    { key: 'business', name: '📊 إداري / مالي', color: 'var(--c-business)' }
+];
+
+const STEP_MAP = { 'page-q1':1,'page-q2':2,'page-q3':3,'page-q4':4,'page-q5':5,'page-q6':6,'page-branch':7,'page-score':8 };
+const TOTAL_STEPS = 8;
+
+const CATEGORY_EMOJIS = { tech: '⚙️', medical: '🩺', humanities: '⚖️', art: '🎨', business: '📊' };
+
+const WHATSAPP_NUMBER = '963999278956';
+function setWhatsappCta(message) {
+    const link = document.getElementById('whatsapp-cta');
+    if (!link) return;
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+// ============================================================
+// دوال التنقل
+// ============================================================
+function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    state.currentPage = id;
+    updateProgress(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress(id) {
+    const wrap = document.getElementById('progress-wrap');
+    const fill = document.getElementById('progress-fill');
+    const label = document.getElementById('progress-label');
+    if (STEP_MAP[id]) {
+        wrap.classList.add('show');
+        const step = STEP_MAP[id];
+        fill.style.width = (step / TOTAL_STEPS * 100) + '%';
+        label.textContent = `الخطوة ${step} / ${TOTAL_STEPS}`;
+    } else {
+        wrap.classList.remove('show');
+        fill.style.width = '0%';
+    }
+}
+
+function startTest() {
+    state.mode = 'quiz';
+    state.answers = [];
+    state.categoryCounts = { tech:0, medical:0, humanities:0, art:0, business:0 };
+    state.branch = null;
+    state.scoreKey = null;
+    state.dominantCategory = null;
+    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    showPage('page-q1');
+}
+
+function startDirectMode() {
+    state.mode = 'direct';
+    state.branch = null;
+    state.scoreKey = null;
+    state.dominantCategory = null;
+    showPage('page-branch');
+}
+
+function selectOption(btn, cat) {
+    btn.closest('.page').querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.answers.push(cat);
+    state.categoryCounts[cat] = (state.categoryCounts[cat]||0) + 1;
+    const map = {
+        'page-q1':'page-q2','page-q2':'page-q3','page-q3':'page-q4',
+        'page-q4':'page-q5','page-q5':'page-q6','page-q6':'page-branch'
+    };
+    if (map[state.currentPage]) {
+        setTimeout(() => showPage(map[state.currentPage]), 260);
+    }
+}
+
+function selectBranch(branch) {
+    state.branch = branch;
+    const scoreContainer = document.getElementById('score-options');
+    const ranges = [
+        { label: '50% - 55%', key: '50-55', emoji: '📉' },
+        { label: '56% - 60%', key: '56-60', emoji: '📉' },
+        { label: '61% - 65%', key: '61-65', emoji: '📊' },
+        { label: '66% - 70%', key: '66-70', emoji: '📊' },
+        { label: '71% - 75%', key: '71-75', emoji: '📈' },
+        { label: '76% - 80%', key: '76-80', emoji: '📈' },
+        { label: '81% - 85%', key: '81-85', emoji: '📈' },
+        { label: '86% - 90%', key: '86-90', emoji: '🌟' },
+        { label: '91% - 95%', key: '91-95', emoji: '🌟' },
+        { label: '96% - 100%', key: '96-100', emoji: '🌟' }
+    ];
+    let html = '';
+    ranges.forEach(r => {
+        html += `<button class="score-btn" onclick="selectScore('${r.key}')">
+                    <span class="emoji">${r.emoji}</span>
+                    <span class="label">${r.label}</span>
+                 </button>`;
+    });
+    scoreContainer.innerHTML = html;
+    showPage('page-score');
+}
+
+function selectScore(scoreKey) {
+    state.scoreKey = scoreKey;
+
+    if (state.mode === 'direct') {
+        renderDirectResults(scoreKey);
+        return;
+    }
+
+    const cats = ['tech','medical','humanities','art','business'];
+    let max = 0, dom = 'tech';
+    for (const c of cats) {
+        if (state.categoryCounts[c] > max) {
+            max = state.categoryCounts[c];
+            dom = c;
+        }
+    }
+    state.dominantCategory = dom;
+
+    const branchData = DATABASE[state.branch];
+    const catData = branchData ? branchData[dom] : null;
+    const results = catData ? catData[scoreKey] : null;
+
+    const catNames = {
+        tech: '⚙️ تقني / هندسي',
+        medical: '🫂 طبي / صحي',
+        humanities: '✍️ إنساني / قانوني',
+        art: '🎨 فني / إبداعي',
+        business: '📊 إداري / مالي'
+    };
+    const headlines = {
+        tech: 'انت من نوع "بحل المشكلة قبل ما حدا يفهمها" 🛠️',
+        medical: 'انت من نوع "قلبك دافئ وبتحب توقف لحدا" 🫶',
+        humanities: 'انت من نوع "الكلمة إلك سلاح" ✍️',
+        art: 'انت من نوع "شايف الدنيا بعدسة مختلفة" 🎨',
+        business: 'انت من نوع "بتحول الفكرة لمشروع" 🚀'
+    };
+    const branchNames = {
+        scientific: 'علمي',
+        literary: 'أدبي',
+        industrial: 'صناعي',
+        commercial: 'تجاري',
+        artistic: 'فنون',
+        hospitality: 'فندقية',
+        religious: 'شرعية'
+    };
+
+    document.getElementById('result-compass-hero').style.display = '';
+    document.getElementById('result-title').textContent = 'ها هي بوصلتك 🚀';
+    document.getElementById('result-subhead').textContent = 'بناءً على ميولك ونسبتك، هذه التخصصات بتناسبك:';
+
+    const resultEmoji = document.getElementById('result-emoji');
+    if (resultEmoji) resultEmoji.textContent = CATEGORY_EMOJIS[dom] || '🧭';
+
+    const container = document.getElementById('result-content');
+
+    if (results && results.length > 0) {
+        let specsHtml = results.map(item => {
+            return `<div class="spec-item">
+                        <strong>${item.spec}</strong>
+                        <span class="uni">— ${item.unis.join('، ')} (${item.type} - الحد الأدنى: ${item.min})</span>
+                    </div>`;
+        }).join('');
+
+        container.innerHTML = `
+            <div class="result-badge">${catNames[dom]} · ${branchNames[state.branch]} · ${scoreKey}%</div>
+            <div class="result-headline">${headlines[dom]}</div>
+            <div class="specializations">${specsHtml}</div>
+            <div class="note">📌 هذه التوصيات مبنية على بيانات المفاضلة الرسمية للعام 2025-2026.</div>
+            <div class="motivation">
+                💡 لا يوجد تخصص "سهل"، يوجد تخصص "أنت تحبه" فيصبح سهلاً.<br>
+                📞 اضغط تحت للاستشارة المجانية مع <span class="highlight">مركز الطحان</span>.
+            </div>
+        `;
+        setWhatsappCta(`مرحباً، عبأت اختبار البوصلة. فرعي: ${branchNames[state.branch]}، نسبتي: ${scoreKey}%، ميولي: ${catNames[dom]}. بدي استشارة حول التخصص المناسب.`);
+    } else {
+        container.innerHTML = `
+            <div class="result-badge">${catNames[dom]} · ${branchNames[state.branch]}</div>
+            <div class="specializations">
+                <div class="spec-item">⚠️ لا توجد بيانات كافية لهذا المزيج من الميول والفرع والنسبة.</div>
+            </div>
+            <div class="note">ننصحك بالتواصل مع مركز الطحان للحصول على استشارة شخصية.</div>
+            <div class="motivation">
+                📞 اضغط تحت للاستشارة المجانية مع <span class="highlight">مركز الطحان</span>.
+            </div>
+        `;
+        setWhatsappCta(`مرحباً، عبأت اختبار البوصلة. فرعي: ${branchNames[state.branch]}، نسبتي: ${scoreKey}%. ما لقيت تخصص مطابق، بدي استشارة.`);
+    }
+
+    showPage('page-result');
+    launchConfetti();
+}
+
+function renderDirectResults(scoreKey) {
+    const branchNames = {
+        scientific: 'علمي',
+        literary: 'أدبي',
+        industrial: 'صناعي',
+        commercial: 'تجاري',
+        artistic: 'فنون',
+        hospitality: 'فندقية',
+        religious: 'شرعية'
+    };
+    const branchData = DATABASE[state.branch] || {};
+
+    document.getElementById('result-compass-hero').style.display = 'none';
+    document.getElementById('result-title').textContent = '🎓 خياراتك المتاحة';
+    document.getElementById('result-subhead').textContent =
+        `فرع ${branchNames[state.branch]} · معدل ${scoreKey}% — هاي كل التخصصات يلي بتقدر تدرسها:`;
+
+    let sectionsHtml = '';
+    let hasAny = false;
+
+    CATEGORY_LIST.forEach(cat => {
+        const catData = branchData[cat.key];
+        const results = catData ? catData[scoreKey] : null;
+        if (results && results.length > 0) {
+            hasAny = true;
+            const specsHtml = results.map(item => `
+                <div class="spec-item" style="border-right-color:${cat.color};">
+                    <strong>${item.spec}</strong>
+                    <span class="uni">— ${item.unis.join('، ')} (${item.type} - الحد الأدنى: ${item.min})</span>
+                </div>
+            `).join('');
+            sectionsHtml += `
+                <div style="margin-bottom:16px;">
+                    <div class="result-badge" style="background:none;color:${cat.color};box-shadow:none;padding:0;font-size:14px;margin-bottom:8px;">${cat.name}</div>
+                    ${specsHtml}
+                </div>
+            `;
+        }
+    });
+
+    const container = document.getElementById('result-content');
+
+    if (hasAny) {
+        container.innerHTML = `
+            ${sectionsHtml}
+            <div class="note">📌 هذه التوصيات مبنية على بيانات المفاضلة الرسمية للعام 2025-2026.</div>
+            <div class="motivation">
+                🤔 كتير خيارات، عادي خليك مرتاح.<br>
+                📞 اضغط تحت وخد استشارة مجانية توضحلك أنسب خيار إلك.
+            </div>
+        `;
+    } else {
+        container.innerHTML = `
+            <div class="specializations">
+                <div class="spec-item">⚠️ ما في بيانات كافية لهالمعدل بفرع ${branchNames[state.branch]}.</div>
+            </div>
+            <div class="motivation">
+                📞 اضغط تحت وخد استشارة مجانية مع <span class="highlight">مركز الطحان</span>.
+            </div>
+        `;
+    }
+
+    setWhatsappCta(`مرحباً، بدي أعرف شو التخصصات المتاحة إلي بفرع ${branchNames[state.branch]} ومعدل ${scoreKey}%.`);
+
+    showPage('page-result');
+    launchConfetti();
+}
+
+function launchConfetti() {
+    const emojis = ['🎉','✨','🎊','🧭','💫','⭐'];
+    const layer = document.createElement('div');
+    layer.className = 'confetti-layer';
+    document.body.appendChild(layer);
+    for (let i = 0; i < 18; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        piece.style.left = Math.random()*100 + 'vw';
+        piece.style.animationDuration = (2.2 + Math.random()*1.6) + 's';
+        piece.style.animationDelay = (Math.random()*0.4) + 's';
+        piece.style.fontSize = (16 + Math.random()*14) + 'px';
+        layer.appendChild(piece);
+    }
+    setTimeout(() => layer.remove(), 4200);
+}
+
+function shareResult() {
+    const text = document.getElementById('result-content').innerText;
+    const shareText = `🧭 نتيجة اختبار البوصلة من مركز الطحان\n\n${text}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).then(() => {
+            const btn = document.querySelector('.btn-share');
+            const original = btn.innerHTML;
+            btn.innerHTML = '✅ انتسخت! شاركها مع صحابك';
+            setTimeout(() => btn.innerHTML = original, 2000);
+        }).catch(() => alert('ما قدرنا ننسخ، جرب تاخد سكرين شوت 📸'));
+    } else {
+        alert('ما قدرنا ننسخ، جرب تاخد سكرين شوت 📸');
+    }
+}
+
+function restartTest() {
+    startTest();
+    document.querySelectorAll('.branch-btn, .score-btn').forEach(b => b.classList.remove('selected'));
+    const resultEmoji = document.getElementById('result-emoji');
+    if (resultEmoji) resultEmoji.textContent = '🧭';
+    showPage('page-start');
+}
+
+document.addEventListener('DOMContentLoaded', ()=>showPage('page-start'));
+</script>
+</body>
+</html>
