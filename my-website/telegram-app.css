@@ -1,0 +1,413 @@
+:root {
+  --tg-bg: #17212b;
+  --tg-secondary: #0e1621;
+  --tg-section-bg: #0b141d;
+  --tg-text: #f5f5f5;
+  --tg-hint: #7d8b99;
+  --tg-link: #62aeef;
+  --tg-button: #3b82c4;
+  --tg-button-text: #ffffff;
+  --tg-header: #17212b;
+  --tg-vh: 100vh;
+  --tg-radius: 14px;
+  --tg-gap: 12px;
+  color-scheme: dark;
+}
+
+[data-tg-scheme='light'] {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--tg-bg);
+  color: var(--tg-text);
+}
+
+body {
+  font-family: 'Noto Kufi Arabic', 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+  min-height: var(--tg-vh);
+  overscroll-behavior-y: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+#tgApp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-gap);
+  min-height: var(--tg-vh);
+  padding: 10px 14px 18px;
+  padding: calc(10px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px));
+}
+
+.tg-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.tg-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  background: linear-gradient(150deg, var(--tg-button), #1f6fb2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  flex: 0 0 auto;
+}
+
+.tg-head-txt {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.tg-hello {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--tg-hint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-badge {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--tg-section-bg);
+  color: var(--tg-hint);
+  border: 1px solid rgba(125, 139, 153, 0.28);
+  max-width: 42vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-badge.is-tg {
+  color: #7ee0a2;
+  border-color: rgba(126, 224, 162, 0.35);
+}
+
+.tg-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--tg-section-bg);
+  border-radius: 12px;
+  padding: 5px;
+}
+
+.tg-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--tg-hint);
+  border-radius: 9px;
+  padding: 9px 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.tg-tab[aria-selected='true'] {
+  background: var(--tg-button);
+  color: var(--tg-button-text);
+}
+
+.tg-card {
+  background: var(--tg-section-bg);
+  border: 1px solid rgba(125, 139, 153, 0.16);
+  border-radius: var(--tg-radius);
+  padding: 13px;
+}
+
+.tg-chat {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+.tg-log {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px;
+  min-height: 42vh;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.bubble {
+  margin: 0;
+  max-width: 86%;
+  padding: 9px 12px;
+  border-radius: 13px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bubble.me {
+  align-self: flex-start;
+  background: var(--tg-button);
+  color: var(--tg-button-text);
+  border-bottom-right-radius: 4px;
+}
+
+.bubble.bot {
+  align-self: flex-end;
+  background: var(--tg-secondary);
+  color: var(--tg-text);
+  border: 1px solid rgba(125, 139, 153, 0.16);
+  border-bottom-left-radius: 4px;
+}
+
+.tg-quick {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.tg-quick::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: 0 0 auto;
+  border: 1px solid rgba(98, 174, 239, 0.4);
+  background: rgba(98, 174, 239, 0.09);
+  color: var(--tg-link);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tg-form {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.tg-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--tg-secondary);
+  border: 1px solid rgba(125, 139, 153, 0.22);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 15px;
+  resize: none;
+  min-height: 44px;
+  max-height: 120px;
+  line-height: 1.6;
+}
+
+.tg-input:focus {
+  outline: 2px solid var(--tg-button);
+  outline-offset: 1px;
+}
+
+.tg-input::placeholder {
+  color: var(--tg-hint);
+}
+
+.tg-send {
+  flex: 0 0 auto;
+  border: 0;
+  background: var(--tg-button);
+  color: var(--tg-button-text);
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.tg-send:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.tg-hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--tg-hint);
+  text-align: center;
+}
+
+.tg-field {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 11px;
+}
+
+.tg-field label {
+  font-size: 12.5px;
+  color: var(--tg-hint);
+  font-weight: 600;
+}
+
+.tg-field input,
+.tg-field select {
+  width: 100%;
+  background: var(--tg-secondary);
+  border: 1px solid rgba(125, 139, 153, 0.22);
+  border-radius: 11px;
+  padding: 11px 12px;
+  font-size: 15px;
+  min-height: 44px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.tg-field input:focus,
+.tg-field select:focus {
+  outline: 2px solid var(--tg-button);
+  outline-offset: 1px;
+}
+
+.tg-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.tg-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 46px;
+}
+
+.tg-btn.primary {
+  background: var(--tg-button);
+  color: var(--tg-button-text);
+}
+
+.tg-btn.ghost {
+  background: transparent;
+  color: var(--tg-link);
+  border: 1px solid rgba(98, 174, 239, 0.4);
+}
+
+.tg-result {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px dashed rgba(125, 139, 153, 0.24);
+}
+
+.ring {
+  --pct: 0;
+  width: 82px;
+  height: 82px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--tg-button) calc(var(--pct) * 1%), rgba(125, 139, 153, 0.18) 0);
+  position: relative;
+}
+
+.ring::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--tg-section-bg);
+}
+
+.ring b {
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+}
+
+.ring-txt b {
+  display: block;
+  font-size: 15px;
+}
+
+.ring-txt span {
+  font-size: 12px;
+  color: var(--tg-hint);
+}
+
+.tg-foot {
+  text-align: center;
+  font-size: 11px;
+  color: var(--tg-hint);
+  padding-top: 2px;
+}
+
+.tg-foot a {
+  color: var(--tg-link);
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 620px) {
+  #tgApp {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

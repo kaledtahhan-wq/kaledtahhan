@@ -1,0 +1,131 @@
+/* تعلّم الإنجليزية — بطاقات أصغر + شبكة نماذج تحديد المستوى */
+.en-levels{grid-template-columns:repeat(3,1fr)!important;gap:12px}
+.en-level{padding:16px 14px 14px!important;gap:8px;border-radius:18px;text-align:center;align-items:center;animation:enRise .5s cubic-bezier(.2,.9,.25,1.15) both}
+.en-level:nth-child(2){animation-delay:.07s}.en-level:nth-child(3){animation-delay:.14s}
+.en-level:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(14,107,78,.55)}
+.en-lvl-head{justify-content:center}
+.en-lvl-tag{display:none}
+.en-lvl-title{font-size:15px}
+.en-lvl-desc{font-size:12.3px;line-height:1.7}
+.en-lvl-list{text-align:start;width:100%}
+.en-lvl-list li{font-size:12px;line-height:1.6}
+.en-level .btn{padding:10px 8px;font-size:13px;border-radius:12px}
+@keyframes enRise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.en-test-grid{grid-template-columns:1fr!important;gap:14px}
+.en-test-info{padding:20px!important;gap:12px;text-align:center;align-items:center}
+.en-test-info p{max-width:640px}
+.en-scale{width:min(420px,100%)}
+.en-check{text-align:start;max-width:560px;width:100%}
+.en-models{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:640px}
+.en-model{appearance:none;border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:16px;padding:14px 8px 12px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .18s,border-color .18s,box-shadow .18s;animation:enRise .45s both}
+.en-model:nth-child(3n+2){animation-delay:.05s}.en-model:nth-child(3n){animation-delay:.1s}
+.en-model:hover,.en-model:focus-visible{transform:translateY(-3px);border-color:#e99b0c;box-shadow:0 14px 28px -16px rgba(14,107,78,.6);outline:none}
+.en-model b{font-size:15px;font-weight:900}
+.en-model span{font-size:11.5px;color:var(--text-soft);font-weight:700}
+.en-model .en-model-ic{font-size:20px;line-height:1}
+.en-model.on{border-color:#0e6b4e;background:linear-gradient(160deg,rgba(14,107,78,.14),rgba(233,155,12,.14))}
+.en-models-note{font-size:12.5px;color:var(--muted);margin:0}
+@media(max-width:640px){
+  .en-levels{gap:9px}
+  .en-level{padding:13px 9px 11px!important}
+  .en-lvl-title{font-size:13.5px;line-height:1.5}
+  .en-lvl-desc{font-size:11.5px;line-height:1.65}
+  .en-lvl-list{display:none}
+  .en-level .btn{font-size:12px;padding:9px 4px}
+  .en-test-info{padding:16px 13px!important}
+  .en-models{gap:8px}
+  .en-model{padding:12px 4px 10px;border-radius:14px}
+  .en-model b{font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){.en-level,.en-model{animation:none;transition:none}}
+
+/* رأس نظيف: بلا فراغ زائد وبلا شارة سوداء */
+.en-main{padding-top:14px!important}
+.en-hero{padding:4px 0 14px!important}
+.en-hero h1{font-size:clamp(30px,7vw,44px)!important;margin:0 0 6px!important;color:#0a513b}
+.en-hero h1 .en-grad{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:#b97b02;-webkit-text-fill-color:#b97b02}
+.en-hero-sub{margin:0 auto!important;font-size:14px!important;line-height:1.8!important;color:#5f7269;font-weight:700}
+.en-eyebrow{display:none!important}
+.mapp-orbit{margin-top:8px!important}
+@media(max-width:640px){.en-main{padding-top:10px!important}.en-hero{padding-bottom:10px!important}}
+
+/* تخفيف الكتابة: كلمات مفردة وبطاقات قصيرة */
+.en-sec-head{margin-bottom:14px!important}
+.en-sec-head h2{margin:0!important}
+.en-lvl-words{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0;margin:2px 0 4px}
+.en-lvl-words li{font-size:12px;font-weight:800;line-height:1;padding:7px 9px;border-radius:999px;background:rgba(14,107,78,.08);color:inherit}
+.en-level{min-height:0!important}
+.en-level .btn{margin-top:auto!important}
+.en-test-head p{margin-top:6px!important;font-weight:800}
+.en-test-info{padding:14px!important;gap:0!important}
+.en-model{min-height:54px;justify-content:center;padding:12px 6px!important}
+.en-model b{font-size:15px}
+@media(max-width:860px){
+  /* مساحة آمنة حتى لا يغطي الشريط الزجاجي أزرار الدورات داخل الورقة */
+  .mapp-sheet-panel{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))!important}
+  .mapp-sheet-body{padding-bottom:30px!important;scroll-padding-bottom:150px}
+  .en-levels{margin-bottom:18px}
+  .en-level .btn{min-height:44px;align-items:center}
+}
+@media(max-width:640px){
+  .en-lvl-words{gap:4px}
+  .en-lvl-words li{font-size:11px;padding:6px 7px}
+  .en-test-info{padding:10px!important}
+  .en-model{min-height:50px}
+}
+
+/* النماذج: تدرج لوني واحد من الفاتح للغامق */
+.en-test-meta{font-size:12.5px!important;color:var(--muted)!important;margin-top:4px!important}
+.en-model{border-color:transparent!important;color:#0a513b}
+.en-model:nth-child(1){background:linear-gradient(145deg,#e7f5ee,#d7eee2)}
+.en-model:nth-child(2){background:linear-gradient(145deg,#d7eee2,#c3e6d3)}
+.en-model:nth-child(3){background:linear-gradient(145deg,#c3e6d3,#a9dcc2)}
+.en-model:nth-child(4){background:linear-gradient(145deg,#a9dcc2,#8bcfab)}
+.en-model:nth-child(5){background:linear-gradient(145deg,#8bcfab,#67bd90)}
+.en-model:nth-child(6){background:linear-gradient(145deg,#67bd90,#439f73)}
+.en-model:nth-child(7){background:linear-gradient(145deg,#439f73,#25845c);color:#fff}
+.en-model:nth-child(8){background:linear-gradient(145deg,#25845c,#126b4a);color:#fff}
+.en-model:nth-child(9){background:linear-gradient(145deg,#126b4a,#083f2d);color:#fff}
+.en-model.on{box-shadow:0 0 0 3px #e99b0c inset,0 14px 28px -16px rgba(14,107,78,.65)}
+
+/* الأسئلة: بطاقات صغيرة، والتغذية وزر التالي ثابتان أسفل منطقة الاختبار */
+#en-test:has(#efPanel[style*="display: block"]) .en-test-head,
+#en-test:has(#efPanel[style*="display: block"]) .en-test-info{display:none!important}
+.en-test-quiz .quiz-panel{padding:14px!important}
+.en-test-quiz .quiz-progress{height:6px;margin-bottom:10px!important}
+.en-test-quiz .quiz-meta{margin-bottom:8px!important}
+.en-test-quiz .question-text{font-size:16px!important;line-height:1.45!important;margin-bottom:10px!important}
+#efOptions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#efOptions .option-btn{min-height:46px;margin:0!important;padding:9px 11px!important;gap:8px!important;border-radius:12px!important;font-size:13.5px!important;line-height:1.35}
+#efOptions .option-ico{flex:none}
+.en-test-quiz .ef-expl{position:sticky;bottom:58px;z-index:5;max-height:104px;overflow:auto;margin-top:10px!important;padding:9px 11px!important;border-radius:12px!important;font-size:12.5px!important;line-height:1.55!important;background:#eef8f2!important;color:#123128;box-shadow:0 10px 24px -14px rgba(8,60,42,.55)}
+.en-test-quiz .ef-expl.wrong{background:#fff1f1!important}
+.en-test-quiz .quiz-nav{position:sticky;bottom:0;z-index:6;margin-top:8px!important;padding:8px 0 2px;background:var(--surface);box-shadow:0 -12px 22px -18px rgba(8,60,42,.65)}
+.en-test-quiz .quiz-nav .btn{min-height:42px}
+@media(max-width:380px){#efOptions{grid-template-columns:1fr 1fr;gap:7px}#efOptions .option-btn{font-size:12.5px!important;padding:8px!important}}
+
+/* الاختبار صفحة كاملة لا ورقة منبثقة، وفوق الشريط الزجاجي */
+body[data-mapp] .mapp-sheet{z-index:905}
+body[data-mapp] .mapp-sheet-panel{top:0;height:100dvh;max-height:none;min-height:0;border-radius:0;border:0}
+body[data-mapp] .mapp-sheet-overlay{display:none}
+body[data-mapp] .mapp-sheet-body{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+.en-test-quiz .ef-expl{bottom:66px}
+.en-test-quiz .quiz-nav{bottom:0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+/* بطاقة SVU مختصرة */
+.en-vu-slim{padding:18px!important;gap:14px;align-items:center}
+.en-vu-slim h3{margin:0 0 4px!important;font-size:19px!important}
+.en-vu-slim p{margin:0!important;font-size:13.5px!important;line-height:1.6!important}
+.en-vu-slim .btn{min-height:48px;white-space:nowrap}
+@media(max-width:640px){.en-vu-slim{text-align:center}.en-vu-slim .btn{width:100%}}
+/* مكان الشرح وزر التالي محجوزان وظاهران دائماً */
+.en-test-quiz .ef-expl{display:block!important;min-height:54px}
+.en-test-quiz .ef-expl:empty::before{content:"اختر إجابة، وبيطلع الشرح هون.";display:block;text-align:center;font-weight:700;color:#5f7269}
+.en-test-quiz .ef-expl:empty{background:rgba(14,107,78,.06)!important;border:1px dashed rgba(14,107,78,.3)}
+.en-test-quiz #efNext{display:inline-flex!important;opacity:.45;pointer-events:none}
+.en-test-quiz:has(.ef-expl.correct,.ef-expl.wrong) #efNext{opacity:1;pointer-events:auto}
+
+/* زر الاستماع كبير وواضح: الطالب يسمع الكلمة ويجاوب */
+.ef-sound{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin:12px 0 4px;border:0;border-radius:16px;background:linear-gradient(135deg,#0e6b4e,#2e8b6c);color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 14px 28px -16px rgba(14,107,78,.7)}
+.ef-sound:active{transform:scale(.98)}
+.ef-sound.playing{background:linear-gradient(135deg,#b97b02,#e99b0c)}
+#efQuestion{direction:rtl!important;text-align:start!important}

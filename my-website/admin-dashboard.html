@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>window.__TAHAN_UNLOCK__=/^(localhost|127\.0\.0\.1|::1)$/.test(location.hostname);if(window.__TAHAN_UNLOCK__){document.addEventListener("DOMContentLoaded",function(){var s=document.createElement("style");s.id="tahan-unlock";s.textContent="body,body *{-webkit-user-select:auto!important;-moz-user-select:auto!important;-ms-user-select:auto!important;user-select:auto!important;-webkit-touch-callout:default!important}@media print{html,body{display:block!important}}";document.head.appendChild(s)})}</script>
+<title>لوحة التحكم — مركز الطحان</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/alexandria-arabic-900-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/alexandria-arabic-800-normal.woff2" crossorigin>
+<style>
+/* alexandria */
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/alexandria-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/alexandria-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/alexandria-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/alexandria-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/alexandria-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/alexandria-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+h1,h2,h3{font-family:'Alexandria','Cairo',system-ui,sans-serif;text-wrap:balance}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f1117;--surface:#1a1d28;--surface-2:#242837;--border:#2e3348;--text:#e2e8f0;--text-soft:#94a3b8;--primary:#7c3aed;--primary-2:#06b6d4;--danger:#ef4444;--success:#10b981;--warning:#f59e0b}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.login-box{background:var(--surface);border-radius:16px;padding:40px;width:100%;max-width:400px;border:1px solid var(--border)}
+.login-box h2{text-align:center;margin-bottom:24px;font-size:20px}
+.login-box input{width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:600 14px 'Cairo';margin-bottom:16px;direction:ltr;text-align:center;letter-spacing:2px}
+.login-box button{width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font:700 15px 'Cairo';cursor:pointer;transition:.2s}
+.login-box button:hover{opacity:.9;transform:translateY(-1px)}
+.error{color:var(--danger);text-align:center;font-size:13px;margin-top:8px;display:none}
+
+.dashboard{display:none;min-height:100vh}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar h1{font-size:18px;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.topbar button{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:600 13px 'Cairo';cursor:pointer}
+.topbar button:hover{border-color:var(--primary)}
+
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:240px;background:var(--surface);border-left:1px solid var(--border);padding:16px 0;flex-shrink:0}
+.sidebar a{display:flex;align-items:center;gap:10px;padding:10px 20px;color:var(--text-soft);text-decoration:none;font:600 14px 'Cairo';transition:.15s}
+.sidebar a:hover,.sidebar a.active{color:var(--text);background:var(--surface-2)}
+.sidebar a.active{border-right:3px solid var(--primary)}
+
+.main{flex:1;padding:24px;overflow-y:auto}
+.main h2{font-size:18px;margin-bottom:16px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.stat-card .num{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-card .label{font-size:13px;color:var(--text-soft);margin-top:4px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-header h3{font-size:15px}
+.btn{padding:8px 16px;border-radius:8px;border:none;font:600 13px 'Cairo';cursor:pointer;transition:.15s}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn:hover{opacity:.85;transform:translateY(-1px)}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--text-soft);font-weight:600;font-size:12px;text-transform:uppercase}
+tr:hover{background:var(--surface-2)}
+.actions{display:flex;gap:6px}
+.actions button{padding:4px 10px;font-size:12px;border-radius:6px;border:none;cursor:pointer;font-family:'Cairo'}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;width:90%;max-width:600px;max-height:85vh;overflow-y:auto}
+.modal h3{margin-bottom:16px;font-size:16px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text-soft)}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:500 14px 'Cairo'}
+.form-group textarea{min-height:80px;resize:vertical}
+.form-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:16px}
+
+.toast{position:fixed;bottom:24px;left:24px;background:var(--success);color:#fff;padding:12px 20px;border-radius:10px;font:600 14px 'Cairo';z-index:200;transform:translateY(100px);opacity:0;transition:.3s}
+.toast.show{transform:none;opacity:1}
+.toast.error{background:var(--danger)}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .layout{flex-direction:column}
+  .main{padding:16px}
+  .stats-row{grid-template-columns:1fr 1fr}
+}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<script src="push-client.js" defer></script>
+</head>
+<body>
+
+<div class="login-wrap" id="loginWrap">
+  <div class="login-box">
+    <h2>🔒 لوحة التحكم</h2>
+    <input type="password" id="tokenInput" placeholder="أدخل رمز الإدارة" autofocus>
+    <button id="loginBtn" onclick="doLogin()">دخول</button>
+    <div class="error" id="loginError">الرمز غير صحيح</div>
+  </div>
+</div>
+
+<div class="dashboard" id="dashboard">
+  <div class="topbar">
+    <h1>مركز الطحان — لوحة التحكم</h1>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button onclick="seedData()">تعبئة البيانات</button>
+      <button onclick="doLogout()">خروج</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="sidebar">
+      <a href="#" onclick="showSection('overview')" class="active" data-section="overview">📊 الرئيسية</a>
+      <a href="#" onclick="showSection('mufadala')" data-section="mufadala">🎯 المفاضلة</a>
+      <a href="#" onclick="showSection('virtual-u')" data-section="virtual-u">🏛 الجامعة الافتراضية</a>
+      <a href="#" onclick="showSection('open-ed')" data-section="open-ed">📖 التعليم المفتوح</a>
+      <a href="#" onclick="showSection('free-courses')" data-section="free-courses">🎓 الدورات المجانية</a>
+      <a href="#" onclick="showSection('faq')" data-section="faq">❓ الأسئلة الشائعة</a>
+      <a href="#" onclick="showSection('notify')" data-section="notify">📢 بث إشعار</a>
+      <a href="push-broadcast.html">✍️ كاتب الإشعارات</a>
+    </div>
+    <div class="main" id="mainContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let TOKEN = sessionStorage.getItem('admin_token') || '';
+const API = '/api/content';
+const PAGE_CONTENT_KEY = { 'mufadala': 'mufadala', 'virtual-u': 'virtual-u', 'open-ed': 'open-education', 'free-courses': 'free-courses', 'faq': 'faq' };
+
+function toast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+async function doLogin() {
+  const t = document.getElementById('tokenInput').value.trim();
+  if (!t) return;
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'جارٍ التحقق...';
+  const errEl = document.getElementById('loginError');
+  errEl.style.display = 'none';
+  try {
+    const res = await fetch('/api/content?page=mufadala&action=admin', { headers: { 'x-admin-token': t } });
+    if (res.status === 401) {
+      errEl.textContent = 'الرمز غير صحيح';
+      errEl.style.display = 'block';
+      return;
+    }
+    if (res.status === 429) {
+      errEl.textContent = 'محاولات كثيرة — انتظر دقيقة ثم أعد المحاولة';
+      errEl.style.display = 'block';
+      return;
+    }
+    if (!res.ok) throw new Error('net');
+    const d = await res.json();
+    if (!d || d.error) throw new Error('bad');
+    TOKEN = t;
+    sessionStorage.setItem('admin_token', t);
+    document.getElementById('loginWrap').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    showSection('overview');
+  } catch (e) {
+    errEl.textContent = 'تعذّر الاتصال بالخادم — أعد المحاولة';
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'دخول';
+  }
+}
+
+function doLogout() {
+  TOKEN = '';
+  sessionStorage.removeItem('admin_token'); localStorage.removeItem('admin_token');
+  document.getElementById('loginWrap').style.display = 'flex';
+  document.getElementById('dashboard').style.display = 'none';
+}
+
+async function apiCall(page, method, body) {
+  const opts = { method, headers: { 'Content-Type': 'application/json', 'x-admin-token': TOKEN } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(`${API}?page=${page}&action=admin`, opts);
+  return res.json();
+}
+
+async function seedData() {
+  if (!confirm('تعبئة البيانات الأولية؟')) return;
+  try {
+    const res = await fetch('/api/seed', { method: 'POST', headers: { 'x-admin-token': TOKEN } });
+    const d = await res.json();
+    toast(d.ok ? 'تمت تعبئة البيانات بنجاح' : 'خطأ: ' + d.error, !d.ok);
+  } catch (e) { toast('خطأ في الاتصال', true); }
+}
+
+let currentSection = 'overview';
+let pageData = {};
+const itemsCache = Object.create(null);
+
+async function showSection(section) {
+  currentSection = section;
+  for (const k in itemsCache) delete itemsCache[k];
+  document.querySelectorAll('.sidebar a').forEach(a => {
+    a.classList.toggle('active', a.dataset.section === section);
+  });
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-soft)">جارٍ التحميل...</div>';
+
+  if (section === 'overview') { renderOverview(); return; }
+  if (section === 'mufadala') { renderMufadala(); return; }
+  if (section === 'notify') { renderBroadcast(); return; }
+
+  const page = PAGE_CONTENT_KEY[section];
+  try {
+    const res = await apiCall(page, 'GET');
+    pageData = res.data || {};
+  } catch (e) { pageData = {}; }
+
+  if (section === 'virtual-u') renderVirtualU();
+  else if (section === 'open-ed') renderOpenEd();
+  else if (section === 'free-courses') renderFreeCourses();
+  else if (section === 'faq') renderFAQ();
+}
+
+function renderBroadcast() {
+  let html = '<h2>📢 بث إشعار للمشتركين</h2>';
+  html += '<div class="card"><div class="card-header"><h3>إرسال إشعار فوري لجميع مشتركي الإشعارات</h3></div>';
+  html += `<div class="form-group"><label>العنوان</label><input type="text" id="bcTitle" maxlength="500" placeholder="مثال: انطلاق التسجيل في المفاضلة"></div>`;
+  html += `<div class="form-group"><label>نص الإشعار</label><textarea id="bcMessage" maxlength="500" placeholder="مثال: فُتح باب التسجيل في المفاضلة 2026..." style="min-height:100px"></textarea></div>`;
+  html += `<div class="form-group"><label>رابط الانتقال (اختياري — يُفترض الصفحة الرئيسية)</label><input type="text" id="bcUrl" maxlength="500" placeholder="https://altahhan.vercel.app/"></div>`;
+  html += `<div class="form-actions"><button class="btn btn-primary" onclick="sendBroadcast()">📨 بث الإشعار الآن</button></div></div>`;
+  html += '<div class="card"><p style="color:var(--text-soft)">يُرسل الإشعار إلى كل متصفح فعّل زر الجرس 🔔، ويُحذف تلقائياً الاشتراكات المنتهية الصلاحية (410/404).</p></div>';
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+async function sendBroadcast() {
+  const title = document.getElementById('bcTitle').value.trim();
+  const message = document.getElementById('bcMessage').value.trim();
+  if (!title && !message) { toast('أدخل العنوان أو نص الإشعار', true); return; }
+  const url = document.getElementById('bcUrl').value.trim() || '/';
+  try {
+    const res = await fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': TOKEN },
+      body: JSON.stringify({ title, message, url })
+    });
+    const d = await res.json();
+    if (d.ok) toast('✅ تم الإرسال إلى ' + d.sent + ' جهاز' + (d.failed ? ' (فشل ' + d.failed + ')' : ''));
+    else toast(d.error || 'فشل الإرسال', true);
+  } catch (e) { toast('خطأ في الاتصال', true); }
+}
+
+function renderOverview() {
+  document.getElementById('mainContent').innerHTML = `
+    <h2>مرحباً بك في لوحة التحكم</h2>
+    <div class="stats-row">
+      <div class="stat-card"><div class="num" id="statVU">—</div><div class="label">programs</div></div>
+      <div class="stat-card"><div class="num" id="statOE">—</div><div class="label">specializations</div></div>
+      <div class="stat-card"><div class="num" id="statFC">—</div><div class="label">courses</div></div>
+      <div class="stat-card"><div class="num" id="statFAQ">—</div><div class="label">faq items</div></div>
+    </div>
+    <div class="card"><p style="color:var(--text-soft)">اختر قسماً من القائمة الجانبية للبدء بالتعديل.</p></div>`;
+  loadStats();
+}
+
+async function loadStats() {
+  try {
+    const [vu, oe, fc, faq] = await Promise.all([
+      apiCall('virtual-u', 'GET'),
+      apiCall('open-education', 'GET'),
+      apiCall('free-courses', 'GET'),
+      apiCall('faq', 'GET')
+    ]);
+    const d = vu.data || {};
+    const vuCount = (d.institutes||[]).length + (d.bachelors||[]).length + (d.upgrades||[]).length + (d.masters||[]).length;
+    document.getElementById('statVU').textContent = vuCount;
+    document.getElementById('statOE').textContent = ((oe.data||{}).specializations||[]).length;
+    document.getElementById('statFC').textContent = ((fc.data||{}).courses||[]).length;
+    document.getElementById('statFAQ').textContent = ((faq.data||{}).items||[]).length;
+  } catch (e) {}
+}
+
+async function renderMufadala() {
+  let data = {};
+  try {
+    const res = await apiCall('mufadala', 'GET');
+    data = res.data || {};
+  } catch (e) {}
+  const updates = data.updates || [];
+  const notifications = data.notifications || [];
+  let html = '<h2>🎯 المفاضلة 2026</h2>';
+  html += '<div class="card" style="margin-bottom:20px"><p style="color:var(--text-soft)">أضف هنا آخر أخبار القرارات الرسمية للوزارة والتقديمات والتسجيلات.</p></div>';
+  html += renderTable('آخر الأخبار والقرارات', updates, [{key:'date',label:'التاريخ'},{key:'title',label:'العنوان'},{key:'body',label:'المحتوى'},{key:'importance',label:'الأهمية'}], 'updates');
+  html += renderTable('تنبيهات وإشعارات', notifications, [{key:'date',label:'التاريخ'},{key:'title',label:'العنوان'},{key:'body',label:'التفاصيل'}], 'notifications');
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function renderTable(title, items, fields, sectionKey) {
+  const sec = String(sectionKey);
+  const secAttr = escAttr(sec);
+  const list = Array.isArray(items) ? items : [];
+  itemsCache[sec] = list;
+  let html = `<div class="card"><div class="card-header"><h3>${esc(title)}</h3><button class="btn btn-primary" data-act="add" data-sec="${secAttr}">+ إضافة</button></div>`;
+  if (list.length === 0) { html += '<p style="color:var(--text-soft)">لا توجد بيانات. اضغط "تعبئة البيانات" أولاً.</p></div>'; return html; }
+  html += '<div style="overflow-x:auto"><table><thead><tr>';
+  fields.forEach(f => html += `<th>${esc(f.label)}</th>`);
+  html += '<th>إجراءات</th></tr></thead><tbody>';
+  list.forEach((item, i) => {
+    const key = itemKey(item, i);
+    html += '<tr>';
+    fields.forEach(f => {
+      const val = item[f.key] || '—';
+      html += `<td>${esc(String(val).substring(0, 60))}${String(val).length > 60 ? '...' : ''}</td>`;
+    });
+    html += '<td><div class="actions">'
+      + '<button class="btn btn-ghost" style="background:var(--surface-2)" data-act="edit" data-sec="' + secAttr + '" data-key="' + escAttr(key) + '">تعديل</button>'
+      + '<button class="btn btn-danger" data-act="delete" data-sec="' + secAttr + '" data-key="' + escAttr(key) + '">حذف</button>'
+      + '</div></td></tr>';
+  });
+  html += '</tbody></table></div></div>';
+  return html;
+}
+
+function itemKey(item, i) {
+  return (item && item.id != null) ? String(item.id) : '#' + i;
+}
+
+function findItem(sec, key) {
+  const list = itemsCache[String(sec)] || [];
+  for (let i = 0; i < list.length; i++) {
+    if (itemKey(list[i], i) === String(key)) return list[i];
+  }
+  return null;
+}
+
+document.getElementById('mainContent').addEventListener('click', function (e) {
+  var btn = e.target && e.target.closest ? e.target.closest('button[data-act]') : null;
+  if (!btn) return;
+  var act = btn.getAttribute('data-act');
+  var sec = btn.getAttribute('data-sec');
+  if (act === 'add') { openAddModal(sec); return; }
+  if (act === 'edit' || act === 'delete') {
+    var item = findItem(sec, btn.getAttribute('data-key'));
+    if (!item) { toast('تعذّر العثور على العنصر', true); return; }
+    if (act === 'edit') { if (item.id == null) { toast('لا يمكن التعديل — العنصر بلا معرّف', true); return; } openEditModal(item, sec); return; }
+    if (item.id == null) { toast('لا يمكن الحذف — العنصر بلا معرّف', true); return; }
+    deleteItem(sec, item.id);
+  }
+});
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function escAttr(s) { return esc(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+
+function renderVirtualU() {
+  const d = pageData;
+  let html = '<h2>الجامعة الافتراضية السورية</h2>';
+  html += renderTable('المعاهد', d.institutes, [{key:'name',label:'الاسم'},{key:'code',label:'الكود'},{key:'specialties',label:'التخصصات'},{key:'duration',label:'المدة'},{key:'feePerCourse',label:'الرسوم'}], 'institutes');
+  html += renderTable('الإجازات', d.bachelors, [{key:'name',label:'الاسم'},{key:'code',label:'الكود'},{key:'specialties',label:'التخصصات'},{key:'minGrade',label:'الحد الأدنى'},{key:'feePerCourse',label:'الرسوم'}], 'bachelors');
+  html += renderTable('الترقيات', d.upgrades, [{key:'name',label:'الاسم'},{key:'code',label:'الكود'},{key:'specialties',label:'التخصصات'},{key:'duration',label:'المدة'}], 'upgrades');
+  html += renderTable('الدراسات العليا', d.masters, [{key:'name',label:'الاسم'},{key:'code',label:'الكود'},{key:'duration',label:'المدة'},{key:'feePerCourse',label:'الرسوم'}], 'masters');
+  html += renderTable('مراكز التسجيل داخل سوريا', d.centersInside, [{key:'city',label:'المدينة'},{key:'email',label:'البريد'}], 'centersInside');
+  html += renderTable('مراكز التسجيل خارج سوريا', d.centersOutside, [{key:'city',label:'المدينة'},{key:'email',label:'البريد'}], 'centersOutside');
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function renderOpenEd() {
+  const d = pageData;
+  let html = '<h2>التعليم المفتوح في سوريا</h2>';
+  html += renderTable('التخصصات', d.specializations, [{key:'icon',label:'الأيقونة'},{key:'title',label:'التخصص'},{key:'subtitle',label:'التفاصيل'}], 'specializations');
+  html += renderTable('الجامعات', d.universities, [{key:'name',label:'الجامعة'}], 'universities');
+  html += renderTable('الأسئلة الشائعة', d.faq, [{key:'question',label:'السؤال'},{key:'answer',label:'الجواب'}], 'faq');
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function renderFreeCourses() {
+  const d = pageData;
+  let html = '<h2>الدورات المجانية</h2>';
+  html += renderTable('الدورات', d.courses, [{key:'title',label:'الدورة'},{key:'platform',label:'المنصة'},{key:'category',label:'الفئة'},{key:'url',label:'الرابط'}], 'courses');
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function renderFAQ() {
+  const d = pageData;
+  let html = '<h2>الأسئلة الشائعة</h2>';
+  html += renderTable('الأسئلة', d.items, [{key:'icon',label:'الأيقونة'},{key:'question',label:'السؤال'},{key:'answer',label:'الجواب'}], 'items');
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+const FIELD_CONFIGS = {
+  institutes: [{key:'name',label:'الاسم',type:'input'},{key:'code',label:'الكود',type:'input'},{key:'level',label:'المستوى',type:'input'},{key:'specialties',label:'التخصصات',type:'input'},{key:'duration',label:'المدة',type:'input'},{key:'language',label:'اللغة',type:'input'},{key:'englishLevels',label:'مستويات الإنكليزية',type:'input'},{key:'admission',label:'شروط القبول',type:'textarea'},{key:'totalCourses',label:'عدد المقررات',type:'input'},{key:'feePerCourse',label:'رسوم المقرر',type:'input'},{key:'feeEnglish',label:'رسوم الإنكليزية',type:'input'},{key:'note',label:'ملاحظة',type:'input'}],
+  bachelors: [{key:'name',label:'الاسم',type:'input'},{key:'code',label:'الكود',type:'input'},{key:'specialties',label:'التخصصات',type:'input'},{key:'duration',label:'المدة',type:'input'},{key:'minGrade',label:'الحد الأدنى',type:'input'},{key:'totalCourses',label:'عدد المقررات',type:'input'},{key:'feePerCourse',label:'رسوم المقرر',type:'input'},{key:'note',label:'ملاحظة',type:'input'}],
+  upgrades: [{key:'name',label:'الاسم',type:'input'},{key:'code',label:'الكود',type:'input'},{key:'specialties',label:'التخصصات',type:'input'},{key:'duration',label:'المدة',type:'input'},{key:'feePerCourse',label:'رسوم المقرر',type:'input'}],
+  masters: [{key:'name',label:'الاسم',type:'input'},{key:'code',label:'الكود',type:'input'},{key:'duration',label:'المدة',type:'input'},{key:'feePerCourse',label:'رسوم المقرر',type:'input'}],
+  centersInside: [{key:'city',label:'المدينة',type:'input'},{key:'email',label:'البريد الإلكتروني',type:'input'}],
+  centersOutside: [{key:'city',label:'المدينة',type:'input'},{key:'email',label:'البريد الإلكتروني',type:'input'}],
+  specializations: [{key:'icon',label:'الأيقونة (emoji)',type:'input'},{key:'title',label:'التخصص',type:'input'},{key:'subtitle',label:'التفاصيل',type:'input'}],
+  universities: [{key:'name',label:'اسم الجامعة',type:'input'}],
+  faq: [{key:'question',label:'السؤال',type:'textarea'},{key:'answer',label:'الجواب',type:'textarea'}],
+  courses: [{key:'icon',label:'الأيقونة (emoji)',type:'input'},{key:'title',label:'اسم الدورة',type:'input'},{key:'platform',label:'المنصة',type:'input'},{key:'category',label:'الفئة',type:'input'},{key:'description',label:'الوصف',type:'textarea'},{key:'url',label:'الرابط',type:'input'}],
+  items: [{key:'icon',label:'الأيقونة (emoji)',type:'input'},{key:'question',label:'السؤال',type:'textarea'},{key:'answer',label:'الجواب',type:'textarea'}],
+  updates: [{key:'date',label:'التاريخ',type:'input'},{key:'title',label:'العنوان',type:'input'},{key:'body',label:'المحتوى',type:'textarea'},{key:'importance',label:'الأهمية (عالي/متوسط/منخفض)',type:'input'}],
+  notifications: [{key:'date',label:'التاريخ',type:'input'},{key:'title',label:'العنوان',type:'input'},{key:'body',label:'التفاصيل',type:'textarea'}]
+};
+
+function openAddModal(sectionKey) {
+  const fields = FIELD_CONFIGS[sectionKey] || [];
+  let html = `<h3>إضافة جديد — ${esc(sectionKey)}</h3>`;
+  fields.forEach(f => {
+    html += `<div class="form-group"><label>${esc(f.label)}</label>`;
+    if (f.type === 'textarea') html += `<textarea id="field_${escAttr(f.key)}"></textarea>`;
+    else html += `<input type="text" id="field_${escAttr(f.key)}">`;
+    html += '</div>';
+  });
+  html += `<div class="form-actions"><button class="btn btn-primary" data-modal="save" data-sec="${escAttr(String(sectionKey))}">حفظ</button><button class="btn btn-ghost" data-modal="close">إلغاء</button></div>`;
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function openEditModal(item, sectionKey) {
+  const fields = FIELD_CONFIGS[sectionKey] || [];
+  let html = `<h3>تعديل — ${esc(sectionKey)}</h3>`;
+  fields.forEach(f => {
+    const val = item[f.key] || '';
+    html += `<div class="form-group"><label>${esc(f.label)}</label>`;
+    if (f.type === 'textarea') html += `<textarea id="field_${escAttr(f.key)}">${esc(val)}</textarea>`;
+    else html += `<input type="text" id="field_${escAttr(f.key)}" value="${escAttr(String(val))}">`;
+    html += '</div>';
+  });
+  html += `<div class="form-actions"><button class="btn btn-primary" data-modal="update" data-sec="${escAttr(String(sectionKey))}" data-id="${escAttr(String(item.id))}">تحديث</button><button class="btn btn-ghost" data-modal="close">إلغاء</button></div>`;
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+document.getElementById('modalContent').addEventListener('click', function (e) {
+  var btn = e.target && e.target.closest ? e.target.closest('button[data-modal]') : null;
+  if (!btn) return;
+  var act = btn.getAttribute('data-modal');
+  if (act === 'close') { closeModal(); return; }
+  if (act === 'save') { saveItem(btn.getAttribute('data-sec')); return; }
+  if (act === 'update') { updateItem(btn.getAttribute('data-sec'), btn.getAttribute('data-id')); }
+});
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+function getFormData(sectionKey) {
+  const fields = FIELD_CONFIGS[sectionKey] || [];
+  const item = {};
+  fields.forEach(f => {
+    const el = document.getElementById('field_' + f.key);
+    item[f.key] = el ? el.value.trim() : '';
+  });
+  return item;
+}
+
+const PAGE_MAP = { institutes:'virtual-u', bachelors:'virtual-u', upgrades:'virtual-u', masters:'virtual-u', centersInside:'virtual-u', centersOutside:'virtual-u', specializations:'open-education', universities:'open-education', faq:'open-education', courses:'free-courses', items:'faq', updates:'mufadala', notifications:'mufadala' };
+
+function targetPage(sectionKey) {
+  const page = PAGE_MAP[sectionKey];
+  if (!page) { toast('قسم غير معروف — تعذّر الحفظ', true); return null; }
+  return page;
+}
+
+async function saveItem(sectionKey) {
+  const item = getFormData(sectionKey);
+  if (!Object.keys(item).some(k => item[k])) { toast('أدخل البيانات', true); return; }
+  const page = targetPage(sectionKey);
+  if (!page) return;
+  try {
+    const res = await apiCall(page, 'POST', { action: 'add', section: sectionKey, item });
+    if (res.ok) { toast('تمت الإضافة بنجاح'); closeModal(); showSection(currentSection); }
+    else toast(res.error || 'خطأ', true);
+  } catch (e) { toast('خطأ في الاتصال', true); }
+}
+
+async function updateItem(sectionKey, id) {
+  const item = getFormData(sectionKey);
+  const page = targetPage(sectionKey);
+  if (!page) return;
+  try {
+    const res = await apiCall(page, 'POST', { action: 'update', section: sectionKey, id, item });
+    if (res.ok) { toast('تم التحديث'); closeModal(); showSection(currentSection); }
+    else toast(res.error || 'خطأ', true);
+  } catch (e) { toast('خطأ في الاتصال', true); }
+}
+
+async function deleteItem(sectionKey, id) {
+  if (!confirm('هل أنت متأكد من الحذف؟')) return;
+  const page = targetPage(sectionKey);
+  if (!page) return;
+  try {
+    const res = await apiCall(page, 'POST', { action: 'delete', section: sectionKey, id });
+    if (res.ok) { toast('تم الحذف'); showSection(currentSection); }
+    else toast(res.error || 'خطأ', true);
+  } catch (e) { toast('خطأ في الاتصال', true); }
+}
+
+async function boot() {
+  if (!TOKEN) return;
+  try {
+    const res = await fetch('/api/content?page=mufadala&action=admin', { headers: { 'x-admin-token': TOKEN } });
+    if (res.status === 401 || !res.ok) throw new Error('bad');
+    const d = await res.json();
+    if (!d || d.error) throw new Error('bad');
+    document.getElementById('loginWrap').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    showSection('overview');
+  } catch (e) {
+    TOKEN = '';
+    sessionStorage.removeItem('admin_token'); localStorage.removeItem('admin_token');
+  }
+}
+boot();
+
+document.getElementById('tokenInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+<script src="screenshot-guard.js" defer></script>
+</body>
+</html>

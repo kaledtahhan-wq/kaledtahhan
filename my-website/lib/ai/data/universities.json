@@ -1,0 +1,15 @@
+[
+  { "id": "ud", "name": "جامعة دمشق", "city": "دمشق", "type": "public", "verified": true },
+  { "id": "uh", "name": "جامعة حلب", "city": "حلب", "type": "public", "verified": true },
+  { "id": "ut", "name": "جامعة تشرين", "city": "اللاذقية", "type": "public", "verified": true },
+  { "id": "ub", "name": "جامعة البعث", "city": "حمص", "type": "public", "verified": true },
+  { "id": "uf", "name": "جامعة الفرات", "city": "دير الزور", "type": "public", "verified": true },
+  { "id": "uha", "name": "جامعة حماة", "city": "حماة", "type": "public", "verified": true },
+  { "id": "uta", "name": "جامعة طرطوس", "city": "طرطوس", "type": "public", "verified": true },
+  { "id": "usu", "name": "جامعة السويداء", "city": "السويداء", "type": "public", "verified": true },
+  { "id": "auv", "name": "الجامعة الافتراضية السورية", "city": "دمشق (عن بُعد)", "type": "virtual", "verified": true },
+  { "id": "iust", "name": "الجامعة الدولية للعلوم والتكنولوجيا", "city": "دمشق", "type": "private", "verified": true },
+  { "id": "aia", "name": "الجامعة العربية الدولية", "city": "دمشق", "type": "private", "verified": true },
+  { "id": "wadi", "name": "جامعة الوادي الدولية", "city": "حمص", "type": "private", "verified": true },
+  { "id": "sham", "name": "جامعة الشام الخاصة", "city": "دمشق", "type": "private", "verified": true }
+]

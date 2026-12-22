@@ -1,0 +1,9 @@
+@import url('quiz-refresh.css');
+/* نموذج 3: عصري نابض ونتيجة شاملة */
+#bousla .quiz-panel{background:linear-gradient(150deg,rgba(14,107,78,.08),#fff 45%,rgba(233,155,12,.12));border:1px solid rgba(14,107,78,.18)}
+#bousla .option-btn{border-radius:20px;background:linear-gradient(120deg,#fff,rgba(14,107,78,.05))}
+#bousla .option-btn:hover{border-color:#e99b0c;box-shadow:0 10px 24px rgba(233,155,12,.25)}
+#bousla .result-hero{background:linear-gradient(135deg,#0e6b4e,#2e8b6c);color:#fff;border-radius:20px;padding:20px;text-align:center}
+#bousla .result-hero p{color:#eafff5}
+#bousla .mini-card{border-radius:18px;padding:16px}
+#bousla .dom-bars{margin:14px 0}

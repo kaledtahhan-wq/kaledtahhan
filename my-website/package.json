@@ -1,0 +1,25 @@
+{
+  "name": "altahhan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "┘à┘ê┘é╪╣ ┘à╪▒┘â╪▓ ╪د┘╪╖╪ص╪د┘ ╪د┘╪ز╪╣┘┘è┘à┘è",
+  "main": "preview-server.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:atlas": "node scripts/build-atlas-data.mjs",
+    "preview": "node preview-server.js",
+    "test": "node tests/smoke.js",
+    "check": "node --check api/lib.js && node --check api/content.js && node --check api/seed.js && node --check api/ai-chat.js && node --check api/ai-welcome.js && node --check api/news.js && node --check api/notify.js && node --check api/announcement.js && node --check api/backup.js && node --check lib/ai/run.js && node --check lib/ai/intent.js && node --check lib/ai/kb.js && node --check lib/ai/atlas.js && node --check lib/ai/profile.js && node --check lib/ai/prompts.js && node --check lib/ai/sources.js && node --check app.js && node --check mufadala-2026-data.js && node --check achievement-cards.js && node --check story-ui.js && node --check telegram-app.js && node --check sw.js && node --check ai-widget.js && node --check scripts/build.mjs && node --check tests/smoke.js",
+    "bump": "node scripts/bump-sw-version.mjs"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.39.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.28.2",
+    "micro": "^9.3.4",
+    "pg": "^8.14.1"
+  }
+}

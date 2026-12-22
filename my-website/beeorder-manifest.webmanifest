@@ -1,0 +1,16 @@
+{
+  "name": "مركز الطحان | وجهتك الطلابية",
+  "short_name": "مركز الطحان",
+  "description": "موسوعة الاختصاصات، حاسبة المفاضلة، الجامعة الافتراضية، الدورات والقنوات الطلابية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e6b4e",
+  "theme_color": "#0e6b4e",
+  "icons": [
+    {"src": "assets/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/logo-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

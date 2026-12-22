@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<meta name="description" content="بوصلة الطحان: مساعد البكالوريا وحاسبة المفاضلة داخل تيليجرام.">
+<link rel="canonical" href="https://altahhan.vercel.app/telegram.html">
+<meta name="theme-color" content="#17212b">
+<title>بوصلة الطحان — مساعد البكالوريا</title>
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="telegram-app.css">
+<script src="https://telegram.org/js/telegram-web-app.js?58" defer></script>
+<script src="telegram-app.js" defer></script>
+<script src="push-client.js" defer></script>
+  <link rel="stylesheet" href="channels.css">
+<link rel="stylesheet" href="site-redesign.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مركز الطحان">
+<meta property="og:title" content="مساعد البكالوريا — مركز الطحان">
+<meta property="og:description" content="مساعد البكالوريا من مركز الطحان: مواد وملخصات وتدريب لطلاب الشهادة الثانوية في سوريا.">
+<meta property="og:url" content="https://altahhan.vercel.app/telegram.html">
+<meta property="og:image" content="https://altahhan.vercel.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مساعد البكالوريا — مركز الطحان">
+<meta name="twitter:description" content="مساعد البكالوريا من مركز الطحان: مواد وملخصات وتدريب لطلاب الشهادة الثانوية في سوريا.">
+<link rel="stylesheet" href="tahhan-shell.css">
+</head>
+<body data-ts-lite>
+<div id="tgApp">
+  <header class="tg-head">
+    <div class="tg-mark" aria-hidden="true">🧭</div>
+    <div class="tg-head-txt">
+      <p class="tg-hello" id="tgGreeting">أهلاً بك</p>
+      <p class="tg-sub" id="tgUser">بوصلة الطحان — تيليجرام</p>
+    </div>
+    <span class="tg-badge" id="tgBadge">…</span>
+    <button class="push-subscribe-btn" id="push-subscribe" aria-label="تفعيل إشعارات المتصفح" title="تفعيل إشعارات المتصفح"><span class="bell-emoji">🔔</span></button>
+  </header>
+
+  <nav class="tg-tabs" role="tablist" aria-label="أقسام التطبيق">
+    <button class="tg-tab" id="tabChat" type="button" role="tab" aria-selected="true" aria-controls="viewChat">المحادثة</button>
+    <button class="tg-tab" id="tabCalc" type="button" role="tab" aria-selected="false" aria-controls="viewCalc">حاسبة المفاضلة</button>
+  </nav>
+
+  <section class="tg-card tg-chat" id="viewChat" role="tabpanel" aria-labelledby="tabChat">
+    <div class="tg-log" id="chatLog" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="tg-quick" id="quickRow"></div>
+    <form class="tg-form" id="chatForm" autocomplete="off">
+      <label class="tg-hint" for="chatInput" hidden>رسالتك</label>
+      <textarea class="tg-input" id="chatInput" rows="1" maxlength="2000" placeholder="اكتب سؤالك…" enterkeyhint="send"></textarea>
+      <button class="tg-send" id="sendBtn" type="submit">إرسال</button>
+    </form>
+    <p class="tg-hint" id="chatHint"></p>
+  </section>
+
+  <section class="tg-card" id="viewCalc" role="tabpanel" aria-labelledby="tabCalc" hidden>
+    <div class="tg-field">
+      <label for="calcTrack">المسار</label>
+      <select id="calcTrack">
+        <option value="science">علمي</option>
+        <option value="literary">أدبي</option>
+      </select>
+    </div>
+    <div class="tg-field">
+      <label for="calcSum">مجموع الدرجات</label>
+      <input id="calcSum" type="number" inputmode="decimal" min="0" max="10000" step="0.5" placeholder="مثال: 2040">
+    </div>
+    <div class="tg-field">
+      <label for="calcTotal">الحد الأعلى للمسار</label>
+      <input id="calcTotal" type="number" inputmode="decimal" min="1" max="10000" step="1" value="2400">
+    </div>
+    <div class="tg-actions">
+      <button class="tg-btn primary" id="calcRun" type="button">احسب النسبة</button>
+      <button class="tg-btn ghost" id="openFullCalc" type="button">الحاسبة الكاملة</button>
+    </div>
+    <div class="tg-result" id="calcOut" hidden>
+      <div class="ring" id="calcRing"><b id="ringValue">—</b></div>
+      <div class="ring-txt">
+        <b id="bandLabel">—</b>
+        <span id="calcNote"></span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="tg-foot">
+    <a href="https://altahhan.vercel.app/" target="_blank" rel="noopener">الموقع الكامل</a>
+  </footer>
+</div>
+<div class="wa-ch-banner"><img src="assets/channels/syrian.jpg" alt="شعار التجمع الطلابي السوري" width="72" height="72" loading="lazy"><div><h3>التجمع الطلابي السوري على واتساب</h3><p>يرافق الطالب من الإعدادي إلى الجامعة. تابع القناة حتى يوصلك كل جديد.</p></div><a target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb8MZUwBKfhvMzgUyV0p">انضم للقناة</a></div>
+<script src="site-boot.js" defer></script>
+<script src="tahhan-shell.js" defer></script>
+</body>
+</html>

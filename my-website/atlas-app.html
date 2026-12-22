@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>موسوعة الاختصاصات</title>
+<meta name="description" content="موسوعة تفاعلية فيها 82 تخصصاً ومساراً: المقررات والمهارات والوظائف والرواتب، مع مقارنة بين التخصصات.">
+<link rel="canonical" href="https://altahhan.vercel.app/atlas.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;800&display=swap">
+<style>
+:root{--paper:#f2f5f8;--ink:#10203a;--muted:#5d6b80;--card:#fff;--line:#dbe2ea;--soft:#eaeff5;--acc:#0b6e8a;--accink:#fff;--mark:#ffd45c;--sh:0 1px 2px rgba(16,32,58,.06),0 8px 24px -12px rgba(16,32,58,.18);color-scheme:light;
+box-sizing:border-box;padding-top:0;padding-bottom:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b1220;--ink:#e6ecf5;--muted:#94a3b8;--card:#131c2e;--line:#243049;--soft:#1a2540;--acc:#4cc3dd;--accink:#06202b;--mark:#e0b030;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -12px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0b1220;--ink:#e6ecf5;--muted:#94a3b8;--card:#131c2e;--line:#243049;--soft:#1a2540;--acc:#4cc3dd;--accink:#06202b;--mark:#e0b030;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -12px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:0;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.7 'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:0;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px 56px}
+.hero{padding:44px 0 22px;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.hero{background:none;border-bottom:1px solid var(--line)}
+h1{font:800 clamp(1.9rem,5vw,3.1rem)/1.25 'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif;margin:0 0 8px;letter-spacing:0}
+.hero p{margin:0;color:var(--muted);max-width:54ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;box-shadow:var(--sh)}
+.stat b{font:800 1.35rem 'Noto Kufi Arabic',sans-serif;display:block;line-height:1.3}.stat span{color:var(--muted);font-size:.8rem}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:1.15rem;box-shadow:var(--sh)}
+.bar{position:sticky;top:0;top:env(safe-area-inset-top,0px);z-index:40;background:var(--paper);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.tab{flex:none;display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .95rem inherit;font-family:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab small{font-weight:500;color:var(--muted);font-size:.78rem}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.tab[aria-selected="true"] small{color:inherit;opacity:.75}
+.majors{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+.mj{flex:none;display:flex;align-items:center;gap:6px;padding:5px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .85rem inherit;font-family:inherit;cursor:pointer;border-inline-start:4px solid var(--c)}
+.mj[aria-pressed="true"]{background:var(--c);color:#fff;border-color:var(--c)}
+.mj:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.status b{color:var(--ink);font:800 1.15rem 'Noto Kufi Arabic',sans-serif;margin-inline-end:8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{position:relative;flex:1 1 280px}
+.search input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:0 44px 0 70px;outline:none}
+.search input:focus,.btn:focus-visible,.tab:focus-visible,.icon-btn:focus-visible,.chead:focus-visible,.star:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.search i{position:absolute;right:14px;top:9px;font-style:normal;opacity:.7}
+.search kbd{position:absolute;left:12px;top:10px;font:500 .75rem inherit;font-family:inherit;border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--muted);background:var(--soft)}
+.btn{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .88rem inherit;font-family:inherit;cursor:pointer}
+.btn:hover,.btn.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.status{color:var(--muted);font-size:.85rem;margin:14px 2px 10px;min-height:1.6em}
+.grid{columns:300px;column-gap:16px}
+.card{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 16px;box-shadow:var(--sh);border-top:4px solid var(--c);overflow:hidden}
+.enter .card{animation:rise .45s both;animation-delay:calc(var(--i)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.chead{display:flex;align-items:center;gap:10px;width:calc(100% - 44px);padding:13px 16px;background:none;border:0;color:inherit;font:inherit;text-align:right;cursor:pointer}
+.chead .t{font-weight:600;flex:1}.chead .ic{font-size:1.2rem}
+.chead .n{background:var(--soft);color:var(--muted);border-radius:99px;padding:0 9px;font-size:.75rem}
+.chead .chev{transition:transform .2s;color:var(--muted)}.card.closed .chev{transform:rotate(90deg)}
+.top{display:flex;align-items:center}.star{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:1.1rem;color:var(--muted)}.star.on{color:#e8a100}
+.src{padding:0 16px;color:var(--muted);font-size:.78rem;margin-top:-6px}
+.body{padding:2px 16px 16px}.card.closed .body{display:none}
+.gt{font-weight:600;font-size:.85rem;margin:12px 0 6px;color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--soft);border-radius:12px;padding:2px 10px;font-size:.86rem}
+.list{margin:0;padding:0;list-style:none}.list li{position:relative;padding:5px 16px 5px 0;font-size:.88rem;border-bottom:1px dashed var(--line)}
+.list li:last-child{border:0}.list li::before{content:"";position:absolute;right:0;top:15px;width:7px;height:7px;border-radius:2px;background:var(--c)}
+.tiles{display:grid;gap:8px}.tile{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.tile b{font:800 1rem 'Noto Kufi Arabic',sans-serif;color:var(--c);direction:rtl;text-align:left}.tile span{font-size:.88rem}
+mark{background:var(--mark);color:#10203a;border-radius:3px;padding:0 2px}
+.empty{text-align:center;color:var(--muted);padding:48px 12px;border:1px dashed var(--line);border-radius:12px}
+@media (prefers-reduced-motion:reduce){.enter .card{animation:none}.chev{transition:none}}
+@media (max-width:600px){.hero{padding-top:28px}.wrap{padding:0 12px 40px}}
+
+.chead{width:100%}
+.hero p{margin-top:6px}
+.bar .tools{margin-top:0}
+.btn small{margin-inline-start:6px;opacity:.7}
+.tab.sm{padding:4px 12px;font-size:.82rem;border-radius:99px}
+.rowlbl{color:var(--muted);font-size:.8rem;margin:10px 2px 6px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.mc{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px;box-shadow:var(--sh);cursor:pointer;transition:transform .18s,border-color .18s}
+.mc:hover{transform:translateY(-3px);border-color:var(--c)}.mc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* أزرار الفلاتر الرئيسية: لون صلب مميز للزر الأساسي، بلا توهج */
+[data-fw="svu"],[data-fw="open"]{background:var(--card);color:var(--ink);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s;font-weight:500}
+[data-fw="svu"][aria-selected="true"],[data-fw="open"][aria-selected="true"]{background:#0e6b4e!important;color:#fff!important;border-color:#0e6b4e!important;font-weight:700!important;box-shadow:0 8px 18px -12px rgba(14,107,78,.5)!important}
+.mc .ic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--c);margin-bottom:8px}
+.mc .ic svg{width:22px;height:22px}
+.mc h3{font:800 1.05rem 'Noto Kufi Arabic',sans-serif;margin:0}
+.mc .cat{color:var(--muted);font-size:.78rem}
+.mc .sum{color:var(--muted);font-size:.86rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0}
+.mc .sal{font-size:.8rem;background:var(--soft);border-radius:8px;padding:2px 10px;align-self:flex-start}
+.mc .meta{margin-top:auto;padding-top:8px;color:var(--muted);font-size:.78rem;display:flex;justify-content:space-between;align-items:center}
+.mc .star{position:absolute;left:4px;top:4px;width:40px;height:40px}
+.crumb{padding:18px 0 0}.dh{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 0 10px}
+.dh .big{width:76px;height:76px;border-radius:12px;background:var(--c);display:grid;place-items:center;flex:none}
+.dh .big svg{width:34px;height:34px}
+.dh h2{font:800 clamp(1.6rem,4vw,2.3rem)/1.3 'Noto Kufi Arabic',sans-serif;margin:0}
+.dh p{margin:4px 0 0;color:var(--muted);max-width:64ch}.acts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+button.src{background:none;border:0;font:inherit;font-size:.78rem;cursor:pointer;text-decoration:underline;text-align:right}
+.ct{font:800 1.05rem 'Noto Kufi Arabic',sans-serif;margin:24px 0 10px}.cmpgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmpgrid .card{margin:0}.list li.sh{background:var(--soft);border-radius:6px;font-weight:600}
+select{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:0 12px;flex:1 1 200px}
+.muted{color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0;width:min(560px,92vw);margin:12vh auto 0;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(8,14,26,.55)}
+#pq{width:100%;height:56px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:1.05rem;padding:0 20px;outline:none}
+#pl{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}#pl li.muted{padding:12px}
+#pl button{width:100%;display:flex;justify-content:space-between;gap:10px;background:none;border:0;border-radius:10px;padding:10px 12px;color:inherit;font:inherit;cursor:pointer;text-align:right}
+#pl button.on,#pl button:hover{background:var(--soft)}#pl small{color:var(--muted)}
+.toast{position:fixed;inset-inline:0;bottom:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+@media (max-width:600px){.cmpgrid{grid-template-columns:1fr}}
+
+/* ===== motion ===== */
+.prog{position:fixed;top:0;inset-inline:0;height:3px;background:var(--acc);transform-origin:right;transform:scaleX(var(--p,0));z-index:80}
+.hero{position:relative;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>div,.hero>button{position:relative;z-index:1}
+h1 .w{display:inline-block;animation:wrd .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*80ms + 120ms)}
+.hero p{animation:wrd .9s cubic-bezier(.2,.8,.2,1) .5s both}
+@keyframes wrd{from{opacity:0;transform:translateY(.7em)}}
+.bar{background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{transition:transform .2s,background .2s,color .2s}.btn:active{transform:scale(.97)}
+.mq{overflow-x:auto;margin-top:16px;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+.mq-t{display:flex;gap:10px;width:max-content}
+.mqi{flex:none;padding:6px 14px;border-radius:99px;border:1px solid var(--line);border-inline-start:4px solid var(--c);background:var(--card);color:var(--ink);font:500 .85rem inherit;font-family:inherit;cursor:pointer}
+.mqi:hover{background:var(--soft)}
+.rv{opacity:0;transform:translateY(20px)}
+.rv.in{opacity:1;transform:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*55ms)}
+.motion-off .rv{opacity:1;transform:none}
+.mc::after{content:none}
+.fresh .dh .big{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-10deg)}}
+::view-transition-old(root){animation:.22s ease both vo}::view-transition-new(root){animation:.45s cubic-bezier(.2,.8,.2,1) both vi}
+@keyframes vo{to{opacity:0;transform:translateY(-8px)}}@keyframes vi{from{opacity:0;transform:translateY(16px)}}
+.motion-off *,.motion-off *::before,.motion-off *::after{animation:none!important;transition:none!important}
+.atlas-embedded .hero>div{display:none}
+/* theme toggle hidden everywhere: light/dark follows the host site (or the OS on the standalone page) */
+#theme{display:none!important}
+/* وضع التضمين (embed): يبلغ ارتفاع الأطلس عشرات آلاف البكسلات ولا يتمرّر داخلياً لأن المضيء يضبط الارتفاع من الخارج،
+   فـ«نافذة» الأطلس هي كامل هذا الارتفاع. لذلك لا تصلح هنا الطبقة العلوية (modal) ولا التموضع الثابت (fixed):
+   كانت خلفية الحوار dialog::backdrop تغطي كامل الأطلس كغطاء ضبابي داكن، ويظهر جسم الحوار نفسه بعيداً خارج الشاشة.
+   نجعله لوحًا عاديًا مربوطًا بشريط الأدوات فوقه. */
+.atlas-embedded dialog{position:absolute;top:0;inset-inline:0;margin:0 auto;width:min(560px,calc(100% - 24px));max-height:min(70vh,460px);overflow:hidden;box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
+.atlas-embedded dialog::backdrop{background:none}
+.atlas-embedded #pq{padding-inline-end:52px}
+.atlas-embedded #pl{max-height:340px}
+.atlas-embedded .pal-close{position:absolute;top:11px;inset-inline-end:10px;width:34px;height:34px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.atlas-embedded .pal-close:hover{background:var(--card)}
+.atlas-embedded .toast{position:absolute;bottom:auto;top:0}
+.wh{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.wh span{font-size:.72rem;background:var(--soft);border-radius:8px;padding:2px 8px}.where .body{padding:0 16px 14px}.where h4{margin:12px 0 4px;font-size:.9rem}.where small{color:var(--muted);font-size:.78rem}.where p{margin:12px 0 6px}.where a{color:var(--acc);font-weight:600;font-size:.85rem;margin-inline-end:14px}
+</style>
+<script src="atlas-early.js"></script>
+<script src="push-client.js" defer></script>
+<link rel="stylesheet" href="site-redesign.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مركز الطحان">
+<meta property="og:title" content="موسوعة الاختصاصات | مركز الطحان">
+<meta property="og:description" content="موسوعة تفاعلية فيها 82 تخصصاً ومساراً: المقررات والمهارات والوظائف والرواتب، مع مقارنة بين التخصصات.">
+<meta property="og:url" content="https://altahhan.vercel.app/atlas-app.html">
+<meta property="og:image" content="https://altahhan.vercel.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="موسوعة الاختصاصات | مركز الطحان">
+<meta name="twitter:description" content="موسوعة تفاعلية فيها 82 تخصصاً ومساراً: المقررات والمهارات والوظائف والرواتب، مع مقارنة بين التخصصات.">
+<link rel="stylesheet" href="tahhan-shell.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="prog"></div>
+<div class="wrap">
+<header class="hero"><canvas id="fx" aria-hidden="true"></canvas>
+  <div><h1>موسوعة الاختصاصات</h1><p>اختر تخصصاً لتصل إلى مقرراته ومهاراته ووظائفه ورواتبه، أو قارن بين تخصصين جنباً إلى جنب.</p></div>
+  <button class="icon-btn" id="theme" aria-label="تبديل المظهر">🌙</button>
+  <button class="push-subscribe-btn" id="push-subscribe" aria-label="تفعيل إشعارات المتصفح" title="تفعيل إشعارات المتصفح"><span class="bell-emoji">🔔</span></button>
+</header>
+<div class="mq" id="mq"></div>
+<div class="bar"><div class="tools">
+  <label class="search"><i>🔍</i><input id="sq" type="search" placeholder="ابحث في محتوى كل التخصصات…" autocomplete="off"><kbd>/</kbd></label>
+  <button class="btn" id="palbtn">تنقّل سريع<small>Ctrl K</small></button>
+  <button class="btn" id="fav">★ المفضلة<small id="fc"></small></button>
+  <button class="btn" id="mot">⏸ إيقاف الحركة</button>
+</div></div>
+<div id="view"></div>
+<footer>المحتوى للإرشاد العام. تحقق من شروط القبول والمناهج والرواتب لدى الجامعة وسوق العمل في بلدك.</footer>
+</div>
+<dialog id="dlg" aria-label="تنقل سريع"><input id="pq" placeholder="اكتب اسم تخصص أو كلية…" autocomplete="off"><ul id="pl"></ul></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="atlas-data.js"></script>
+<script src="study-options-data.js"></script>
+<script>
+const TYPES=[['overview','لمحة عامة','📖',/لمحة|ما هي|ما هو/],['courses','المقررات','📚',/مقرر|منهاج|الموضوعات|ماذا ست|ما ستتعلم/],['skills','المهارات','🛠️',/مهارات|الصفات|السمات/],['jobs','الوظائف','💼',/فرص العمل|الوظائف|الآفاق|المسارات المهنية|المجالات المهنية/],['salary','الرواتب','💰',/الرواتب/],['post','الدراسات العليا','🎓',/الدراسات العليا/],['similar','تخصصات مشابهة','🔗',/مشابهة|يتقاطع/]];
+const typeOf=t=>{const x=TYPES.find(y=>y[3].test(t));return x?x[0]:'other'};
+const MC={blue:'#2f6fed',purple:'#8a4fe0',green:'#2f9e44',amber:'#d98a0b',orange:'#d9480f',cyan:'#0c8599',slate:'#5c6b7e',indigo:'#4c5fd5',teal:'#0e9f8e',rose:'#d6336c',red:'#c92a2a'};
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const cats=treeData.children.map((c,ci)=>{const o={i:c.icon,n:c.title.replace('الكليات ',''),m:[]};
+  o.m=c.children.map((m,mi)=>{const M={id:ci+'-'+mi,i:m.icon,n:m.title,c:MC[m.color]||'#5c6b7e',cat:o};
+    M.s=m.children.map(s=>({t:s.title,i:s.icon||'•',type:typeOf(s.title),l:s.children.filter(x=>typeof x==='string'),m:M}));
+    const ov=M.s.find(s=>s.type==='overview')||M.s[0];M.sum=(ov&&ov.l[0])||'';
+    const sl=M.s.find(s=>s.type==='salary');M.sal=sl?sl.l[0]:'';M.k=M.s.reduce((a,s)=>a+s.l.length,0);return M});return o});
+const MJ=cats.flatMap(c=>c.m),BY=Object.fromEntries(MJ.map(m=>[m.id,m])),allS=MJ.flatMap(m=>m.s);
+const SO=window.STUDY_OPTIONS||{};MJ.forEach(m=>{m.o=SO[m.n]||null;m.hasS=!!(m.o&&m.o.svu);m.hasO=!!(m.o&&m.o.open)});
+let q='',favOnly=false,fc=-1,ft='',dt='',fw='';
+const fav=new Set((st('ut3-fav')||'').split(',').filter(Boolean));
+
+function hl(t,q){if(!q)return esc(t);const lo=t.toLowerCase();let o='',p=0,i;
+  while((i=lo.indexOf(q,p))>-1){o+=esc(t.slice(p,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>';p=i+q.length}
+  return o+esc(t.slice(p))}
+function card(s,idx,showMajor){
+  let ls=s.l;
+  if(q&&!s.t.toLowerCase().includes(q)&&!s.m.n.toLowerCase().includes(q))ls=ls.filter(x=>x.toLowerCase().includes(q));
+  if(!ls.length)return{html:'',shown:0};
+  let inner;
+  if(s.type==='salary'&&ls.every(x=>x.includes(':'))){
+    inner='<div class="tiles">'+ls.map(x=>{const k=x.indexOf(':');return`<div class="tile"><span>${hl(x.slice(0,k),q)}</span><b>${hl(x.slice(k+1).trim(),q)}</b></div>`}).join('')+'</div>';
+  }else if(ls.every(x=>x.length<=26))inner='<div class="chips">'+ls.map(x=>`<span>${hl(x,q)}</span>`).join('')+'</div>';
+  else inner='<ul class="list">'+ls.map(x=>`<li>${hl(x,q)}</li>`).join('')+'</ul>';
+  return{shown:ls.length,html:`<section class="card" style="--c:${s.m.c}">
+  <div class="top"><button class="chead" aria-expanded="true"><span class="ic">${em2(s.i)}</span><span class="t">${hl(s.t,q)}</span><span class="n">${ls.length}</span><span class="chev">▾</span></button></div>
+  ${showMajor?`<button class="src" style="color:${s.m.c}" data-go="m/${s.m.id}">${s.m.i} ${hl(s.m.n,q)} • ${s.m.cat.n}</button>`:''}
+  <div class="body">${inner}</div></section>`}
+}
+const EMOJI_RE=/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\s]+/u;
+const ICONS={'🎓':'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>','🌐':'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>','📖':'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'};
+const em2=e=>ICONS[e]||'';
+const cleanL=(s)=>String(s).replace(EMOJI_RE,'').trim();
+const chip=(a,label,n,on,sm)=>`<button class="tab${sm?' sm':''}" ${a} aria-selected="${on}">${clean}${n!==''?`<small>${n}</small>`:''}</button>`;
+
+function gallery(){
+  const list=MJ.filter(m=>(fc<0||m.cat===cats[fc])&&(!ft||m.s.some(s=>s.type===ft))&&(!favOnly||fav.has(m.id))&&(!fw||(fw==='svu'?m.hasS:m.hasO)));
+  const cc=chip('data-fc="-1"','الكل',MJ.length,fc<0)+cats.map((c,i)=>chip(`data-fc="${i}"`,c.i+' '+c.n,c.m.length,fc===i)).join('');
+  const tc=chip('data-ft=""','كل الأنواع','',!ft,1)+TYPES.map(t=>chip(`data-ft="${t[0]}"`,t[2]+' '+t[1],MJ.filter(m=>m.s.some(s=>s.type===t[0])).length,ft===t[0],1)).join('');
+  const cards=list.map(m=>`<article class="mc" tabindex="0" role="link" style="--c:${m.c}" data-go="m/${m.id}">
+    <button class="star ${fav.has(m.id)?'on':''}" data-fav="${m.id}" aria-label="تفضيل ${esc(m.n)}" aria-pressed="${fav.has(m.id)}">${fav.has(m.id)?'★':'☆'}</button>
+    <div class="ic">${em2(m.i)}</div><h3>${esc(m.n)}</h3><div class="cat">${em2(m.cat.i)} ${m.cat.n}</div>
+    <div class="sum">${esc(m.sum)}</div>${m.sal?`<div class="sal">${esc(m.sal)}</div>`:''}${m.hasS||m.hasO?`<div class="wh">${m.hasS?'<span>🌐 افتراضية</span>':''}${m.hasO?'<span>📖 تعليم مفتوح</span>':''}</div>`:''}
+    <div class="meta"><span>${m.s.length} أقسام</span><span>${m.k} معلومة</span></div></article>`).join('');
+  return `<div class="rowlbl">الكلية</div><div class="tabs">${cc}</div><div class="rowlbl">يحتوي على</div><div class="tabs">${tc}</div><div class="rowlbl">مكان الدراسة</div><div class="tabs">${chip('data-fw=""','الكل','',!fw,1)+chip('data-fw="svu"','🌐 الجامعة الافتراضية',MJ.filter(m=>m.hasS).length,fw==='svu',1)+chip('data-fw="open"','📖 التعليم المفتوح',MJ.filter(m=>m.hasO).length,fw==='open',1)}</div>
+  <div class="status">${list.length} تخصصاً</div>`+(cards?`<div class="gal">${cards}</div>`:`<div class="empty">${favOnly?'لم تضف أي تخصص إلى المفضلة. اضغط ☆ على أي بطاقة.':'لا توجد تخصصات مطابقة لهذا الترشيح.'}</div>`);
+}
+function where(m){const o=m.o;if(!o)return'';const a=o.svu||[],b=o.open||[];
+  const A=a.map(x=>`<li><b>${esc(x.n)}</b> <small>${esc(x.d)}</small></li>`).join(''),B=b.map(x=>`<li><b>${esc(x.n)}</b> — ${esc(x.u)} <small>(${esc(x.b)})</small></li>`).join('');
+  return `<section class="card where" style="--c:${m.c}"><div class="top"><button class="chead" aria-expanded="true"><span class="ic">📍</span><span class="t">أين أدرسه؟</span><span class="n">${a.length+b.length}</span><span class="chev">▾</span></button></div><div class="body">`
+  +(A?`<h4>🌐 الجامعة الافتراضية السورية</h4><ul class="list">${A}</ul>`:'')+(B?`<h4>📖 التعليم المفتوح 2025–2026</h4><ul class="list">${B}</ul>`:'')
+  +`<p><a href="virtual-u.html" target="_top">تفاصيل الافتراضية والرسوم</a><a href="open-education.html" target="_top">صفحة التعليم المفتوح</a></p><small>تحقق من الإعلان الرسمي لكل فصل دراسي.</small></div></section>`}
+function detail(m){
+  const types=[...new Set(m.s.map(s=>s.type))],f=fav.has(m.id);
+  const tn=t=>(TYPES.find(x=>x[0]===t)||['','أخرى','✨'])
+  const chips=chip('data-dt=""','الكل',m.s.length,!dt,1)+types.map(t=>chip(`data-dt="${t}"`,tn(t)[2]+' '+tn(t)[1],m.s.filter(s=>s.type===t).length,dt===t,1)).join('');
+  const cards=m.s.filter(s=>!dt||s.type===dt).map((s,i)=>card(s,i,false).html).join('');
+  const other=MJ.find(x=>x!==m&&x.cat===m.cat)||MJ[0];
+  document.title=m.n+' | موسوعة الاختصاصات';
+  return `<div class="crumb"><button class="btn" data-go="">→ كل التخصصات</button></div>
+  <div class="dh" style="--c:${m.c}"><div class="big">${em2(m.i)}</div><div><h2>${esc(m.n)}</h2><div class="muted">${m.cat.i} ${m.cat.n}</div><p>${esc(m.sum)}</p></div></div>
+  <div class="acts"><button class="btn ${f?'on':''}" data-fav="${m.id}">${f?'★ في المفضلة':'☆ أضف للمفضلة'}</button><button class="btn" data-copy>🔗 نسخ الرابط</button><button class="btn" data-go="c/${m.id}/${other.id}">⚖ قارن مع تخصص آخر</button></div>
+  <div class="tabs" style="margin-top:12px">${chips}</div><div class="grid" style="margin-top:14px">${dt?'':where(m)}${cards}</div>`;
+}
+function compare(a,b){
+  const sel=(k,cur)=>`<select data-cmp="${k}" aria-label="اختر تخصصاً">`+cats.map(c=>`<optgroup label="${c.n}">`+c.m.map(m=>`<option value="${m.id}" ${m===cur?'selected':''}>${m.i} ${esc(m.n)}</option>`).join('')+'</optgroup>').join('')+'</select>';
+  const rows=TYPES.map(t=>{
+    const la=[...new Set(a.s.filter(s=>s.type===t[0]).flatMap(s=>s.l))],lb=[...new Set(b.s.filter(s=>s.type===t[0]).flatMap(s=>s.l))];
+    if(!la.length&&!lb.length)return'';
+    const col=(l,o,m)=>`<div class="card" style="--c:${m.c}"><div class="body">`+(l.length?'<ul class="list">'+l.map(x=>`<li${o.has(x)?' class="sh"':''}>${esc(x)}</li>`).join('')+'</ul>':'<p class="muted">لا توجد بيانات</p>')+'</div></div>';
+    return `<h3 class="ct">${t[2]} ${t[1]}</h3><div class="cmpgrid">${col(la,new Set(lb),a)}${col(lb,new Set(la),b)}</div>`}).join('');
+  document.title='مقارنة | موسوعة الاختصاصات';
+  return `<div class="crumb"><button class="btn" data-go="">→ كل التخصصات</button></div>
+  <h2 class="ct" style="font-size:1.5rem">مقارنة بين تخصصين</h2><p class="muted">العناصر المظللة موجودة في التخصصين معاً.</p>
+  <div class="cmpgrid">${sel(0,a)}${sel(1,b)}</div>${rows}`;
+}
+function searchView(){
+  let items=0,n=0;const cards=allS.map((s,i)=>{const c=card(s,i,true);if(c.shown){items+=c.shown;n++}return c.html}).join('');
+  return `<div class="status">${items} نتيجة في ${n} قسم</div>`+(cards?`<div class="grid">${cards}</div>`:`<div class="empty">لا توجد نتائج لـ «${esc(q)}». جرّب كلمة أقصر أو مصطلحاً آخر.</div>`);
+}
+function render(anim){
+  const h=location.hash.slice(1).split('/'),v=$('#view');
+  if(q)v.innerHTML=searchView();
+  else if(h[0]==='m'&&BY[h[1]])v.innerHTML=detail(BY[h[1]]);
+  else if(h[0]==='c')v.innerHTML=compare(BY[h[1]]||MJ[0],BY[h[2]]||MJ[1]);
+  else{v.innerHTML=gallery();document.title='موسوعة الاختصاصات'}
+  $('#fc').textContent=fav.size||'';$('#fav').classList.toggle('on',favOnly);
+  v.classList.toggle('fresh',!!anim);if(anim)reveal();
+}
+function nav(h){q='';$('#sq').value='';if(location.hash.slice(1)===h){render(1)}else location.hash=h}
+/* وضع التضمين: أفق الأطلس = ارتفاعه الكامل (عشرات آلاف البكسلات) ولا يتمرّر داخلياً،
+   فلا تصلح هنا العناصر المربوطة بنافذة المتصفح (position:fixed أو الطبقة العلوية modal). */
+const EMB=document.documentElement.classList.contains('atlas-embedded');
+function anchor(el,gap){const bar=document.querySelector('.bar');el.style.top=Math.max(8,(bar?bar.offsetTop+bar.offsetHeight:0)+(gap||8))+'px'}
+function toast(t){const e=$('#toast');e.textContent=t;if(EMB)anchor(e,10);e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+let rc=0;const IO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;IO.unobserve(el);el.style.setProperty('--d',rc++%8);el.classList.add('in');setTimeout(()=>el.classList.remove('rv','in'),1200)}),{rootMargin:'0px 0px -6% 0px'}):null;
+function reveal(){if(!IO||document.body.classList.contains('motion-off'))return;rc=0;document.querySelectorAll('#view .mc,#view .card,#view .cmpgrid').forEach(el=>{el.classList.add('rv');IO.observe(el)})}
+function vt(fn){if(document.startViewTransition&&!document.body.classList.contains('motion-off'))document.startViewTransition(fn);else fn()}
+addEventListener('hashchange',()=>vt(()=>{dt='';render(1);scrollTo(0,0)}));
+$('#view').addEventListener('pointermove',e=>{const m=e.target.closest('.mc');if(m){const r=m.getBoundingClientRect();m.style.setProperty('--mx',e.clientX-r.left+'px');m.style.setProperty('--my',e.clientY-r.top+'px')}});
+$('#view').addEventListener('click',e=>{const t=e.target;let b;
+  if(b=t.closest('[data-fav]')){e.stopPropagation();const id=b.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);st('ut3-fav',[...fav].join(','));render();return}
+  if(b=t.closest('.chead')){const c=b.closest('.card');c.classList.toggle('closed');b.setAttribute('aria-expanded',!c.classList.contains('closed'));return}
+  if(b=t.closest('[data-fc]')){fc=+b.dataset.fc;render(1);return}
+  if(b=t.closest('[data-fw]')){fw=b.dataset.fw;render(1);return}
+  if(b=t.closest('[data-ft]')){ft=b.dataset.ft;render(1);return}
+  if(b=t.closest('[data-dt]')){dt=b.dataset.dt;render(1);return}
+  if(t.closest('[data-copy]')){(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(()=>toast('تم نسخ الرابط'),()=>toast('انسخ الرابط من شريط العنوان'));return}
+  if(b=t.closest('[data-go]'))nav(b.dataset.go)});
+$('#view').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('mc'))nav(e.target.dataset.go)});
+$('#view').addEventListener('change',e=>{if(e.target.dataset.cmp===undefined)return;const s=[...document.querySelectorAll('[data-cmp]')].map(x=>x.value);nav('c/'+s[0]+'/'+s[1])});
+$('#fav').onclick=()=>{favOnly=!favOnly;q='';$('#sq').value='';if(location.hash)location.hash='';else render()};
+let tm;$('#sq').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{q=e.target.value.trim().toLowerCase();render()},120)});
+
+const dlg=$('#dlg'),pq=$('#pq'),pl=$('#pl');let pi=0,pr=[];
+function paint(){pl.innerHTML=pr.map((m,i)=>`<li><button class="${i===pi?'on':''}" data-id="${m.id}"><span>${m.i} ${esc(m.n)}</span><small>${m.cat.n}</small></button></li>`).join('')||'<li class="muted">لا توجد نتائج</li>'}
+function pal(){const v=pq.value.trim().toLowerCase();pr=MJ.filter(m=>!v||m.n.toLowerCase().includes(v)||m.cat.n.includes(v)).slice(0,8);pi=0;paint()}
+function openPal(){pq.value='';pal();
+  if(EMB){anchor(dlg,8);if(!dlg.open)dlg.show()}else if(!dlg.open)dlg.showModal();
+  pq.focus()}
+if(EMB){
+  /* لوح غير م-modal في وضع التضمين: نضيف زر إغلاق + Esc + النقر خارجه (لا توجد خلفية قابلة للنقر). */
+  const x=document.createElement('button');
+  x.type='button';x.className='pal-close';x.setAttribute('aria-label','إغلاق');x.textContent='✕';
+  dlg.appendChild(x);x.addEventListener('click',()=>dlg.close());
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open)dlg.close()},true);
+  addEventListener('click',e=>{const t=e.target;if(dlg.open&&!dlg.contains(t)&&!(t.closest&&t.closest('#palbtn')))dlg.close()},true);
+}
+$('#palbtn').onclick=openPal;pq.addEventListener('input',pal);
+pq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();pi=Math.min(pi+1,pr.length-1);paint()}
+  else if(e.key==='ArrowUp'){e.preventDefault();pi=Math.max(pi-1,0);paint()}
+  else if(e.key==='Enter'&&pr[pi]){dlg.close();nav('m/'+pr[pi].id)}});
+pl.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){dlg.close();nav('m/'+b.dataset.id)}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
+    /* يطلب من المضيء تمرير الأطلس إلى الأعلى حتى يظهر اللوح قرب شريط الأدوات */
+    if(EMB){try{parent.postMessage({type:'tahan-atlas-scrolltop'},'*')}catch(_){}}
+    openPal();return}
+  if(e.key==='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#sq').focus()}
+  if(e.key==='Escape'&&document.activeElement===$('#sq')){$('#sq').value='';q='';render()}});
+
+const root=document.documentElement;
+function theme(t){root.setAttribute('data-theme',t);$('#theme').textContent=t==='dark'?'☀️':'🌙';st('ut-theme',t)}
+const _embedHostTheme=(function(){try{if(window.parent&&window.parent!==window){var pt=window.parent.document.documentElement.getAttribute('data-theme');if(pt==='dark'||pt==='light')return pt}}catch(e){}return null})();
+theme(_embedHostTheme||st('ut-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>theme(root.getAttribute('data-theme')==='dark'?'light':'dark');
+function motion(on){document.body.classList.toggle('motion-off',!on);$('#mot').textContent=on?'⏸ إيقاف الحركة':'▶ تشغيل الحركة';st('ut-motion',on?'on':'off')}
+motion(st('ut-motion')?st('ut-motion')==='on':!matchMedia('(prefers-reduced-motion:reduce)').matches);
+$('#mot').onclick=()=>motion(document.body.classList.contains('motion-off'));
+const h1=$('h1');h1.innerHTML=h1.textContent.trim().split(' ').map((w,i)=>`<span class="w" style="--k:${i}">${w}</span>`).join(' ');
+addEventListener('scroll',()=>{const d=document.documentElement;document.body.style.setProperty('--p',scrollY/Math.max(1,d.scrollHeight-innerHeight))},{passive:true});
+$('#mq').innerHTML='<div class="mq-t">'+[0,1].map(k=>MJ.map(m=>`<button class="mqi" style="--c:${m.c}" data-go="m/${m.id}"${k?' tabindex="-1" aria-hidden="true"':''}>${m.i} ${esc(m.n)}</button>`).join('')).join('')+'</div>';
+$('#mq').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)nav(b.dataset.go)});
+(function(){const c=$('#fx'),x=c.getContext('2d'),hero=$('.hero');let W=0,H=0,P=[],mx=-999,my=-999,vis=true,f=0,cc='#0b6e8a';const dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=hero.clientWidth;H=hero.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);P=Array.from({length:Math.min(70,Math.round(W*H/8000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+new ResizeObserver(size).observe(hero);
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener('pointerleave',()=>{mx=my=-999});
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(hero);
+function tick(){requestAnimationFrame(tick);if(!vis)return;x.clearRect(0,0,W,H);if(document.body.classList.contains('motion-off'))return;
+ if(f++%40===0)cc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||cc;x.fillStyle=x.strokeStyle=cc;
+ for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);if(d<160){p.x+=dx*.012;p.y+=dy*.012;x.globalAlpha=(1-d/160)*.6;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mx,my);x.stroke()}}
+ for(let i=0;i<P.length;i++){const a=P[i];x.globalAlpha=.5;x.beginPath();x.arc(a.x,a.y,1.8,0,6.3);x.fill();for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){x.globalAlpha=(1-d/110)*.28;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+ x.globalAlpha=1}
+tick()})();
+render(1);
+</script>
+<script>
+/* ===== Atlas ⇄ host bridge (integration only: height / theme / scroll) ===== */
+(function () {
+  var embedded = false;
+  try { embedded = !!(window.parent && window.parent !== window); } catch (e) { embedded = true; }
+  if (!embedded) return;
+  function post(m) { try { window.parent.postMessage(m, '*'); } catch (e) {} }
+  var lastH = 0;
+  /* قائمة التخصصات تُرسل للموقع المضيف ليعرضها في حقل البحث قبل فتح الأطلس.
+     تُقرأ من DOM الأطلس نفسه (عناصر الأقسام/التخصصات) وتفشل بهدوء إن تغيّر البناء. */
+  var majorsSent = false;
+  function readMajors() {
+    var out = [], seen = {};
+    try {
+      if (typeof MJ !== 'undefined' && MJ && MJ.length) {
+        for (var i = 0; i < MJ.length; i++) {
+          var n = (MJ[i] && MJ[i].n) || '';
+          if (n && !seen[n]) { seen[n] = 1; out.push(n); }
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function sendMajors() {
+    if (majorsSent) return;
+    var list = readMajors();
+    if (!list.length) return;
+    majorsSent = true;
+    post({ type: 'tahan-atlas-majors', majors: list });
+  }
+  /* طلب بحث قادم من الموقع المضيف: نكتب في حقل بحث الأطلس (#sq) ثم نطلق حدث input */
+  function applySearch(q) {
+    if (!q) return;
+    try {
+      var inp = document.getElementById('sq');
+      if (!inp) return;
+      inp.value = q;
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      sendHeight();
+    } catch (e) {}
+  }
+  function sendHeight() {
+    var d = document.documentElement, b = document.body;
+    var h = Math.ceil(Math.max(d ? d.scrollHeight : 0, b ? b.scrollHeight : 0, d ? d.offsetHeight : 0));
+    if (h > 0 && Math.abs(h - lastH) > 0) { lastH = h; post({ type: 'tahan-atlas-height', height: h }); }
+  }
+  addEventListener('load', sendHeight);
+  addEventListener('resize', sendHeight);
+  addEventListener('hashchange', function () { sendHeight(); post({ type: 'tahan-atlas-scrolltop' }); });
+  if (window.ResizeObserver) {
+    try { var ro = new ResizeObserver(sendHeight); ro.observe(document.documentElement); if (document.body) ro.observe(document.body); } catch (e) {}
+  }
+  if (window.MutationObserver) {
+    try { var v = document.getElementById('view'); if (v) new MutationObserver(sendHeight).observe(v, { childList: true, subtree: true }); } catch (e) {}
+  }
+  addEventListener('message', function (e) {
+    var d = e && e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'tahan-theme' && (d.theme === 'dark' || d.theme === 'light')) {
+      try { if (typeof theme === 'function') theme(d.theme); } catch (_) {}
+      sendHeight();
+    } else if (d.type === 'tahan-majors') {
+      sendMajors();
+    } else if (d.type === 'tahan-atlas-search' && typeof d.query === 'string') {
+      applySearch(d.query);
+    } else if (d.type === 'tahan-atlas-pending') {
+      /* المضيف يقول: لا طلب معلّق — لا نفعل شيئاً */
+    }
+  });
+  addEventListener('load', function () {
+    var b = document.getElementById('theme');
+    if (b) b.addEventListener('click', function () {
+      setTimeout(function () { post({ type: 'tahan-theme-set', theme: document.documentElement.getAttribute('data-theme') }); }, 0);
+    });
+    post({ type: 'tahan-atlas-ready' });
+    post({ type: 'tahan-atlas-pending' });
+    sendMajors();
+    sendHeight();
+  });
+  sendHeight();
+})();
+</script>
+<script src="site-boot.js" defer></script>
+<script src="tahhan-shell.js" defer></script>
+</body>
+</html>

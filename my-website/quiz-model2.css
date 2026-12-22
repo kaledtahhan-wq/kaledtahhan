@@ -1,0 +1,8 @@
+@import url('quiz-refresh.css');
+/* نموذج 2: تركيز كامل سؤال بسؤال */
+#bousla .section-head p{display:none}
+#bousla .quiz-panel{max-width:640px;margin:0 auto;padding:28px 22px;background:linear-gradient(160deg,#fff,rgba(233,155,12,.08))}
+#bousla .question-text{font-size:clamp(21px,6vw,27px);text-align:center}
+#bousla .option-btn{padding:17px 16px;font-size:17px;border-radius:18px}
+#bousla .quiz-num{font-size:16px;font-weight:900;color:#0e6b4e}
+#bousla .result-actions{grid-template-columns:1fr}

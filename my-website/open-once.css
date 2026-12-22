@@ -1,0 +1,7 @@
+.mode-open-once{position:relative;overflow:hidden}
+.mode-open-once::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.35) 35%,transparent 65%);transform:translateX(-130%);animation:open-once-shine .9s ease-out 1;pointer-events:none}
+.mode-open-once::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 0%,rgba(233,155,12,.18),transparent 70%);pointer-events:none;animation:open-once-glow .9s ease-out 1}
+.mode-open-once>*{position:relative;z-index:1}
+@keyframes open-once-shine{0%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes open-once-glow{0%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mode-open-once::before,.mode-open-once::after{animation:none}}

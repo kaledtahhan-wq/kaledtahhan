@@ -1,0 +1,919 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- Google tag (gtag.js) - loaded on first interaction only -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C9MHEHK6SR');
+  (function(){
+    var fired = false;
+    var events = ["pointerdown","touchstart","touchmove","keydown","wheel"];
+    var load = function(){
+      if (fired) return; fired = true;
+      for (var i = 0; i < events.length; i++) document.removeEventListener(events[i], load, true);
+      var s = document.createElement("script"); s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-C9MHEHK6SR";
+      document.head.appendChild(s);
+    };
+    for (var i = 0; i < events.length; i++) document.addEventListener(events[i], load, true);
+  })();
+</script>
+  <title>مستكشف مسارات الجامعة الافتراضية السورية S26 | مركز الطحان</title>
+  <meta name="description" content="مستكشف مسارات الجامعة الافتراضية السورية S26 — اختر شهادتك واستكشف البرامج والمعاهد والماجستيرات المتاحة مع شروط كل برنامج. مركز الطحان.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://altahhan.vercel.app/svu-explorer.html",
+  "name": "مستكشف مسارات الجامعة الافتراضية السورية S26 | مركز الطحان",
+  "description": "مستكشف مسارات الجامعة الافتراضية السورية S26 — اختر شهادتك واستكشف البرامج والمعاهد والماجستيرات المتاحة مع شروط كل برنامج. مركز الطحان.",
+  "inLanguage": "ar",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "مركز الطحان",
+    "url": "https://altahhan.vercel.app/"
+  }
+}
+</script>
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="مركز الطحان">
+  <link rel="canonical" href="https://altahhan.vercel.app/svu-explorer.html">
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="مركز الطحان">
+  <meta property="og:title" content="مستكشف مسارات SVU | مركز الطحان">
+  <meta property="og:description" content="مستكشف مسارات الجامعة الافتراضية السورية S26 — مركز الطحان">
+  <meta property="og:url" content="https://altahhan.vercel.app/svu-explorer.html">
+  <meta property="og:image" content="https://altahhan.vercel.app/assets/og.jpg">
+  <meta property="og:locale" content="ar_SY">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="مستكشف مسارات SVU | مركز الطحان">
+  <meta name="twitter:description" content="مستكشف مسارات الجامعة الافتراضية السورية S26 — مركز الطحان">
+  <meta name="twitter:image" content="https://altahhan.vercel.app/assets/og.jpg">
+<meta name="theme-color" content="#07130f">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="premium.css">
+<link rel="stylesheet" href="btn-motion.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="svu-explorer.css">
+<link rel="stylesheet" href="mobile-app.css">
+<script src="push-client.js" defer></script>
+  <link rel="stylesheet" href="channels.css">
+<link rel="stylesheet" href="site-redesign.css">
+<link rel="stylesheet" href="tahhan-shell.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body data-mapp>
+<header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="مركز الطحان - الصفحة الرئيسية">
+        <img class="brand-logo" src="logo.webp" alt="" role="presentation" width="36" height="36" loading="lazy" decoding="async">
+        <span class="brand-txt"><b>مركز الطحان</b></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a class="nav-link" href="index.html">الرئيسية</a>
+        <a class="nav-link" href="calculator.html">المفاضلة</a>
+        <a class="nav-link" href="open-education.html">التعليم المفتوح</a>
+        <a class="nav-link active" href="virtual-u.html" aria-current="page">الجامعة الافتراضية</a>
+        <a class="nav-link" href="english.html">تعلم الإنكليزية</a>
+        <a class="nav-link" href="free-courses.html">دورات مجانية</a>
+        <a class="nav-link" href="index.html#channels"> القنوات
+      </a>
+      <a class="nav-link" href="index.html">تواصل</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل المظهر">🌙</button>
+        <button class="push-subscribe-btn" id="push-subscribe" aria-label="تفعيل إشعارات المتصفح" title="تفعيل إشعارات المتصفح"><span class="bell-emoji">🔔</span></button>
+        <button class="icon-btn hamburger" id="menuToggle" aria-label="القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="svu">
+<section class="hero">
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <a class="back" href="virtual-u.html">→ العودة إلى الجامعة الافتراضية</a><br>
+  <span class="badge"><i></i>دليل القبول S26 + التحديثات الجديدة (19/11/2026)</span>
+  <h1 aria-label="مستكشف مسارات الجامعة الافتراضية السورية"><span class="kw" style="--i:0">مستكشف</span> <span class="kw" style="--i:1">مسارات</span> <span class="kw g" style="--i:2">الجامعة</span> <span class="kw g" style="--i:3">الافتراضية</span> <span class="kw g" style="--i:4">السورية</span></h1>
+  <p>اختر شهادتك لتظهر البرامج المتاحة لك مع شروط كل برنامج ورقم صفحته في الدليل الرسمي.</p>
+</section>
+
+<nav class="mapp-orbit" data-mapp-orbit aria-label="أقسام المستكشف">
+  <span class="mapp-hub" aria-hidden="true">اختر<br>قسمك</span>
+  <button type="button" class="mapp-node is-hot" data-mapp-open="svu-form" style="--a:0deg;--d:0ms"><em class="mapp-tag">ابدأ من هنا</em><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i><span>اعرف تخصصك</span></button>
+  <button type="button" class="mapp-node" data-mapp-open="svu-results" style="--a:120deg;--d:70ms"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></i><span>النتائج</span></button>
+  <button type="button" class="mapp-node" data-mapp-open="svu-updates" style="--a:240deg;--d:140ms"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></i><span>التحديثات</span></button>
+</nav>
+
+<div class="wrap grid">
+  <aside class="side" data-mapp-sheet="svu-form" data-sheet-scope="main.svu" data-sheet-title="اعرف تخصصك">
+    <form id="form" class="panel" data-rv>
+      <div class="row"><span class="kick">01 / نقطة الانطلاق</span>
+        <button type="button" id="reset" class="ghost"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>إعادة ضبط</button></div>
+      <h2>ما الشهادة التي تحملها؟</h2>
+      <p class="sub">اختر مؤهلك لتظهر الاختصاصات المطابقة.</p>
+      <span class="lbl" id="lvl-l">المؤهل الدراسي</span>
+      <div class="steps" role="radiogroup" aria-labelledby="lvl-l"><i class="ind" aria-hidden="true"></i>
+        <button type="button" role="radio" class="step" data-level="secondary"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>شهادة ثانوية</button>
+        <button type="button" role="radio" class="step" data-level="institute"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>معهد / ترقية</button>
+        <button type="button" role="radio" class="step" data-level="university"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>إجازة جامعية</button>
+      </div>
+      <span class="lbl">اختيار سريع للأكثر طلباً:</span>
+      <div id="presets" class="chips"></div>
+      <div class="row" style="margin-bottom:6px"><label for="certificate" class="lbl" style="margin:0">نوع الشهادة والاختصاص الدقيق</label><span id="certCount" class="kick"></span></div>
+      <select id="certificate" class="fld"></select>
+
+      <div id="instFields" class="fs" hidden>
+        <div><label for="previousSecondary">نوع الثانوية السابقة <small>مهم لمسار ترقية BAIT / BACT</small></label>
+          <select id="previousSecondary" class="fld"><option value="sci">الثانوية العامة — العلمي</option><option value="commerce">الثانوية التجارية / الفنية فرع التجارة</option><option value="tele">ثانوية الاتصالات</option><option value="industrial">الثانوية الصناعية / المهنية (معلوماتية/حاسوب/كهرباء)</option><option value="lit">الثانوية العامة — الأدبي / الشرعية / الفندقية</option><option value="other">غير محدد / أخرى</option></select></div>
+        <div><label for="instGpa">تقدير التخرج في المعهد</label>
+          <select id="instGpa" class="fld"><option value="good_plus">جيد فما فوق (معدل 60% فأعلى)</option><option value="pass">مقبول (بين 50% و 59.9%)</option></select></div>
+      </div>
+
+      <div id="uniFields" class="fs" hidden>
+        <div class="two">
+          <div><label for="uniGpa">تقدير الإجازة</label><select id="uniGpa" class="fld"><option value="good">جيد فما فوق</option><option value="pass">مقبول</option></select></div>
+          <div><label for="scienceBac">ثانويتك علمي؟</label><select id="scienceBac" class="fld"><option value="yes">نعم (علمي)</option><option value="no">لا (أدبي/أخرى)</option><option value="unknown">غير محدد</option></select></div>
+        </div>
+        <div><label for="english">علامة اختبار اللغة الإنكليزية SVU-EPT (%) <small>اختياري — اتركها فارغة إن لم تتقدم للاختبار بعد</small></label><input id="english" class="fld" type="number" min="0" max="100" inputmode="numeric"></div>
+        <details class="more"><summary>+ مؤهلات إضافية (لبرامج MITE و BIMM والدكتوراه)</summary><div>
+          <label class="ck"><input type="checkbox" id="educDiploma"> أحمل دبلوم التأهيل التربوي</label>
+          <div><label for="teachYears">سنوات خبرة التدريس المصدقة (لماجستير MITE)</label><input id="teachYears" class="fld" type="number" min="0" max="40" placeholder="0" inputmode="numeric"></div>
+          <div><label for="bimYears">سنوات الخبرة المصدقة في BIM (لماجستير BIMM)</label><input id="bimYears" class="fld" type="number" min="0" max="40" placeholder="0" inputmode="numeric"></div>
+          <label class="ck"><input type="checkbox" id="hibaMaster"> أحمل ماجستير أكاديمي في إدارة الأعمال / HIBA (للدكتوراه DBA)</label>
+        </div></details>
+      </div>
+
+      <div class="note"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>تُعرض النتائج فوراً وفق قوائم دليل <b>S26</b> وتحديثات <b>28/10/2026</b>. معدلات القبول تُحدد بقرار مجلس الجامعة لكل مفاضلة.</span></div>
+      <button type="submit" class="btn w mag">تحديث وعرض المسارات المطابقة ←</button>
+    </form>
+    <div class="panel help" data-rv data-mapp-sheet="svu-help" data-sheet-scope="main.svu" data-sheet-title="المساعدة"><div><h3>هل تحتاج مساعدة في المفاضلة؟</h3><p>مركز الطحان للخدمات الطلابية جاهز لتسجيلك خطوة بخطوة.</p></div><a id="wa" class="btn soft" href="https://wa.me/963999278956" target="_blank" rel="noopener">تواصل معنا ↗</a></div>
+  </aside>
+
+  <div class="res" data-mapp-sheet="svu-results" data-sheet-scope="main.svu" data-sheet-title="البرامج المطابقة">
+    <section class="panel" data-rv>
+      <div class="row" style="flex-wrap:wrap;align-items:flex-start">
+        <div><span class="kick">02 / خياراتك الدراسية</span><h2>البرامج المطابقة لشهادتك واختصاصها</h2><p id="subtitle" class="sub" style="color:var(--s-ok);font-weight:700;margin:0"></p></div>
+        <div class="row"><button type="button" id="print" class="btn soft">طباعة</button><a class="btn soft" href="https://www.svuonline.org/sites/default/files/pr/Guide_S26.pdf" target="_blank" rel="noopener">دليل S26 PDF ↗</a></div>
+      </div>
+      <div class="stats">
+        <svg class="donut" viewBox="0 0 36 36" aria-hidden="true"><circle class="t" cx="18" cy="18" r="15.9155" pathLength="100"/><circle class="s1" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><circle class="s2" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><circle class="s3" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/></svg>
+        <div class="st a"><b id="stEl">0</b><span>برنامج متاح ومطابق</span></div>
+        <div class="st b"><b id="stCo">0</b><span>منها بشروط إضافية / قيد الاعتماد</span></div>
+        <div class="st c"><b id="stEx">0</b><span>خارج اختصاص الشهادة</span></div>
+      </div>
+      <div class="tools">
+        <div class="sbox"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" class="fld" placeholder="ابحث باسم البرنامج أو رمزه (مثال: ITE، هندسة، إدارة، TIC)…" aria-label="بحث في البرامج"></div>
+        <div id="filters" class="filters" role="group" aria-label="تصفية حسب النوع"></div>
+      </div>
+    </section>
+    <div id="cards" class="cards" aria-live="polite"></div>
+    <details id="exSec" class="panel ex"><summary><span id="exTitle"></span><span>اضغط للعرض ▾</span></summary><div id="exCards" class="cards"></div></details>
+    <section id="updates" class="panel" style="border-top:4px solid var(--s-gd)" data-rv data-mapp-sheet="svu-updates" data-sheet-scope="main.svu" data-sheet-title="التحديثات">
+      <div class="upd-h"><b>تحديث البرامج / 19 نوفمبر 2026</b><span>3 مسارات مستحدثة</span></div>
+      <div class="upd-src" style="font-size:12px;color:var(--s-mu);margin:4px 0 10px">المصدر: الجامعة الافتراضية السورية — إنفوغرافيك رسمي 19/11/2026</div>
+      <h3 style="font-size:17px;font-weight:800;margin:12px 0 0">المسارات الثلاثة المضافة حديثاً</h3>
+      <div id="updG" class="upd-g"></div>
+      <p class="fine">* ملاحظة: تُظهر النتائج مطابقة نوع الشهادة لهذه البرامج المستحدثة بتاريخ 28/10/2026، وتُستكمل المدد التفصيلية وشروط المفاضلة الخاصة بها فور صدور إعلان المفاضلة الرسمي.</p>
+    </section>
+  </div>
+</div>
+
+<dialog id="modal" aria-labelledby="mTitle"><button class="x" id="mClose" aria-label="إغلاق">✕</button>
+  <span id="mCode" class="code"></span><h3 id="mTitle"></h3><div id="mBody" class="dbox"></div>
+  <div class="da"><a class="btn" target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb85e73LSmbiWe2FnX2I">انضم للقناة</a></div>
+</dialog>
+</main>
+<div class="wa-ch-banner"><img src="assets/channels/svu.jpg" alt="شعار تجمع طلاب الافتراضية SVU" width="72" height="72" loading="lazy"><div><h3>تجمع طلاب الافتراضية SVU على واتساب</h3><p>لطلاب الجامعة الافتراضية، إعلانات وقرارات تهمك. تابع القناة حتى يوصلك كل جديد.</p></div><a target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb85e73LSmbiWe2FnX2I">انضم للقناة</a></div>
+<footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand">
+            <img class="brand-logo" src="logo.webp" alt="" role="presentation" width="34" height="34" loading="lazy" decoding="async">
+            <strong>مركز الطحان</strong>
+          </div>
+          <p class="footer-about-txt">منصة الإرشاد الأكاديمي لطلاب سوريا — بوصلة الميول، حاسبة المفاضلة، وموسوعة الاختصاصات.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">روابط مهمة</h3>
+          <div class="footer-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="calculator.html">المفاضلة</a>
+            <a href="quiz.html">بوصلة الميول</a>
+            <a href="virtual-u.html">الجامعة الافتراضية</a>
+            <a href="open-education.html">التعليم المفتوح</a>
+            <a href="free-courses.html">الدورات المجانية</a>
+            <a href="english.html">تعلم الإنكليزية</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">الاتصال والدعم</h3>
+          <div class="footer-links">
+            <a href="faq.html">الأسئلة الشائعة</a>
+            <a href="privacy.html">سياسة الخصوصية</a>
+            <a href="terms.html">الشروط والأحكام</a>
+            <a href="#" onclick="var b=document.getElementById('push-subscribe');if(b)b.click();return false;">تفعيل الإشعارات</a>
+            <a href="index.html">من نحن</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">تابعنا على</h3>
+          <div class="footer-social">
+            <a href="https://t.me/AlTahhanCenter" target="_blank" rel="noopener" aria-label="تيليغرام" title="تيليغرام"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+            <a href="https://www.instagram.com/altahhan_center" target="_blank" rel="noopener" aria-label="إنستغرام" title="إنستغرام"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.8 6.2h.01"/></svg></a>
+            <a href="https://www.facebook.com/al.tahhancenter" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg width="24" height="24" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></a>
+            <a href="https://wa.me/963999278956" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg width="24" height="24" viewBox="0 0 24 24" fill="#25d366"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.3.18-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.7 9.7 0 0 1-4.95-1.35l-.36-.21-3.68.96.98-3.59-.23-.37a9.72 9.72 0 0 1 8.25 4.56zM20.3 3.7A11.7 11.7 0 0 0 12.05.3C5.63.3.37 5.57.37 11.98c0 2.06.54 4.07 1.56 5.85L.1 24l6.34-1.66a11.7 11.7 0 0 0 5.6 1.42h.01c6.41 0 11.68-5.26 11.68-11.67 0-3.12-1.21-6.05-3.43-8.28z"/></svg></a>
+          </div>
+        </div>
+      <div class="footer-col"><h3 class="footer-col-title">قنواتنا على واتساب</h3><div class="footer-links"><a href="https://whatsapp.com/channel/0029Vb85e73LSmbiWe2FnX2I" target="_blank" rel="noopener">تجمع طلاب الافتراضية SVU</a><a href="https://whatsapp.com/channel/0029Vb8MZUwBKfhvMzgUyV0p" target="_blank" rel="noopener">التجمع الطلابي السوري</a><a href="https://whatsapp.com/channel/0029VajTL83GZNCiTd4Zz21Q" target="_blank" rel="noopener">مركز الطحان</a><a href="https://whatsapp.com/channel/0029Vb9BWGOI7Be8Xq5ULu0k" target="_blank" rel="noopener">اختبار اللغة الإنجليزية</a><a href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank" rel="noopener">المنح الدراسية</a></div></div>
+      </div>
+      <div class="footer-bottom">
+      <span class="footer-address"><b>مركز الطحان</b> · للتواصل ومعرفة كل شيء عبر واتساب 0999278956 · يوجد لدينا خدمة عن بعد</span>
+        <p>© 2026 مركز الطحان — جميع الحقوق محفوظة</p>
+        <p>صُنع بحب لطلاب سوريا</p>
+      </div>
+    </div>
+  </footer>
+<script id="svu-js">
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,EN_MIN=50;
+const GUIDE_PDF_BASE = "https://www.svuonline.org/sites/default/files/pr/Guide_S26.pdf";
+        const TAHHAN_WA = "https://wa.me/963999278956";
+
+        // 1. قائمة الشهادات الثانوية الكاملة (40 خياراً كما وردت في الكود المصدري تماماً)
+        const SECONDARY_CERTIFICATES = [
+          { value: "sci", label: "الثانوية العامة — العلمي", group: "عامة" },
+          { value: "lit", label: "الثانوية العامة — الأدبي", group: "عامة" },
+          { value: "relig", label: "الثانوية الشرعية", group: "شرعية" },
+          { value: "commerce", label: "الثانوية التجارية / الفنية فرع التجارة", group: "مهنية" },
+          { value: "hotel", label: "الثانوية المهنية الفندقية — جميع الاختصاصات", group: "مهنية" },
+          { value: "tele", label: "ثانوية الاتصالات — جميع الاختصاصات", group: "مهنية" },
+          { value: "i0", label: "الثانوية الصناعية / المهنية — معلوماتية", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i1", label: "الثانوية الصناعية / المهنية — تقنيات الحاسوب", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i2", label: "الثانوية الصناعية / المهنية — شبكات حاسوبية", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i3", label: "الثانوية الصناعية / المهنية — البرمجة وأنظمة التشغيل", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i4", label: "الثانوية الصناعية / المهنية — صيانة الحواسب والتجهيزات الحاسوبية", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i5", label: "الثانوية الصناعية / المهنية — كهرباء الطيران", group: "صناعية تخصصية" },
+          { value: "i6", label: "الثانوية الصناعية / المهنية — ميكانيك الطيران", group: "صناعية تخصصية" },
+          { value: "i7", label: "الثانوية الصناعية / المهنية — ميكانيك السيارات", group: "صناعية تخصصية" },
+          { value: "i8", label: "الثانوية الصناعية / المهنية — التقنيات الإلكترونية", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i9", label: "الثانوية الصناعية / المهنية — التقنيات الكهربائية", group: "صناعية تخصصية" },
+          { value: "i10", label: "الثانوية الصناعية / المهنية — كهرباء وإلكترون المركبات", group: "صناعية تخصصية" },
+          { value: "i11", label: "الثانوية الصناعية / المهنية — ميكانيك المركبات", group: "صناعية تخصصية" },
+          { value: "i12", label: "الثانوية الصناعية / المهنية — ميكانيك وكهرباء المركبات", group: "صناعية تخصصية" },
+          { value: "i13", label: "الثانوية الصناعية / المهنية — التكييف والتبريد", group: "صناعية تخصصية" },
+          { value: "i14", label: "الثانوية الصناعية / المهنية — المحركات والآليات", group: "صناعية تخصصية" },
+          { value: "i15", label: "الثانوية الصناعية / المهنية — التدفئة والتمديدات", group: "صناعية تخصصية" },
+          { value: "i16", label: "الثانوية الصناعية / المهنية — الكهرباء", group: "صناعية تخصصية" },
+          { value: "i17", label: "الثانوية الصناعية / المهنية — التلمذة الصناعية", group: "صناعية تخصصية" },
+          { value: "i18", label: "الثانوية الصناعية / المهنية — التصنيع الميكانيكي", group: "صناعية تخصصية" },
+          { value: "i19", label: "الثانوية الصناعية / المهنية — الآليات والمعدات الزراعية", group: "صناعية تخصصية" },
+          { value: "i20", label: "الثانوية الصناعية / المهنية — آلات زراعية", group: "صناعية تخصصية" },
+          { value: "i21", label: "الثانوية الصناعية / المهنية — صيانة الآلات والمعدات الزراعية", group: "صناعية تخصصية" },
+          { value: "i22", label: "الثانوية الصناعية / المهنية — ميكاترونيكس", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i23", label: "الثانوية الصناعية / المهنية — مهن نفطية — أجهزة القياس والتحكم", group: "صناعية تخصصية" },
+          { value: "i24", label: "الثانوية الصناعية / المهنية — مهن نفطية — كهرباء صناعية", group: "صناعية تخصصية" },
+          { value: "i25", label: "الثانوية الصناعية / المهنية — صيانة الأجهزة الطبية", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i26", label: "الثانوية الصناعية / المهنية — إلكترون", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i27", label: "الثانوية الصناعية / المهنية — تركيبات هاتفية", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i28", label: "الثانوية الصناعية / المهنية — الحوسبة الصناعية", group: "صناعية معلوماتية/إلكترون" },
+          { value: "i29", label: "الثانوية الصناعية / المهنية — ثانوية صناعية تقانية أخرى", group: "صناعية تخصصية" },
+          { value: "industrial_all", label: "الثانوية الصناعية — اختصاص صناعي آخر", group: "صناعية تخصصية" },
+          { value: "agri", label: "الثانوية الزراعية — جميع الاختصاصات", group: "زراعية وبيطرية" },
+          { value: "vet", label: "الثانوية البيطرية — جميع الاختصاصات", group: "زراعية وبيطرية" },
+          { value: "secondary_other", label: "شهادة ثانوية أخرى / غير مدرجة", group: "أخرى" }
+        ];
+
+        // 2. قائمة شهادات المعاهد التقانية (مسار الترقية)
+        const INSTITUTE_CERTIFICATES = [
+          { value: "inst_tic", label: "المعهد التقاني للحاسوب (TIC أو حاسوب حكومي/خاص)" },
+          { value: "inst_tiba", label: "المعهد التقاني لإدارة الأعمال (TIBA) / العلوم المالية والمصرفية والتجارية" },
+          { value: "inst_tith", label: "المعهد التقاني للعلوم السياحية والفندقية (TITH)" },
+          { value: "inst_tiemd", label: "المعهد التقاني للإدارة الهندسية والرقمنة (TIEMD) / معهد هندسي" },
+          { value: "inst_comm", label: "المعهد التقاني للاتصالات / الإلكترون / الكهرباء" },
+          { value: "inst_law", label: "المعهد التقاني القانوني" },
+          { value: "inst_other", label: "معهد تقاني آخر (صناعي / زراعي / طبي / إحصاء)" }
+        ];
+
+        // 3. قائمة الإجازات الجامعية (للماجستير والدبلوم)
+        const UNIVERSITY_CERTIFICATES = [
+          { value: "uni_it", label: "إجازة في الهندسة المعلوماتية / تقانة المعلومات / علوم الحاسوب" },
+          { value: "uni_telecom", label: "إجازة في هندسة الاتصالات / الإلكترون / التحكم والحواسيب" },
+          { value: "uni_civil_arch", label: "إجازة في الهندسة المدنية / العمارة / الميكانيك / الكهرباء" },
+          { value: "uni_econ", label: "إجازة في الاقتصاد / علوم الإدارة / التجارة والمحاسبة / المصارف" },
+          { value: "uni_law", label: "إجازة في الحقوق / الشريعة / العلوم السياسية والعلاقات الدولية" },
+          { value: "uni_media_lit", label: "إجازة في الإعلام / الآداب والعلوم الإنسانية / اللغات / التربية" },
+          { value: "uni_science_med", label: "إجازة في العلوم الأساسية (رياضيات/فيزياء/كيمياء) / الطب / الصيدلة" },
+          { value: "uni_other", label: "إجازة جامعية أخرى معتمدة" }
+        ];
+
+        // اختصارات سريعة لكل مرحلة
+        const QUICK_PRESETS = {
+          secondary: [
+            { value: "sci", label: "علمي" },
+            { value: "lit", label: "أدبي" },
+            { value: "commerce", label: "تجارية" },
+            { value: "i0", label: "صناعي معلوماتية" },
+            { value: "i1", label: "تقنيات حاسوب" },
+            { value: "relig", label: "شرعية" },
+            { value: "hotel", label: "فندقية" },
+            { value: "agri", label: "زراعية" }
+          ],
+          institute: [
+            { value: "inst_tic", label: "معهد حاسوب TIC" },
+            { value: "inst_tiba", label: "معهد إدارة وتجارة TIBA" },
+            { value: "inst_comm", label: "معهد اتصالات وإلكترون" },
+            { value: "inst_tith", label: "معهد سياحي وفندقي TITH" }
+          ],
+          university: [
+            { value: "uni_it", label: "معلوماتية وحاسوب" },
+            { value: "uni_econ", label: "اقتصاد وإدارة" },
+            { value: "uni_civil_arch", label: "مدنية وعمارة" },
+            { value: "uni_law", label: "حقوق وشريعة" },
+            { value: "uni_media_lit", label: "آداب وتربية وإعلام" }
+          ]
+        };
+
+        // مصفوفات مساعدة لفروع الصناعي
+        const ALL_IND_CODES = Array.from({length: 30}, (_, idx) => `i${idx}`);
+        const IT_IND_CODES = ["i0", "i1", "i2", "i3", "i4", "i8", "i9", "i16", "i22", "i25", "i26", "i27", "i28"];
+
+        // 4. قاعدة بيانات البرامج الشاملة (S26 + تحديث 28/10/2026)
+        const SVU_PROGRAMS = [
+          // ==================== برامج المرحلة الثانوية ====================
+          {
+            code: "TIC",
+            title: "المعهد التقاني للحاسوب",
+            tracks: "برمجيات ونظم المعلومات",
+            category: "institute",
+            level: "secondary",
+            duration: "سنتان",
+            pagePrint: 4,
+            pagePdf: 5,
+            allowedCerts: ["sci", "commerce", "tele", ...ALL_IND_CODES],
+            details: "يقبل حملة الثانوية العامة (الفرع العلمي)، الثانوية التجارية، ثانوية الاتصالات، والثانويات الصناعية والمهنية المحددة في جدول دليل S26 الصفحة 4."
+          },
+          {
+            code: "TIBA",
+            title: "المعهد التقاني لإدارة الأعمال",
+            tracks: "المالية والمصارف • إدارة الموارد البشرية • التسويق",
+            category: "institute",
+            level: "secondary",
+            duration: "سنتان",
+            pagePrint: 5,
+            pagePdf: 6,
+            allowedCerts: ["sci", "lit", "relig", "commerce", "hotel", "tele", ...ALL_IND_CODES, "industrial_all"],
+            details: "يقبل الثانوية العامة (علمي وأدبي)، الشرعية، التجارية، الفندقية، الاتصالات، والصناعية."
+          },
+          {
+            code: "TITH",
+            title: "المعهد التقاني للعلوم السياحية والفندقية",
+            tracks: "الإدارة السياحية • الإدارة الفندقية • التسويق السياحي",
+            category: "institute",
+            level: "secondary",
+            duration: "سنتان",
+            pagePrint: 5,
+            pagePdf: 6,
+            allowedCerts: ["sci", "lit", "relig", "commerce", "hotel"],
+            details: "يقبل الثانوية العامة (العلمي والأدبي)، الثانوية الشرعية، الثانوية التجارية، والثانوية المهنية الفندقية."
+          },
+          {
+            code: "TIEMD",
+            title: "المعهد التقاني للإدارة الهندسية والرقمنة",
+            tracks: "إدارة المشاريع الهندسية • النمذجة المعمارية • النمذجة الإنشائية • النمذجة الكهروميكانيكية MEP • إدارة الكوارث والسلامة المهنية في التشييد",
+            category: "institute",
+            level: "secondary",
+            duration: "سنتان",
+            pagePrint: 6,
+            pagePdf: 7,
+            allowedCerts: ["sci", ...ALL_IND_CODES, "industrial_all"],
+            details: "يقبل حملة الثانوية العامة (الفرع العلمي) والثانويات الصناعية والمهنية الهندسية."
+          },
+          {
+            code: "ITE",
+            title: "الإجازة في الهندسة المعلوماتية",
+            tracks: "هندسة البرمجيات • الذكاء الصنعي • النظم والشبكات الحاسوبية",
+            category: "bachelor",
+            level: "secondary",
+            duration: "5 سنوات",
+            pagePrint: 7,
+            pagePdf: 8,
+            allowedCerts: ["sci"],
+            details: "تُقبل شهادة الدراسة الثانوية العامة السورية (الفرع العلمي حصراً) أو ما يعادلها وفق معدلات المفاضلة المعتمدة."
+          },
+          {
+            code: "SCES",
+            title: "الإجازة في هندسة المدن الذكية والاستدامة",
+            nameEn: "Bachelor's Degree in Smart Cities Engineering & Sustainability (SCES)",
+            nameEn: "Bachelor's Degree in Smart Cities Engineering & Sustainability (SCES)",
+            tracks: "الأنظمة الذكية والبنى التحتية المستدامة",
+            category: "bachelor",
+            level: "secondary",
+            duration: "5 سنوات",
+            pagePrint: 7,
+            pagePdf: 8,
+            allowedCerts: ["sci"],
+            details: "تُقبل شهادة الدراسة الثانوية العامة (الفرع العلمي حصراً) وفق شروط دليل القبول S26."
+          },
+          {
+            code: "BMC",
+            title: "الإجازة في الإعلام المعاصر والاتصال",
+            nameEn: "Bachelor's Degree in Contemporary Media and Communication",
+            nameEn: "Bachelor's Degree in Contemporary Media and Communication",
+            tracks: "الإعلام والاتصال الإلكتروني • العلاقات العامة • الإعلان • الصحافة • الإذاعة والتلفزيون",
+            category: "bachelor",
+            level: "secondary",
+            duration: "4 سنوات",
+            pagePrint: 8,
+            pagePdf: 9,
+            allowedCerts: ["sci", "lit"],
+            details: "يقبل حملة الثانوية العامة بفرعيها العلمي والأدبي."
+          },
+          {
+            code: "BAIT",
+            title: "الإجازة في تقانة المعلومات",
+            tracks: "نظم المعلومات الإدارية MIS • نظم المعلومات وشبكات المعطيات ISDN",
+            category: "bachelor",
+            level: "secondary",
+            duration: "4 سنوات",
+            pagePrint: 8,
+            pagePdf: 9,
+            allowedCerts: ["sci", "tele", ...IT_IND_CODES],
+            details: "يقبل في المستوى الأول لحملة الثانوية العامة (العلمي) وثانوية الاتصالات والاختصاصات المعلوماتية والحاسوبية المحددة من الثانوية الصناعية."
+          },
+          {
+            code: "BACT",
+            title: "الإجازة في تقانة الاتصالات",
+            tracks: "RMC • MCS • CSB",
+            category: "bachelor",
+            level: "secondary",
+            duration: "4 سنوات",
+            pagePrint: 10,
+            pagePdf: 11,
+            allowedCerts: ["sci", "tele", ...IT_IND_CODES],
+            details: "يقبل في المستوى الأول لحملة الثانوية العامة (الفرع العلمي)، ثانوية الاتصالات، والثانوية الصناعية (إلكترون، اتصالات، حاسوب، كهرباء)."
+          },
+          {
+            code: "BL",
+            title: "الإجازة في الحقوق",
+            tracks: "القانون العام • القانون الخاص • القانون الدولي",
+            category: "bachelor",
+            level: "secondary",
+            duration: "4 سنوات",
+            pagePrint: 12,
+            pagePdf: 13,
+            allowedCerts: ["sci", "lit", "relig"],
+            details: "يقبل حملة الثانوية العامة (العلمي والأدبي) والثانوية الشرعية."
+          },
+          {
+            code: "BSCM",
+            title: "الإجازة في علوم الإدارة",
+            tracks: "المالية والمصارف • التسويق",
+            category: "bachelor",
+            level: "secondary",
+            duration: "4 سنوات",
+            pagePrint: 12,
+            pagePdf: 13,
+            allowedCerts: ["sci", "lit", "commerce"],
+            details: "يقبل في المستوى الأول لحملة الثانوية العامة (العلمي والأدبي) والثانوية التجارية."
+          },
+          {
+            code: "BTHM",
+            title: "الإجازة في الإدارة السياحية والفندقية",
+            tracks: "الإدارة السياحية • الإدارة الفندقية • التسويق السياحي",
+            category: "bachelor",
+            level: "secondary",
+            duration: "4 سنوات",
+            pagePrint: 14,
+            pagePdf: 15,
+            allowedCerts: ["sci", "lit", "commerce", "hotel"],
+            details: "يقبل حملة الثانوية العامة (العلمي والأدبي)، الثانوية التجارية، والثانوية المهنية الفندقية."
+          },
+          {
+            code: "BHRM",
+            title: "الإجازة في إدارة الموارد البشرية",
+            tracks: "تخطيط وتطوير الموارد البشرية والسلوك التنظيمي",
+            category: "bachelor",
+            level: "secondary",
+            duration: "4 سنوات",
+            pagePrint: 16,
+            pagePdf: 17,
+            allowedCerts: ["sci", "lit", "commerce", "relig"],
+            details: "يقبل حملة الثانوية العامة (العلمي والأدبي)، الثانوية التجارية، والثانوية الشرعية."
+          },
+          // الإضافات الثلاثة الجديدة (28/10/2026)
+          {
+            code: "BFT",
+            title: "الإجازة في التكنولوجيا المالية وتحليل الأعمال",
+            nameEn: "Bachelor's Degree in FinTech & Business Analytics",
+            tracks: "التحليل المالي والمحاسبي • النمذجة المالية • الاستثمار وإدارة المحافظ • Python/R/SQL • ذكاء الأعمال • التعلم الآلي • الدفع الإلكتروني والبلوكشين • الأمن السيبراني المالي",
+            category: "bachelor",
+            level: "secondary",
+            duration: "4 سنوات",
+            pagePrint: 0,
+            pagePdf: 0,
+            allowedCerts: ["sci"],
+            details: "الفرع العلمي (70%). تفاصيل القبول والمقررات قادمة — سيتم تحديثها عند صدور التفاصيل الرسمية."
+          },
+          {
+            code: "TIIA",
+            title: "المعهد التقني للابتكار الزراعي وريادة الأعمال",
+            nameEn: "Technical Institute for Agricultural Innovation and Entrepreneurship",
+            tracks: "الفروع المحددة: الثانوية الزراعية أو البيطرية",
+            category: "new2026",
+            level: "secondary",
+            duration: "تُستكمل عند اعتماد الشروط",
+            isNewUpdate: true,
+            allowedCerts: ["agri", "vet"],
+            details: "إضافة حديثة بتاريخ 28/10/2026 مخصصة لحملة الثانوية الزراعية والثانوية البيطرية بجميع الاختصاصات. تفاصيل القبول والمقررات قادمة — سيتم تحديثها عند صدور التفاصيل الرسمية."
+          },
+          {
+            code: "TIIS",
+            title: "المعهد التقني للابتكار الصناعي وريادة الأعمال",
+            nameEn: "Technical Institute for Industrial Innovation and Entrepreneurship",
+            tracks: "الفروع المحددة: الثانوية الصناعية — جميع الاختصاصات",
+            category: "new2026",
+            level: "secondary",
+            duration: "تُستكمل عند اعتماد الشروط",
+            isNewUpdate: true,
+            allowedCerts: [...ALL_IND_CODES, "industrial_all"],
+            details: "إضافة حديثة بتاريخ 28/10/2026 مخصصة لحملة الثانوية الصناعية بجميع الاختصاصات. تفاصيل القبول والمقررات قادمة — سيتم تحديثها عند صدور التفاصيل الرسمية."
+          },
+
+          // ==================== برامج المعاهد ومسار الترقية ====================
+          {
+            code: "BAIT-UP",
+            title: "الإجازة في تقانة المعلومات (مسار الترقية)",
+            tracks: "نظم المعلومات الإدارية MIS • نظم المعلومات وشبكات المعطيات ISDN",
+            category: "bachelor",
+            level: "institute",
+            duration: "من سنتين إلى سنتين ونصف (المستوى الثالث)",
+            pagePrint: 9,
+            pagePdf: 10,
+            allowedCerts: ["inst_tic", "inst_comm", "inst_tiba", "inst_tiemd"],
+            details: "يُقبل في المستوى الثالث خريجو المعاهد التقانية الحاسوبية والمعلوماتية والاتصالات، وكذلك المعاهد التجارية/المصرفية (بشرط نوع الثانوية السابقة لمسار MIS)."
+          },
+          {
+            code: "BACT-UP",
+            title: "الإجازة في تقانة الاتصالات (مسار الترقية)",
+            tracks: "RMC • MCS • CSB",
+            category: "bachelor",
+            level: "institute",
+            duration: "من سنتين إلى سنتين ونصف (المستوى الثالث)",
+            pagePrint: 11,
+            pagePdf: 12,
+            allowedCerts: ["inst_comm", "inst_tic", "inst_tiemd"],
+            details: "مخصص لخريجي المعاهد التقانية للاتصالات والحاسوب والإلكترون والكهرباء لمتابعة الإجازة في تقانة الاتصالات."
+          },
+          {
+            code: "BSCM-UP",
+            title: "الإجازة في علوم الإدارة (مسار الترقية)",
+            tracks: "المالية والمصارف • التسويق",
+            category: "bachelor",
+            level: "institute",
+            duration: "سنتان (المستوى الثالث)",
+            pagePrint: 13,
+            pagePdf: 14,
+            allowedCerts: ["inst_tiba", "inst_tic"],
+            details: "يُقبل خريجو المعهد التقاني لإدارة الأعمال (TIBA) والمعاهد التقانية المالية والمصرفية والتجارية والمحاسبية."
+          },
+          {
+            code: "BTHM-UP",
+            title: "الإجازة في الإدارة السياحية والفندقية (مسار الترقية)",
+            tracks: "الإدارة السياحية • الإدارة الفندقية • التسويق السياحي",
+            category: "bachelor",
+            level: "institute",
+            duration: "سنتان (المستوى الثالث)",
+            pagePrint: 15,
+            pagePdf: 16,
+            allowedCerts: ["inst_tith", "inst_tiba"],
+            details: "يُقبل خريجو المعهد التقاني للعلوم السياحية والفندقية (TITH) والمعاهد الفندقية والسياحية المعتمدة."
+          },
+          {
+            code: "BHRM-UP",
+            title: "الإجازة في إدارة الموارد البشرية (مسار الترقية)",
+            tracks: "إدارة وتطوير الموارد البشرية",
+            category: "bachelor",
+            level: "institute",
+            duration: "سنتان (المستوى الثالث)",
+            pagePrint: 17,
+            pagePdf: 18,
+            allowedCerts: ["inst_tiba", "inst_law", "inst_tith", "inst_tic"],
+            details: "يُقبل خريجو المعاهد الإدارية والمالية والقانونية والحاسوبية وفق قائمة الاختصاصات المقابلة في دليل S26."
+          },
+
+          // ==================== برامج الدراسات العليا (الماجستير والدبلوم) ====================
+          {
+            code: "EDUC",
+            title: "دبلوم التأهيل التربوي",
+            tracks: "طرائق التدريس وتقنيات التعليم الحديثة",
+            category: "bachelor",
+            level: "university",
+            duration: "سنة واحدة",
+            pagePrint: 18,
+            pagePdf: 19,
+            allowedCerts: ["uni_it", "uni_telecom", "uni_civil_arch", "uni_econ", "uni_law", "uni_media_lit", "uni_science_med", "uni_other"],
+            requiresMinGood: false,
+            requiresEnglish: false,
+            details: "متاح لحملة جميع الإجازات الجامعية المعتمدة (بمعدل مقبول فما فوق) الراغبين بالحصول على مؤهل تربوي أكاديمي."
+          },
+          {
+            code: "MBA",
+            title: "ماجستير التأهيل والتخصص في إدارة الأعمال",
+            tracks: "الإدارة الاستراتيجية • التمويل • التسويق • الموارد البشرية",
+            category: "bachelor",
+            level: "university",
+            duration: "سنتان",
+            pagePrint: 20,
+            pagePdf: 21,
+            allowedCerts: ["uni_it", "uni_telecom", "uni_civil_arch", "uni_econ", "uni_law", "uni_media_lit", "uni_science_med", "uni_other"],
+            requiresMinGood: true,
+            requiresEnglish: true,
+            details: "يقبل حملة الإجازات الجامعية من مختلف الاختصاصات بتقدير جيد على الأقل (أو مقبول لخريجي الافتراضية بشروط) مع النجاح في اختبار اللغة الإنكليزية."
+          },
+          {
+            code: "MQM",
+            title: "ماجستير التأهيل والتخصص في إدارة الجودة",
+            tracks: "نظم إدارة الجودة الشاملة والتميز المؤسسي",
+            category: "bachelor",
+            level: "university",
+            duration: "سنتان",
+            pagePrint: 21,
+            pagePdf: 22,
+            allowedCerts: ["uni_it", "uni_telecom", "uni_civil_arch", "uni_econ", "uni_law", "uni_media_lit", "uni_science_med", "uni_other"],
+            requiresMinGood: true,
+            requiresEnglish: true,
+            details: "يقبل حملة الإجازات الجامعية من كافة الاختصاصات بتقدير جيد فما فوق واجتياز مستوى اللغة الإنكليزية المطلوب."
+          },
+          {
+            code: "MTM",
+            title: "ماجستير التأهيل والتخصص في إدارة التقانة",
+            tracks: "إدارة الابتكار والتحول الرقمي والمشاريع التقنية",
+            category: "bachelor",
+            level: "university",
+            duration: "سنتان",
+            pagePrint: 22,
+            pagePdf: 23,
+            allowedCerts: ["uni_it", "uni_telecom", "uni_civil_arch", "uni_econ", "uni_science_med"],
+            requiresMinGood: true,
+            requiresEnglish: true,
+            details: "يقبل حملة الإجازات في الهندسة بمختلف فروعها، المعلوماتية، العلوم الأساسية، والاقتصاد والإدارة."
+          },
+          {
+            code: "MWS",
+            title: "ماجستير الدراسات العليا في علوم الويب",
+            tracks: "ماجستير أكاديمي بحثي في علوم الويب والذكاء الصنعي",
+            category: "bachelor",
+            level: "university",
+            duration: "سنتان",
+            pagePrint: 23,
+            pagePdf: 24,
+            allowedCerts: ["uni_it", "uni_telecom"],
+            requiresMinGood: true,
+            requiresEnglish: true,
+            details: "ماجستير أكاديمي يقبل حملة الإجازة في الهندسة المعلوماتية، هندسة الاتصالات، وتقانة المعلومات بتقدير جيد فما فوق."
+          },
+          {
+            code: "MWT",
+            title: "ماجستير التأهيل والتخصص في تقانات الويب",
+            tracks: "هندسة وتطوير تطبيقات ومنصات الويب المتقدمة",
+            category: "bachelor",
+            level: "university",
+            duration: "سنتان",
+            pagePrint: 24,
+            pagePdf: 25,
+            allowedCerts: ["uni_it", "uni_telecom", "uni_civil_arch", "uni_science_med"],
+            requiresMinGood: true,
+            requiresEnglish: true,
+            details: "يقبل حملة الإجازات المعلوماتية والهندسية والعلمية مع شرط الثانوية العلمية واجتياز اختبار اللغة الإنكليزية."
+          },
+          {
+            code: "BIMM",
+            title: "ماجستير نمذجة معلومات البناء وإدارتها (BIM)",
+            tracks: "الإدارة الرقمية للمشاريع الهندسية والإنشائية",
+            category: "bachelor",
+            level: "university",
+            duration: "سنتان",
+            pagePrint: 25,
+            pagePdf: 26,
+            allowedCerts: ["uni_civil_arch"],
+            requiresMinGood: true,
+            requiresEnglish: true,
+            checkBim: true,
+            details: "مخصص للمهندسين (عمارة، مدنية، ميكانيك، كهرباء) بتقدير جيد، أو عبر مسار الخبرة العملية المصدقة في مجال BIM."
+          },
+          {
+            code: "HBIM",
+            title: "ماجستير نمذجة معلومات الأبنية التاريخية (HBIM)",
+            nameEn: "Master's in Historical Building Information Modeling (HBIM)",
+            tracks: "توثيق ونمذجة الأبنية التاريخية",
+            category: "bachelor",
+            level: "university",
+            duration: "سنتان",
+            pagePrint: 25,
+            pagePdf: 26,
+            allowedCerts: ["uni_civil_arch"],
+            requiresMinGood: true,
+            requiresEnglish: true,
+            details: "هندسة معمارية/داخلية/مدنية/كهرباء/مساحة/تخطيط عمراني، GIS، آثار، ترميم، تراث، أو خريج BIMM. (تفاصيل القبول والمقررات قادمة — سيتم تحديثها عند صدور التفاصيل الرسمية.)"
+          },
+          {
+            code: "MIHL",
+            title: "ماجستير القانون الدولي الإنساني",
+            tracks: "القانون الدولي وحقوق الإنسان والنزاعات المسلحة",
+            category: "bachelor",
+            level: "university",
+            duration: "سنتان",
+            pagePrint: 26,
+            pagePdf: 27,
+            allowedCerts: ["uni_law", "uni_media_lit"],
+            requiresMinGood: true,
+            requiresEnglish: true,
+            details: "يقبل حملة الإجازة في الحقوق، الشريعة، العلوم السياسية، والإعلام بتقدير جيد فما فوق."
+          },
+          {
+            code: "MITE",
+            title: "ماجستير دمج التكنولوجيا بالتعليم",
+            tracks: "التصميم التعليمي الرقمي وتقنيات التعلم الإلكتروني",
+            category: "bachelor",
+            level: "university",
+            duration: "سنتان",
+            pagePrint: 27,
+            pagePdf: 28,
+            allowedCerts: ["uni_it", "uni_telecom", "uni_civil_arch", "uni_econ", "uni_law", "uni_media_lit", "uni_science_med", "uni_other"],
+            requiresMinGood: true,
+            requiresEnglish: true,
+            checkEduc: true,
+            details: "يتطلب إجازة جامعية + (إجازة في التربية أو دبلوم تأهيل تربوي أو خبرة تدريس مصدقة لا تقل عن سنتين)."
+          },
+          {
+            code: "DBA",
+            title: "الدكتوراه في إدارة الأعمال (DBA)",
+            tracks: "البحث التطبيقي المتقدم في الإدارة والأعمال",
+            category: "bachelor",
+            level: "university",
+            duration: "3 سنوات",
+            pagePrint: 28,
+            pagePdf: 29,
+            allowedCerts: ["uni_econ", "uni_it", "uni_civil_arch", "uni_other"],
+            checkHiba: true,
+            details: "يتطلب شهادة ماجستير أكاديمي في إدارة الأعمال أو ماجستير من المعهد العالي لإدارة الأعمال HIBA أو ما يعادله."
+          }
+        ];
+
+        
+const NOTES=['يقبل حملة الثانوية العامة — الفرع العلمي فقط.','يقبل حملة الثانويات الزراعية والبيطرية بجميع اختصاصاتها.','يقبل حملة الثانويات الصناعية بجميع الاختصاصات.'];
+const NEW=SVU_PROGRAMS.filter(p=>p.isNewUpdate);NEW.forEach((p,i)=>p.note=NOTES[i]);
+SVU_PROGRAMS.forEach((p,i)=>{p.id=i;p.type=p.level==='university'?'postgrad':p.category});
+SVU_PROGRAMS.find(p=>p.code==='MWT').checkSci=true;
+const LISTS={secondary:SECONDARY_CERTIFICATES,institute:INSTITUTE_CERTIFICATES,university:UNIVERSITY_CERTIFICATES};
+const FILTERS=[['all','الكل'],['institute','معاهد تقانية'],['bachelor','إجازات جامعية'],['postgrad','دراسات عليا'],['new2026','إضافات 2026 ✨']];
+const S={level:'secondary',cert:'sci',filter:'all'};
+const val=id=>document.getElementById(id).value,num=id=>{const n=parseFloat(val(id));return isNaN(n)?null:Math.min(Math.max(n,0),100)},chk=id=>document.getElementById(id).checked;
+const sel=$('#certificate'),certText=()=>sel.options[sel.selectedIndex]?.text||'';
+const ICON={ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',wait:'<path d="M12 7v6M12 17h.01"/>',no:'<path d="M7 7l10 10M17 7L7 17"/>'};
+const tween=(n,to)=>{const f=+n.textContent||0;if(RM||f===to){n.textContent=to;return}const t0=performance.now();(function k(t){const p=Math.min((t-t0)/500,1);n.textContent=Math.round(f+(to-f)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(k)})(t0)};
+
+function judge(p){
+  if(!p.allowedCerts.includes(S.cert))return{p,s:'excl',c:[{t:'no',x:'لم تُطابق الشهادة المختارة قائمة هذا المسار. راجع الصفحة الأصلية وأي معادلة أو موافقة خاصة.'}]};
+  const c=[],ok=x=>c.push({t:'ok',x}),wait=x=>c.push({t:'wait',x});
+  if(p.isNewUpdate){ok('الشهادة مطابقة لفروع الثانوية المحددة في تحديث البرامج بتاريخ 28/10/2026.');wait('المطابقة بحسب فرع الشهادة؛ تُستكمل بقية شروط البرنامج عند اعتمادها.')}
+  else ok('نوع الشهادة مدرج ضمن هذا المسار في دليل S26.');
+  if(S.level==='institute'){
+    val('instGpa')==='pass'?wait('بعض مسارات الترقية تشترط تقدير جيد (60%) على الأقل في المعهد.'):ok('تقدير المعهد (جيد فما فوق) يحقق الحد المطلوب.');
+    if(p.code==='BAIT-UP'&&S.cert==='inst_tiba'&&val('previousSecondary')!=='sci')wait('لحملة المعاهد التجارية، يُقبل مسار MIS وفق شروط الثانوية السابقة في ص 9.');
+  }
+  if(S.level==='university'){
+    const en=num('english'),ty=num('teachYears')||0,by=num('bimYears')||0;
+    if(p.requiresMinGood)val('uniGpa')==='pass'?wait('يشترط البرنامج تقدير جيد على الأقل في الإجازة الجامعية (إلا لخريجي الافتراضية بشروط).'):ok('تقدير الإجازة (جيد فما فوق) يحقق شرط البرنامج.');
+    if(p.requiresEnglish){if(en===null)wait('يتطلب القبول اجتياز اختبار اللغة الإنكليزية المعتمد في الجامعة (SVU-EPT).');else if(en>=EN_MIN)ok(`علامة اللغة الإنكليزية المدخلة (${en}%) تحقق الحد المطلوب.`);else wait(`علامة اللغة الإنكليزية المدخلة (${en}%) دون الحد المعتمد في هذه الأداة (${EN_MIN}%).`)}
+    if(p.checkEduc){if(chk('educDiploma')||ty>=2)ok('شرط التأهيل التربوي أو الخبرة التدريسية محقق.');else wait(S.cert==='uni_media_lit'?'يتحقق الشرط تلقائياً إن كانت إجازتك في التربية؛ وإلا يلزم دبلوم تأهيل تربوي أو خبرة تدريس مصدقة لا تقل عن سنتين.':'يتطلب دبلوم تأهيل تربوي أو خبرة تدريس مصدقة لا تقل عن سنتين.')}
+    if(p.checkBim&&by>0)ok(`سنوات الخبرة المدخلة في مجال BIM: ${by}.`);
+    if(p.checkHiba)chk('hibaMaster')?ok('شرط الماجستير الأكاديمي في إدارة الأعمال / HIBA محقق.'):wait('يتطلب برنامج الدكتوراه DBA شهادة ماجستير أكاديمي في إدارة الأعمال أو HIBA.');
+    if(p.checkSci){const b=val('scienceBac');b==='yes'?ok('شرط الثانوية العلمية محقق.'):wait(b==='no'?'يشترط البرنامج ثانوية علمية — راجع الدليل لأي استثناء.':'يشترط البرنامج ثانوية علمية — تأكد من فرع ثانويتك.')}
+  }
+  return{p,c,s:c.some(x=>x.t==='wait')?'cond':'ready'};
+}
+
+function card(r,i){
+  const p=r.p,ex=r.s==='excl',nw=p.isNewUpdate;
+  const b=ex?['no','لا تطابق الشروط المدخلة']:nw?['gd','إضافة جديدة 28/10/2026']:r.s==='cond'?['gd','مطابق بشروط إضافية']:['ok','مطابقة نوع الشهادة'];
+  const tr=p.tracks.includes(' • ')?p.tracks.split(' • ').map(t=>`<span>${t}</span>`).join(''):`<em>${p.tracks}</em>`;
+  const li=r.c.map(x=>`<li class="${x.t}"><span class="ic"><svg viewBox="0 0 24 24">${ICON[x.t]}</svg></span><span>${x.x}</span></li>`).join('');
+  const act=nw?`<a href="#updates">تحديث 28/10/2026 · التفاصيل ↓</a>`:`<span><button type="button" data-id="${p.id}">مصدر الشرط · ص ${p.pagePrint}</button> <a href="${GUIDE_PDF_BASE}#page=${p.pagePdf}" target="_blank" rel="noopener">الدليل ↗</a></span>`;
+  return `<article class="card${ex?' x':''}${nw?' n':''}" style="--i:${i}"><div><div class="ct"><span class="code">${p.code}</span><span class="tag ${b[0]}">${b[1]}</span></div><h3>${p.title}</h3><div class="trk">${tr}</div><ul class="chk">${li}</ul></div><div class="cf"><b>المدة الدنيا: ${p.duration}</b>${act}</div></article>`;
+}
+
+function render(anim){
+  const res=SVU_PROGRAMS.filter(p=>p.level===S.level).map(judge);
+  const hit=res.filter(r=>r.s!=='excl'),ex=res.filter(r=>r.s==='excl'),co=hit.filter(r=>r.s==='cond').length,tot=res.length||1;
+  $('#subtitle').textContent=certText();
+  $('#wa').href=`${TAHHAN_WA}?text=${encodeURIComponent(`مرحباً مركز الطحان، أحمل شهادة (${certText()}) وأرغب بالاستفسار عن التسجيل في مفاضلة الجامعة الافتراضية السورية S26.`)}`;
+  tween($('#stEl'),hit.length);tween($('#stCo'),co);tween($('#stEx'),ex.length);
+  const seg=[(hit.length-co)/tot*100,co/tot*100,ex.length/tot*100];let off=0;
+  seg.forEach((v,i)=>{const c=$('.donut .s'+(i+1));c.setAttribute('stroke-dasharray',`${Math.max(v-.6,0)} ${100-Math.max(v-.6,0)}`);c.setAttribute('stroke-dashoffset',-off);off+=v});
+  const cnt=t=>hit.filter(r=>r.p.type===t).length;
+  const avail=FILTERS.filter(f=>f[0]==='all'||cnt(f[0]));
+  if(!avail.some(f=>f[0]===S.filter))S.filter='all';
+  $('#filters').innerHTML=avail.map(f=>`<button type="button" class="chip${f[0]===S.filter?' on':''}" data-f="${f[0]}">${f[1]}<b>${f[0]==='all'?hit.length:cnt(f[0])}</b></button>`).join('');
+  const q=$('#q').value.trim().toLowerCase();
+  const list=hit.filter(r=>(S.filter==='all'||r.p.type===S.filter)&&(!q||[r.p.title,r.p.code,r.p.tracks,r.p.nameEn].filter(Boolean).some(t=>t.toLowerCase().includes(q))));
+  const g=$('#cards');g.classList.toggle('anim',!!anim&&!RM);
+  g.innerHTML=list.length?list.map((r,i)=>card(r,i)).join(''):`<div class="panel empty"><b>لا توجد برامج مطابقة لفلتر البحث الحالي</b><p class="sub" style="margin:6px 0 0">جرّب مسح كلمة البحث أو اختيار "الكل" من شريط التصنيف أعلاه.</p></div>`;
+  $('#exTitle').textContent=`عرض المسارات غير المطابقة لشهادتك حالياً (${ex.length})`;
+  $('#exSec').hidden=!ex.length;$('#exCards').innerHTML=ex.map((r,i)=>card(r,i)).join('');
+  $$('.upd').forEach((n,i)=>n.classList.toggle('hit',S.level==='secondary'&&NEW[i].allowedCerts.includes(S.cert)));
+  try{const u=new URL(location.href);u.searchParams.set('level',S.level);u.searchParams.set('cert',S.cert);history.replaceState(null,'',u)}catch(e){}
+}
+
+function fill(){
+  const L=LISTS[S.level],grp=L.some(x=>x.group);
+  const opt=x=>`<option value="${x.value}">${x.label}</option>`;
+  sel.innerHTML=grp?[...new Set(L.map(x=>x.group))].map(g=>`<optgroup label="${g}">${L.filter(x=>x.group===g).map(opt).join('')}</optgroup>`).join(''):L.map(opt).join('');
+  sel.value=S.cert;$('#certCount').textContent=`${L.length} ${L.length<=10?'خيارات':'خياراً'} متاحاً`.replace('خيارات متاحاً','خيارات متاحة');
+  $('#instFields').hidden=S.level!=='institute';$('#uniFields').hidden=S.level!=='university';
+  $('#presets').innerHTML=QUICK_PRESETS[S.level].map(p=>`<button type="button" class="chip" data-c="${p.value}">${p.label}</button>`).join('');
+  hl();
+}
+const hl=()=>$$('#presets .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===S.cert));
+function ind(){const b=$('.step[aria-checked=true]'),i=$('.ind');if(b){i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}}
+function setLevel(lv,cert){
+  S.level=lv;S.cert=cert&&LISTS[lv].some(x=>x.value===cert)?cert:LISTS[lv][0].value;S.filter='all';
+  $$('.step').forEach(b=>b.setAttribute('aria-checked',b.dataset.level===lv));
+  fill();ind();render(true);
+}
+
+$$('.step').forEach(b=>b.addEventListener('click',()=>setLevel(b.dataset.level)));
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){S.cert=b.dataset.c;sel.value=S.cert;hl();render(true)}});
+sel.addEventListener('change',()=>{S.cert=sel.value;hl();render(true)});
+['previousSecondary','instGpa','uniGpa','scienceBac','english','educDiploma','teachYears','bimYears','hibaMaster'].forEach(id=>{const n=document.getElementById(id);n.addEventListener('input',()=>render(false));n.addEventListener('change',()=>render(false))});
+$('#q').addEventListener('input',()=>render(false));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.filter=b.dataset.f;render(true)}});
+$('#form').addEventListener('submit',e=>{e.preventDefault();render(true);$('#cards').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+$('#reset').addEventListener('click',()=>{$('#form').reset();$('#q').value='';setLevel('secondary')});
+$('#print').addEventListener('click',()=>print());
+
+const dlg=$('#modal');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]');if(!b)return;
+  const p=SVU_PROGRAMS[+b.dataset.id];
+  $('#mCode').textContent=p.code;$('#mTitle').textContent=p.title;
+  $('#mBody').innerHTML=`<p><b>الاختصاصات والمسارات الفرعية:</b>${p.tracks}</p><p><b>ملخص شروط القبول في الدليل (صفحة ${p.pagePrint}):</b>${p.details}</p>`;
+  dlg.showModal();
+});
+$('#mClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* motion: card spotlight, magnetic button, scroll reveal */
+$('#cards').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')});
+if(!RM&&matchMedia('(pointer:fine)').matches)$$('.mag').forEach(m=>{m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.06}px,${(e.clientY-r.top-r.height/2)*.18}px)`});m.addEventListener('pointerleave',()=>m.style.transform='')});
+const rv=$$('[data-rv]');
+if('IntersectionObserver'in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});rv.forEach(n=>io.observe(n))}else rv.forEach(n=>n.classList.add('in'));
+
+$('#updG').innerHTML=NEW.map((p,i)=>`<div class="upd"><h4>${i+1}. ${p.title}</h4><p>${p.note}</p></div>`).join('');
+const qs=new URLSearchParams(location.search),lv=qs.get('level');
+setLevel(LISTS[lv]?lv:'secondary',qs.get('cert'));
+addEventListener('resize',ind);document.fonts?.ready.then(ind);
+})();
+</script>
+  <script>
+    function toggleTheme(){
+      const html=document.documentElement;
+      const isDark=html.getAttribute('data-theme')==='dark';
+      html.setAttribute('data-theme',isDark?'light':'dark');
+      localStorage.setItem('theme',isDark?'light':'dark');
+      const btn=document.getElementById('themeToggle');
+      if(btn)btn.textContent=isDark?'☀️':'🌙';
+    }
+  </script>
+<script>
+(function(){
+  function hook(){
+    var form=document.getElementById('form');
+    if(!form||!window.MobileApp){ setTimeout(hook,100); return; }
+    form.addEventListener('submit', function(){
+      setTimeout(function(){
+        try{ MobileApp.close(); }catch(e){}
+        setTimeout(function(){ try{ MobileApp.open('svu-results'); }catch(e){} }, 200);
+      }, 150);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', hook); else hook();
+})();
+</script>
+<script src="mobile-app.js" defer></script>
+<script src="protect.js" defer></script>
+<script src="screenshot-guard.js" defer></script>
+<script src="site-redesign.js" defer></script>
+<script src="site-boot.js" defer></script>
+<script src="tahhan-shell.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,30 @@
+/* اختبار SVU: بلا حشو، الاختبار أولاً، صفحة كاملة على الهاتف */
+.test-hero-slim{padding:2px 0 10px}
+.test-hero-slim h3{margin:0 0 4px}
+.test-hero-slim p{font-weight:800}
+.test-subhead{font-size:1.15rem;font-weight:900;margin:22px 0 10px}
+.q-disclaimer{padding:9px 13px;font-size:.8rem;text-align:center}
+.q-start{padding:14px 10px}
+.q-start p{margin-bottom:14px}
+@media(max-width:860px){
+  body[data-mapp] .mapp-sheet{z-index:905}
+  body[data-mapp] .mapp-sheet-panel{top:0;height:100dvh;max-height:none;min-height:0;border-radius:0;border:0}
+  body[data-mapp] .mapp-sheet-overlay{display:none}
+  body[data-mapp] .mapp-sheet-body{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .qtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;overflow:visible}
+  .qtabs .qtab{flex:none;min-height:0;padding:10px 8px;text-align:center}
+  .qtab b{font-size:.82rem;line-height:1.45}
+  .qtab span{font-size:.75rem}
+  .q-card{padding:14px}
+  .q-head{margin-bottom:8px}
+  .q-bar{margin-bottom:12px}
+  .q-q{font-size:1rem;margin-bottom:12px;line-height:1.5}
+  .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .qopt{min-height:46px;padding:9px 11px;font-size:.88rem;line-height:1.35}
+  .q-fb{position:sticky;bottom:66px;z-index:5;max-height:104px;overflow:auto;margin-top:10px;padding:9px 11px;font-size:.85rem;line-height:1.55;box-shadow:0 10px 24px -14px rgba(8,60,42,.55)}
+  .q-foot{position:sticky;bottom:0;z-index:6;margin-top:8px;padding:8px 0 calc(6px + env(safe-area-inset-bottom,0px));background:var(--surface);box-shadow:0 -12px 22px -18px rgba(8,60,42,.65)}
+  .q-foot .btn-vu{min-height:44px;width:100%;justify-content:center}
+}
+.q-fb.wait{display:block;background:rgba(14,107,78,.06);border:1px dashed rgba(14,107,78,.3);color:var(--text-soft);text-align:center;font-weight:700}
+.q-fb{min-height:54px}
+.q-foot .btn-vu:disabled{opacity:.45;box-shadow:none;cursor:default}

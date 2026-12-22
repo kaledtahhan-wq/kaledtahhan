@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.altahhan.center",
+      "sha256_cert_fingerprints": [
+        "C7:98:C2:EC:05:70:A7:62:73:69:26:4A:3E:AD:C2:ED:63:E7:CB:99:A1:01:66:8B:50:48:D4:9A:E4:84:BF:85"
+      ]
+    }
+  }
+]

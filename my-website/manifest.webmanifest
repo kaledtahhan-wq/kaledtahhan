@@ -1,0 +1,77 @@
+{
+  "id": "/",
+  "name": "مركز الطحان | وجهتك الطلابية",
+  "short_name": "مركز الطحان",
+  "description": "موسوعة الاختصاصات، حاسبة المفاضلة، الجامعة الافتراضية، الدورات والقنوات الطلابية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e6b4e",
+  "theme_color": "#0e6b4e",
+  "icons": [
+    {
+      "src": "/assets/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "حاسبة المفاضلة",
+      "short_name": "المفاضلة",
+      "url": "/calculator.html",
+      "icons": [
+        {
+          "src": "/assets/logo-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "اعرف تخصصك الجامعي",
+      "short_name": "تخصصك",
+      "url": "/quiz.html",
+      "icons": [
+        {
+          "src": "/assets/logo-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "موسوعة الاختصاصات",
+      "short_name": "الموسوعة",
+      "url": "/atlas.html",
+      "icons": [
+        {
+          "src": "/assets/logo-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "دورات مجانية",
+      "short_name": "الدورات",
+      "url": "/free-courses.html",
+      "icons": [
+        {
+          "src": "/assets/logo-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

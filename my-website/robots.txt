@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin-dashboard.html
+Disallow: /push-broadcast.html
+Disallow: /api/
+Disallow: /preview
+
+Sitemap: https://altahhan.vercel.app/sitemap.xml
