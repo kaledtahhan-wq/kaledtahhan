@@ -22,12 +22,12 @@ var home="index.html";
 var scrim=el('<div class="ts-scrim"></div>');
 var pop=el('<div class="ts-pop" aria-hidden="true"><h3>وين بدك تروح؟ 🧭</h3><div class="ts-pop-grid">'
 +'<a href="virtual-u.html"><span class="ic pop-tile"><span class="pop-letters">SVU</span></span><span>الافتراضية</span></a>'
-+'<a href="open-education.html"><span class="ic" pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.2 4 4.8v13.7c3-.6 6 0 8 1.7 2-1.7 5-2.3 8-1.7V4.8c-3-.6-6 0-8 1.7z"/><path d="M12 6.5v13.7"/></svg></span><span>التعليم المفتوح</span></a>'
-+'<a href="atlas.html"><span class="ic" pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></span><span>موسوعة الاختصاصات</span></a>'
-+'<a href="calculator.html"><span class="ic" pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 14v3.5"/></svg></span><span>حاسبة المفاضلة</span></a>'
++'<a href="open-education.html"><span class="ic pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.2 4 4.8v13.7c3-.6 6 0 8 1.7 2-1.7 5-2.3 8-1.7V4.8c-3-.6-6 0-8 1.7z"/><path d="M12 6.5v13.7"/></svg></span><span>التعليم المفتوح</span></a>'
++'<a href="atlas.html"><span class="ic pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></span><span>موسوعة الاختصاصات</span></a>'
++'<a href="calculator.html"><span class="ic pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 14v3.5"/></svg></span><span>حاسبة المفاضلة</span></a>'
 +'<a href="free-courses.html"><span class="ic pop-tile pop-progs" aria-hidden="true"><span class="prog icdl"><b>ICDL</b></span><span class="prog w"><b>W</b></span><span class="prog x"><b>X</b></span><span class="prog pr"><b>Pr</b></span></span><span>دورات مجانية</span></a>'
-+'<a href="models-2027.html"><span class="ic" pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><span>نماذج 2027</span></a>'
-+'<a href="'+home+'#channels"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 14-6v14L3 13z"/><path d="M7 13v5a2 2  0 0 0 4 0v-3.4"/></svg></span><span>قنواتي</span></a>'
++'<a href="models-2027.html"><span class="ic pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><span>نماذج 2027</span></a>'
++'<a href="'+home+'#channels"><span class="ic pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a8 8 0 0 1 15 0M7 14a5.2 5.2 0 0 1 10 0"/><circle cx="12" cy="17.6" r="1.5" fill="currentColor" stroke="none"/></svg></span><span>قنواتي</span></a>'
 +'<button type="button" class="wide" id="tsInstall"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg></span><span>ثبّت التطبيق</span></button>'
 +'</div></div>');
 var bar=el('<nav class="ts-glassbar" aria-label="التنقل الرئيسي">'
