@@ -52,6 +52,6 @@ window.DOWNLOADS = [
     mirrorUrl: "",
     sha256: "",
     note: "",
-    icon: "assets/svu-logo.png"
+    icon: "assets/svu-logo-original.png"
   }
 ];

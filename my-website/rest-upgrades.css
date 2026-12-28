@@ -1,0 +1,139 @@
+/* نظام تصميم داخلي موحد — نفس مظهر الموقع الحالي */
+:root{
+  --ds-green:#0e6b4e;--ds-green-dark:#083f2e;--ds-green-soft:#2e8b6c;
+  --ds-amber:#e99b0c;--ds-amber-soft:#ffd98a;--ds-ink:#123128;--ds-muted:#5f7269;
+  --ds-surface:#fff;--ds-cream:#fff8ec;--ds-border:#e3eee6;
+  --ds-font-head:Alexandria,Cairo,sans-serif;--ds-font-body:Cairo,sans-serif;
+  --ds-space-1:6px;--ds-space-2:10px;--ds-space-3:14px;--ds-space-4:20px;--ds-space-5:28px;
+  --ds-radius-sm:12px;--ds-radius-md:18px;--ds-radius-lg:24px;--ds-radius-pill:99px;
+  --ds-touch:44px;--ds-focus:3px solid var(--ds-amber);
+  --ds-ease:cubic-bezier(.2,1.4,.3,1);--ds-speed:.22s;
+}
+/* أيقونات خطية موحدة: التصنيفات والشريط السفلي فقط */
+.cats .tile svg,.glassbar .ic svg,.ts-glassbar .ic svg{width:30px;height:30px;display:block;margin-inline:auto;color:var(--ds-green);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.glassbar .ic svg,.ts-glassbar .ic svg{width:25px;height:25px}
+.cats .cat.on .tile svg{color:#8a5a00}
+/* لمسات تفاعل خفيفة */
+.card,.cat,.glassbar a,.ts-glassbar a,button,.cta,.go{transition:transform var(--ds-speed) var(--ds-ease),box-shadow var(--ds-speed) ease,border-color var(--ds-speed) ease}
+.card:active,.cat:active,button:active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px)}.cat:hover{transform:translateY(-2px)}}
+.popmenu,.ts-pop,.sheet,.ts-sheet{transition:opacity .3s ease,transform .3s var(--ds-ease)}
+#services .meta .cta{white-space:normal;text-align:center;line-height:1.5}
+/* غلاف الدورات: مساحة بيضاء بدل الازدحام */
+.course-cover{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:38px 8px 12px!important;height:auto!important;min-height:138px}
+.course-cover .course-icons{display:flex!important;gap:14px;width:auto;max-width:none}
+.course-cover .course-icons span{width:52px;height:46px;border-radius:14px;font-size:19px}
+.course-cover .course-word{position:static!important;display:block;font-size:clamp(22px,4vw,30px);line-height:1.25;text-shadow:none}
+.course-cover .course-sub{font-size:12.5px;font-weight:800;color:var(--ds-muted);line-height:1.6;text-align:center}
+@media(max-width:430px){.course-cover{min-height:128px;gap:6px}.course-cover .course-icons{gap:8px}.course-cover .course-icons span{width:38px;height:36px;font-size:16px}.course-cover .course-word{font-size:20px}.course-cover .course-sub{font-size:12px;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){.card,.cat,.glassbar a,.ts-glassbar a,button,.cta,.go,.popmenu,.ts-pop,.sheet,.ts-sheet{transition:none}}
+
+/* بلاطات قائمة وين بدك تروح: أيقونات خطية موحدة وبلا قص نص */
+.pop-grid .ic svg{width:30px;height:30px;display:block;color:var(--ds-green);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pop-grid a,.pop-grid button{min-height:110px;justify-content:center;padding:12px 6px;overflow:visible}
+.pop-grid .lbl{line-height:1.45;overflow:visible}
+.pop-grid .wide{min-height:56px}
+.pop-grid .wide .ic svg{width:22px;height:22px}
+
+/* أيقونات بطاقات الرئيسية: أسلوب خطي واحد */
+.card .cover .card-ic{width:54px;height:54px;display:block;color:var(--ds-green);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card .cover .card-ic .acc{stroke:var(--ds-amber)}
+.card .cover .card-ic text{fill:var(--ds-green);stroke:none;font:900 10px Alexandria,Cairo,sans-serif}
+.card .cover .card-ic.light{color:var(--ds-green)}
+.card .cover .card-ic.light .acc{stroke:var(--ds-amber)}
+.card-actions .call-ic{width:22px;height:22px;display:block;margin:auto;color:#8a5a00;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* الشارة بزاوية الغلاف والأيقونة تحتها بلا تراكب */
+.card>.badge{top:10px;inset-inline-start:10px;z-index:3;max-width:calc(100% - 20px);white-space:nowrap}
+.card.has-badge .cover{padding-top:38px;box-sizing:border-box}
+/* غلاف الدورات بلا عنوان مكرر */
+.course-cover{min-height:126px;padding-top:44px!important}
+@media(max-width:430px){.course-cover{min-height:120px;padding-top:44px!important}}
+/* شجرة المناسبة لا تطفو فوق البطاقات على الشاشات الضيقة */
+@media(max-width:1319px){.st-corner{display:none!important}}
+
+/* شارة أعلى البطاقة: شريط ناعم مدمج بحافة الغلاف، والأيقونة كاملة تحته بلا قص */
+.card>.badge{top:0;inset-inline:0;height:27px;padding:0 10px;display:flex;align-items:center;justify-content:center;border-radius:0;box-shadow:none;font-size:12px;line-height:1;max-width:none}
+.card .cover{height:118px}
+.card:has(>.badge) .cover{padding-top:35px;box-sizing:border-box}
+.card.has-badge .cover{height:118px;padding-top:37px}
+.card:has(>.badge) .cover>span{transform:scale(.78)}
+.course-cover{min-height:118px;padding-top:39px!important}
+@media(max-width:640px){
+  .card .cover{height:106px}
+  .card.has-badge .cover{height:106px}
+  .card .cover .card-ic{width:48px;height:48px}
+  .course-cover{min-height:112px;padding-top:39px!important}
+}
+@media(max-width:430px){
+  .card .cover{height:102px}
+  .card.has-badge .cover{height:102px}
+  .course-cover{min-height:110px}
+}
+/* أزرار البطاقات متناسقة: ارتفاع واحد للصف ومحاذاة سفلية واحدة مهما تفاوتت السطور */
+.grid{align-items:stretch}
+.card{display:flex;flex-direction:column;height:100%}
+.card .cover{flex:0 0 auto}
+.card .body{display:flex;flex-direction:column;flex:1 1 auto}
+.card .meta,.card .card-actions{margin-top:auto;padding-top:12px}
+.card .meta{align-items:center}
+.card .card-actions{align-items:stretch}
+.card .card-actions a{display:flex;align-items:center;justify-content:center;min-height:44px}
+.card .meta .cta{white-space:nowrap}
+.card .meta .rate{white-space:nowrap;font-size:12px}
+/* ترتيب قياس أسطر شاشة الصدقة: توزيع متوازن بلا كلمة يتيمة، والنص حرفيا كما هو */
+#splash .splash-ded{font-size:clamp(16.5px,4.6vw,19px);line-height:1.95;padding:16px 30px;min-width:min(88vw,400px)}
+
+.pop-grid .ic img.svu-tahhan-ic{width:40px;height:44px;object-fit:contain;display:block}
+
+/* أيقونات البانرات المعتمدة من خالد: نفس أشكال صفحة الاختيار بمحلها وحجمها */
+.banner>.big>svg.bic{width:84px;height:84px;display:block;color:#fff;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 14px 22px rgba(0,0,0,.28))}
+.banner>.big>svg.bic .acc{stroke:#ffb52e}
+.banner.b2>.big>svg.bic{color:#0e6b4e;filter:none}
+.banner.b2>.big>svg.bic .acc{stroke:#e99b0c}
+@media(max-width:640px){.banner>.big>svg.bic{width:76px;height:76px}}
+
+/* هيرو مضغوط: العنوان المتغير قريب من البحث والتصنيفات بلا فراغ أخضر كبير */
+.top{padding-bottom:30px}
+.searchbar{margin-top:-20px}
+.cats{padding-top:16px}
+@media(min-width:900px){.top{padding-bottom:38px}.searchbar{margin-top:-24px}.cats{padding-top:20px}}
+
+/* بانر المنح: كلمة «منحة» مزخرفة بدل الأيقونة، بطلب خالد */
+.banner .big.grant-word{top:26px;inset-inline-end:18px;opacity:1;filter:none}
+.banner .grant-word .gw{position:relative;display:block;font-family:Alexandria,Cairo,sans-serif;font-weight:900;font-size:58px;line-height:1.15;letter-spacing:0;padding:2px 6px 10px;background:linear-gradient(180deg,#fff 18%,#ffe9bb 52%,#ffb52e 88%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.banner .grant-word .gw::before{content:"✦";position:absolute;top:-16px;inset-inline-start:2px;font-size:20px;color:#ffb52e;-webkit-text-fill-color:#ffb52e;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.banner .grant-word .gw::after{content:"";position:absolute;inset-inline:4px;bottom:0;height:7px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffb52e 22%,#fff 50%,#ffb52e 78%,transparent);transform:rotate(-2deg)}
+.banner.b7 h2,.banner.b7 p{max-width:calc(100% - 150px)}
+@media(max-width:640px){.banner .big.grant-word{top:30px;inset-inline-end:12px}.banner .grant-word .gw{font-size:46px}.banner.b7 h2,.banner.b7 p{max-width:calc(100% - 122px)}}
+
+/* بانر السيرة الذاتية: حرفا CV مزخرفان بدل الأيقونة، بطلب خالد */
+.banner .big.cv-word{top:30px}
+.banner .cv-word .gw{font-size:64px;letter-spacing:2px}
+.banner.b8 h2,.banner.b8 p{max-width:calc(100% - 140px)}
+@media(max-width:640px){.banner .big.cv-word{top:34px}.banner .cv-word .gw{font-size:52px}.banner.b8 h2,.banner.b8 p{max-width:calc(100% - 116px)}}
+
+/* بانر الدورات: كلمة «دورات» مزخرفة بدل الأيقونة، بطلب خالد */
+.banner .courses-word .gw{font-size:50px}
+.banner.b5 h2,.banner.b5 p{max-width:calc(100% - 150px)}
+@media(max-width:640px){.banner .courses-word .gw{font-size:40px}.banner.b5 h2,.banner.b5 p{max-width:calc(100% - 126px)}}
+
+/* عمود صغير بالهيدر: رؤية ليلية فوق الصوت المصغر، بطلب خالد */
+.top-actions .mini-col{display:flex;flex-direction:column;gap:2px;height:46px}
+.top-actions #nightBtn,.top-actions #soundBtn{width:30px;height:22px;min-height:22px;border-radius:8px;font-size:12px;line-height:1;padding:0}
+html[data-theme="dark"]{--bg:#0c1d16;--ink:#e8f3ec;--muted:#a9c2b4;--card:#10231c;--line:#27473a;--surface-solid:#10231c;--surface:#0c1d16;--surface-2:#173128;--border:#27473a;--text:#e8f3ec;--text-soft:#a9c2b4;color-scheme:dark}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .searchbar{background:#10231c}
+html[data-theme="dark"] .searchbar .mag{background:#173128}
+html[data-theme="dark"] .cat.on .tile{background:#2a2110}
+html[data-theme="dark"] .cat.on span{color:#ffb52e}
+html[data-theme="dark"] .ch,html[data-theme="dark"] .empty{background:#10231c}
+html[data-theme="dark"] .glassbar{background:rgba(16,35,28,.78);border-color:#27473a}
+html[data-theme="dark"] .popmenu{background:rgba(16,35,28,.92);border-color:#27473a}
+html[data-theme="dark"] .pop-grid a,html[data-theme="dark"] .pop-grid button{background:#173128}
+html[data-theme="dark"] .card-actions .call{background:#2a2110;color:#ffb52e}
+html[data-theme="dark"] .ai-chat-wrap{background:#10231c!important;color:#e8f3ec}
+html[data-theme="dark"] .ai-chat-messages{background:#0c1d16!important}
+html[data-theme="dark"] .ai-chat-input{background:#10231c!important}
+html[data-theme="dark"] .ai-msg.bot .ai-bub{background:#173128!important;color:#e8f3ec!important;border-color:#27473a!important}
+html[data-theme="dark"] .ai-chat-input input{background:#0c1d16!important;color:#e8f3ec!important;border-color:#27473a!important}
+html[data-theme="dark"] .ai-quick-btn{background:#10231c!important;color:#e8f3ec!important;border-color:#27473a!important}

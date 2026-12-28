@@ -113,6 +113,27 @@ async function requireAdmin(req, res, scope, envName) {
   return false;
 }
 
+/* تحقق من كلمة سر مخزنة كتجزئة scrypt بملح، مع خنق التخمين نفسه قبل المقارنة. */
+async function requireAdminHash(req, res, scope, saltHex, hashHex) {
+  var failKey = 'authfail:' + scope + ':' + clientIp(req);
+  if (await authFailCount(failKey) >= AUTH_FAIL_LIMIT) {
+    sendJson(res, 429, { error: 'too many attempts' });
+    return false;
+  }
+  var provided = requestToken(req);
+  var ok = false;
+  if (provided) {
+    try {
+      var derived = crypto.scryptSync(provided, Buffer.from(saltHex, 'hex'), 32, { N: 16384, r: 8, p: 1 });
+      ok = crypto.timingSafeEqual(derived, Buffer.from(hashHex, 'hex'));
+    } catch (e) { ok = false; }
+  }
+  if (ok) return true;
+  await rateLimit(failKey, Number.MAX_SAFE_INTEGER, AUTH_FAIL_WINDOW_SEC);
+  sendJson(res, 401, { error: 'unauthorized' });
+  return false;
+}
+
 function fingerprint(value) {
   if (typeof value !== 'string' || !value.length) return 'anon';
   return crypto.createHash('sha256').update(value).digest('hex').slice(0, 12);
@@ -237,6 +258,7 @@ module.exports = {
   requestToken: requestToken,
   adminTokenProvided: adminTokenProvided,
   requireAdmin: requireAdmin,
+  requireAdminHash: requireAdminHash,
   fingerprint: fingerprint,
   clientIp: clientIp,
   sendJson: sendJson,

@@ -1,12 +1,10 @@
 'use strict';
-const CACHE = 'altahhan-muf26-spirit1';
+const CACHE = 'altahhan-muf26-cv1';
 const ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/tahhan-shell.css',
-  '/spirit.css',
-  '/spirit.js',
   '/tahhan-shell.js',
   '/site-boot.js',
   '/mobile-app.css',

@@ -14,7 +14,22 @@ a{display:inline-block;margin:6px;padding:10px 18px;border-radius:999px;backgrou
 a.alt{background:#e99b0c;color:#123}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-</head>
+<style>
+/* وصولية دون تغيير الشكل: لمس أوسع، خط أوضح، مؤشر تركيز */
+:focus-visible{outline:3px solid #e99b0c;outline-offset:2px}
+small,.sub,.footer-copy,.footer-made,.foot-copy,.lbl-small,.atl-badge,.en-opt-badge,.en-lvl-badge,.mapp-tag,.ai-fab-badge,.ai-status,.ci-max,.ci-cad,.ci-vray,.ci-sw{font-size:12px!important}
+@media(pointer:coarse){
+ button:not(.st-lock):not(.dots button),input,select,textarea,[role=button]{min-height:44px}
+ .icon-btn,.global-search-close,.ts-soc{min-width:44px;min-height:44px}
+ a.wa,a.call,.foot-btn{min-height:44px}
+ footer a{min-height:44px;display:inline-flex;align-items:center}
+ .dots button{position:relative}
+ .dots button::after{content:"";position:absolute;inset:-14px -6px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style></head>
 <body>
 <h1>404</h1>
 <p>هذه الصفحة غير موجودة، يمكن الرابط تغيّر.</p>

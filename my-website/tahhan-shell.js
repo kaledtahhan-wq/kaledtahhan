@@ -21,21 +21,21 @@ function el(html){var d=document.createElement("div");d.innerHTML=html;return d.
 var home="index.html";
 var scrim=el('<div class="ts-scrim"></div>');
 var pop=el('<div class="ts-pop" aria-hidden="true"><h3>وين بدك تروح؟ 🧭</h3><div class="ts-pop-grid">'
-+'<a href="virtual-u.html"><span class="ic"><img src="assets/channels/svu.jpg" alt=""></span><span>الافتراضية</span><span class="sub" dir="ltr">SVU</span></a>'
-+'<a href="open-education.html"><span class="ic">🏫</span><span>التعليم المفتوح</span></a>'
-+'<a href="atlas.html"><span class="ic">🗺️</span><span>موسوعة الاختصاصات</span></a>'
-+'<a href="calculator.html"><span class="ic">🧮</span><span>حاسبة المفاضلة</span></a>'
-+'<a href="free-courses.html"><span class="ic">📚</span><span>دورات مجانية</span></a>'
-+'<a href="models-2027.html"><span class="ic">📄</span><span>نماذج 2027</span></a>'
-+'<a href="'+home+'#channels"><span class="ic">📣</span><span>قنواتي</span></a>'
-+'<button type="button" class="wide" id="tsInstall"><span class="ic">⬇</span><span>ثبّت التطبيق</span></button>'
++'<a href="virtual-u.html"><span class="ic"><img class="svu-tahhan-ic" src="assets/svu-logo-tahhan.png" alt=""></span><span>الافتراضية</span></a>'
++'<a href="open-education.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span>التعليم المفتوح</span></a>'
++'<a href="atlas.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span>موسوعة الاختصاصات</span></a>'
++'<a href="calculator.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span><span>حاسبة المفاضلة</span></a>'
++'<a href="free-courses.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2z"/><path d="M4 18a2 2 0 0 1 2-2h13"/></svg></span><span>دورات مجانية</span></a>'
++'<a href="models-2027.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><span>نماذج 2027</span></a>'
++'<a href="'+home+'#channels"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 14-6v14L3 13z"/><path d="M7 13v5a2 2  0 0 0 4 0v-3.4"/></svg></span><span>قنواتي</span></a>'
++'<button type="button" class="wide" id="tsInstall"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg></span><span>ثبّت التطبيق</span></button>'
 +'</div></div>');
 var bar=el('<nav class="ts-glassbar" aria-label="التنقل الرئيسي">'
-+'<a href="'+home+'"'+(page===home?' class="on"':'')+'><span class="ic">🏠</span>الرئيسية</a>'
-+'<a href="'+home+'#channels"><span class="ic">📣</span>قنواتي</a>'
++'<a href="'+home+'"'+(page===home?' class="on"':'')+'><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>الرئيسية</a>'
++'<a href="'+home+'#channels"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 14-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.4"/></svg></span>قنواتي</a>'
 +'<button class="ts-fab" type="button" aria-label="افتح قائمة الأقسام" aria-expanded="false">＋</button>'
-+'<a href="https://altahhanpush.web.app/" target="_blank" rel="noopener"><span class="ic">🔔</span>إشعاراتي</a>'
-+'<a href="'+home+'#services"><span class="ic">🤝</span>خدماتي</a></nav>');
++'<a href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>إشعاراتي</a>'
++'<a href="'+home+'#services"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 5.6 10a1.8 1.8 0 0 0-2.5 2.5L8 17.4a5 5 0 0 0 7 0l5.9-5.9a1.8 1.8 0 0 0-2.5-2.5L16 11.4"/><path d="m8.5 8.5 3-3a2.1 2.1 0 0 1 3 0l2 2"/></svg></span>خدماتي</a></nav>');
 var sheet=el('<div class="ts-sheet" role="dialog" aria-hidden="true"><h3>ثبّت مركز الطحان على هاتفك 📲</h3><p id="tsInstallText">اضغط زر المشاركة في متصفحك، ثم اختر «إضافة إلى الشاشة الرئيسية»، وافتح مركز الطحان من الأيقونة الجديدة كتطبيق.</p><button type="button">تمام، فهمت</button></div>');
 document.body.append(scrim,pop,bar,sheet);
 var fab=bar.querySelector(".ts-fab");

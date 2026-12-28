@@ -313,7 +313,7 @@
 <!-- ================= شاشة الافتتاحية ================= -->
 <div id="splash" role="presentation" aria-hidden="true">
   <p class="splash-ded">هذا الموقع <b>صدقة جارية</b> على روح والدتي<br>فاتن البخاري «أم خالد»</p>
-      <img class="splash-logo" src="assets/logo-icon.png" alt="" role="presentation">
+      <img class="splash-logo" src="assets/logo-icon.png" alt="" role="presentation" decoding="async">
   <span class="splash-name" data-i18n="splash.name">مركز الطحان</span>
 </div>
 <!-- ================= الهيدر ================= -->
@@ -430,6 +430,56 @@
     @media(max-width:860px){.en-vu .btn{width:100%}}
     .en-vu-note{font-size:12px;color:rgba(255,255,255,.72);margin-top:10px;font-weight:600}
     .en-note-line{margin-top:26px;text-align:center;font-size:12.5px;color:var(--muted)}
+    .envu-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    @media(max-width:640px){.envu-options{grid-template-columns:1fr}}
+    .envu-opt{position:relative;display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:right;background:var(--card,#fff);border:2px solid rgba(14,107,78,.18);border-radius:20px;padding:20px;cursor:pointer;font:inherit;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
+    .envu-opt:hover{transform:translateY(-3px);border-color:#0e6b4e}
+    .envu-opt-hot{border-color:#e99b0c;background:linear-gradient(160deg,rgba(233,155,12,.12),rgba(14,107,78,.06))}
+    .envu-opt-ic{font-size:34px}
+    .envu-opt strong{font-size:18px;font-weight:900}
+    .envu-opt span{font-size:13.5px;opacity:.85}
+    .envu-opt em{font-style:normal;font-weight:800;color:#0e6b4e}
+    .envu-opt-badge{position:absolute;top:14px;inset-inline-end:14px;background:#e99b0c;color:#fff;font-size:11px;font-weight:900;padding:4px 12px;border-radius:999px}
+    .en-vu-slim{padding:18px 22px}
+    @media(max-width:768px){
+      body[data-mapp] .mapp-sheet:has(#en-vu) .mapp-sheet-panel{top:auto!important;bottom:0!important;height:auto!important;min-height:0!important;max-height:min(94dvh,94vh)!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;border-radius:22px 22px 0 0!important}
+      body[data-mapp] .mapp-sheet-body:has(#en-vu){padding-bottom:14px!important}
+      body[data-mapp] .mapp-sheet-body #en-vu{margin:0!important;padding-bottom:0!important}
+      .en-vu-slim{padding:16px 18px}
+      .envu-options{gap:10px;margin-top:10px}
+      .envu-opt{padding:14px 16px;gap:4px}
+      .envu-opt-ic{font-size:26px;line-height:1.1}
+      .envu-opt strong{font-size:16.5px}
+    }
+    #enMasters{margin-top:18px;background:var(--card,#fff);border:2px solid rgba(14,107,78,.15);border-radius:22px;padding:20px}
+    .enm-head h3{margin:0 0 6px;font-size:20px;font-weight:900;color:#0e6b4e}
+    .enm-head p{margin:0 0 6px;font-size:13.5px;opacity:.85}
+    .enm-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .enm-filter{border:2px solid rgba(14,107,78,.25);background:transparent;border-radius:999px;padding:7px 18px;font:inherit;font-weight:800;cursor:pointer}
+    .enm-filter.on{background:#0e6b4e;color:#fff;border-color:#0e6b4e}
+    .enm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+    .enm-card{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:right;background:rgba(14,107,78,.05);border:1.5px solid rgba(14,107,78,.18);border-radius:16px;padding:14px;font:inherit;cursor:pointer;color:inherit}
+    .enm-card:hover{border-color:#e99b0c}
+    .enm-card strong{color:#0e6b4e}
+    .enm-card span{font-size:12px;opacity:.8}
+    .enm-card em{font-style:normal;font-weight:900;color:#e99b0c;font-size:12.5px}
+    .enm-exam-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#0e6b4e}
+    .enm-back{background:none;border:none;font:inherit;font-weight:800;color:#0e6b4e;cursor:pointer}
+    .enm-bar{height:8px;background:rgba(14,107,78,.12);border-radius:999px;margin:14px 0;overflow:hidden}
+    .enm-bar i{display:block;height:100%;background:linear-gradient(90deg,#0e6b4e,#e99b0c);border-radius:999px;transition:width .3s}
+    .enm-meta{font-size:12.5px;opacity:.75;text-align:left}
+    .enm-q{font-size:19px;text-align:left;line-height:1.6}
+    .enm-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:560px){.enm-opts{grid-template-columns:1fr}}
+    .enm-opt{text-align:left;background:rgba(14,107,78,.05);border:1.5px solid rgba(14,107,78,.2);border-radius:14px;padding:13px 15px;font:inherit;cursor:pointer;color:inherit}
+    .enm-opt b{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;background:#0e6b4e;color:#fff;border-radius:8px;margin-right:8px}
+    .enm-opt.ok{border-color:#0e6b4e;background:rgba(14,107,78,.16)}
+    .enm-opt.bad{border-color:#d64545;background:rgba(214,69,69,.12)}
+    .enm-expl{margin-top:14px;background:rgba(233,155,12,.12);border-radius:14px;padding:14px;line-height:1.9;font-weight:700}
+    .enm-next{margin-top:14px;width:100%}
+    .enm-result{text-align:center;padding:20px 0}
+    .enm-score{font-size:52px;font-weight:900;color:#0e6b4e}
+
   </style>
 
   <!-- بنر البداية -->
@@ -565,12 +615,29 @@
     <div class="en-vu en-vu-slim">
       <div>
         <h3>استعداد لامتحان SVU</h3>
-        <p>مراجعة قواعد + 3 نماذج · تصحيح فوري</p>
+        <p>اختر المسار المناسب إلك</p>
       </div>
-      <a class="btn btn-glow" href="virtual-u.html#tab-test">ابدأ الاختبار ←</a>
+    </div>
+    <div class="envu-options">
+      <a class="envu-opt" href="virtual-u.html#tab-test">
+        <span class="envu-opt-ic">🏛️</span>
+        <strong>استعداد لامتحان SVU</strong>
+        <span>مراجعة قواعد + 3 نماذج · تصحيح فوري</span>
+        <em>ابدأ مباشرة ←</em>
+      </a>
+      <button type="button" class="envu-opt envu-opt-hot" id="enMastersOpen">
+        <span class="envu-opt-ic">🎓</span>
+        <strong>اختبار إنكليزية للماجستير SVU</strong>
+        <span>28 اختباراً · 40 سؤالاً · 50 دقيقة · شرح عربي</span>
+        <em>افتح الاختبارات ←</em>
+      </button>
+    </div>
+    <div id="enMasters" style="display:none">
+      <div id="enMastersList"></div>
+      <div id="enMastersExam" style="display:none"></div>
     </div>
   </section>
-<div class="wa-ch-banner"><img src="assets/channels/english.jpg" alt="شعار اختبار اللغة الإنجليزية" width="72" height="72" loading="lazy"><div><h3>اختبار اللغة الإنجليزية على واتساب</h3><p>أسئلة وتدريب يقوّي لغتك للجامعة. تابع القناة حتى يوصلك كل جديد.</p></div><a target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb9BWGOI7Be8Xq5ULu0k">انضم للقناة</a></div>
+<div class="wa-ch-banner"><img src="assets/channels/english.jpg" alt="شعار اختبار اللغة الإنجليزية" width="72" height="72" loading="lazy" decoding="async"><div><h3>اختبار اللغة الإنجليزية على واتساب</h3><p>أسئلة وتدريب يقوّي لغتك للجامعة. تابع القناة حتى يوصلك كل جديد.</p></div><a target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb9BWGOI7Be8Xq5ULu0k">انضم للقناة</a></div>
 </main>
 <!-- ================= الفوتر ================= -->
 <footer class="site-footer">
@@ -687,5 +754,7 @@ function toggleTheme(){
 <script src="site-redesign.js" defer></script>
 <script src="tahhan-shell.js" defer></script>
 <script src="english-models.js" defer></script>
+<script src="svu-masters.js" defer></script>
+<script src="english-listen.js" defer></script>
 </body>
 </html>
