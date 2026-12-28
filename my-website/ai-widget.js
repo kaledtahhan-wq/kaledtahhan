@@ -23,7 +23,8 @@
 .ai-chat-header .ai-orb .eye{width:4px;height:6px}
 .ai-fab:hover .ai-fab-icon .ai-orb{transform:scale(1.06)}
 .ai-fab-icon:active .ai-orb{transform:scale(1.1,1.26)}
-.ai-fab-dot{position:absolute;bottom:1px;left:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid var(--bg);animation:aiPulse 1.6s ease-in-out infinite}
+.ai-fab-dot{position:absolute;bottom:5px;left:5px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2px solid #fff;box-sizing:border-box;z-index:20;pointer-events:none;box-shadow:0 0 6px 2px rgba(34,197,94,.85),0 0 14px 5px rgba(34,197,94,.45);animation:aiDotGlow 1.6s ease-in-out infinite}
+@keyframes aiDotGlow{0%,100%{box-shadow:0 0 5px 1px rgba(34,197,94,.75),0 0 11px 4px rgba(34,197,94,.35)}50%{box-shadow:0 0 8px 3px rgba(34,197,94,.95),0 0 18px 7px rgba(34,197,94,.55)}}
 .ai-fab-badge{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:linear-gradient(135deg,var(--danger),var(--accent));color:#fff;font:800 11px/19px 'Cairo';text-align:center;padding:0 5px;opacity:0;transform:scale(0);transition:.25s}
 .ai-fab-badge.show{opacity:1;transform:scale(1)}
 .ai-fab-label{padding:5px 13px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--border);color:#0f766e;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 6px 22px rgba(15,23,42,.28);animation:label-peek 5s ease-in-out infinite}
@@ -33,7 +34,7 @@ html:root[data-theme="dark"] .ai-fab-label{color:#2dd4bf}
 @keyframes aiSpin{to{transform:rotate(360deg)}}
 @keyframes aiPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 5px rgba(34,197,94,0)}}
 @keyframes aiFabNudge{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-9px)}55%{transform:translateY(2px) rotate(2deg)}75%{transform:translateY(-3px) rotate(-1deg)}100%{transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.ai-fab.nudge,.ai-fab-ring,.ai-fab-label{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.ai-fab.nudge,.ai-fab-ring,.ai-fab-label,.ai-fab-dot,.ai-chat-header .ai-online{animation:none!important}}
 
 .ai-chat-wrap{position:fixed;left:20px;top:152px;z-index:10020;width:374px;max-width:calc(100vw - 32px);max-height:calc(100vh - 176px);display:none;flex-direction:column;background:var(--surface-solid);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(15,23,42,.38),0 0 0 1px rgba(255,255,255,.04) inset;transform:translateY(22px) scale(.95);opacity:0;transition:transform .32s cubic-bezier(.22,.61,.36,1),opacity .28s}
 .ai-chat-wrap.open{display:flex;transform:translateY(0) scale(1);opacity:1}
@@ -42,7 +43,7 @@ html:root[data-theme="dark"] .ai-fab-label{color:#2dd4bf}
 .ai-chat-header::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 85% -20%,rgba(255,255,255,.18),transparent 55%);pointer-events:none}
 .ai-chat-header .ai-avatar{width:40px;height:40px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
 .ai-chat-header .ai-avatar img{width:34px;height:34px;border-radius:50%;object-fit:cover}
-.ai-chat-header .ai-online{position:absolute;bottom:0;left:0;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--primary);animation:aiPulse 1.8s ease-in-out infinite}
+.ai-chat-header .ai-online{position:absolute;bottom:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff;box-sizing:border-box;z-index:20;box-shadow:0 0 6px 2px rgba(34,197,94,.85),0 0 14px 5px rgba(34,197,94,.45);animation:aiDotGlow 1.8s ease-in-out infinite}
 .ai-chat-header .ai-info{flex:1;min-width:0;position:relative}
 .ai-chat-header .ai-name{font-size:14px;font-weight:900}
 .ai-chat-header .ai-status{font-size:11px;opacity:.88}

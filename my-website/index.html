@@ -411,7 +411,7 @@ footer img{width:46px;height:46px;object-fit:contain;margin:0 auto 4px}
    student can drag it anywhere — so positioning here must NOT use !important,
    or it would override the inline left/top the drag sets and pin the orb. */
 body .ai-fab{left:10px;right:auto;top:auto;bottom:calc(112px + env(safe-area-inset-bottom));gap:0!important;touch-action:none;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:50%!important}
-body .ai-fab-icon{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;aspect-ratio:1/1!important;border-radius:50%!important;overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+body .ai-fab-icon{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;aspect-ratio:1/1!important;border-radius:50%!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
 body .ai-fab-icon .ai-orb{width:100%!important;height:100%!important;aspect-ratio:1/1!important;border-radius:50%!important;overflow:hidden!important}
 body .ai-fab-icon img,body .ai-fab-icon svg,body .ai-orb img,body .ai-orb svg{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;display:block!important}
 body .ai-fab-label{display:none!important}
@@ -911,7 +911,36 @@ html[data-theme="dark"] .toast{background:#1d3d2e;border:1px solid rgba(255,216,
 .ticon .tletters,.ticon .tar,.cat .tile .cat-letters,.cat .tile .cat-ar{filter:drop-shadow(0 2px 3px rgba(4,40,28,.6)) drop-shadow(0 0 6px rgba(255,216,77,.35))}
 html[data-theme="dark"] .cat .tile,html[data-theme="dark"] .card .cover,html[data-theme="dark"] .card:nth-child(even) .cover{background:linear-gradient(135deg,#083f2e,#0a513b 48%,#17634a)!important}
 html[data-theme="dark"] .cat.on .tile{background:linear-gradient(135deg,#0a513b,#0e6b4e 48%,#1f7a55)!important;border:2px solid #ffd84d}
-</style></head>
+</style>
+<style id="cats-lamp-fix">
+/* Android repaint fix: no filters/transforms inside horizontal scrollers */
+.cats{overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;contain:layout paint;isolation:isolate}
+.cats .cat,.cats .cat:active,.cats .cat:hover .tile,.cats .cat .tile{transform:none!important;transition:none!important}
+.cats .cat .tile{background-color:#0e6b4e;box-shadow:0 4px 10px rgba(14,80,58,.18)!important;contain:paint}
+.cats .cat.on .tile{box-shadow:0 0 0 2px #ffd84d,0 4px 10px rgba(14,80,58,.18)!important}
+.cats .cat .tile svg,.cats .cat .tile .cat-letters,.cats .cat .tile .cat-ar{filter:none!important;animation:none!important}
+.banners .track{contain:layout paint;overscroll-behavior-x:contain}
+.banners .banner .big,.banners .banner-word,.banners .banner-bell svg{filter:none!important}
+/* Pull-string lamp theme toggle (frameless glyph) */
+#nightBtn{overflow:visible}
+.top-actions .mini-col{display:flex!important;flex-direction:row!important;direction:ltr;align-items:center;gap:2px;height:auto!important}
+.top-actions .mini-col #soundBtn{order:1;width:40px!important;height:44px!important;min-height:44px!important;font-size:20px!important}
+.top-actions .mini-col #nightBtn{order:2;width:44px!important;height:48px!important;min-height:48px!important}
+#nightBtn svg.lamp{width:31px;height:41px;display:block;overflow:visible}
+#nightBtn .lamp-glow{fill:#ffd84d;opacity:.35;transition:opacity .35s}
+#nightBtn .lamp-bulb{fill:#ffe27a;stroke:#f59e0b;stroke-width:1.4;transition:fill .35s,stroke .35s}
+#nightBtn .lamp-fil{fill:none;stroke:#b45309;stroke-width:1.3;stroke-linecap:round;transition:stroke .35s}
+#nightBtn .lamp-base{fill:#d9e6dd;stroke:#9fb8aa;stroke-width:.8}
+#nightBtn .lamp-string{transition:transform .18s ease-in}
+#nightBtn .lamp-string line{stroke:#e8f3ec;stroke-width:1.2;stroke-dasharray:2 1.6}
+#nightBtn .lamp-string circle{fill:#ffd84d;stroke:#b45309;stroke-width:.8}
+#nightBtn.pulling .lamp-string{transform:translateY(6px)}
+#nightBtn.is-dark .lamp-glow{opacity:0}
+#nightBtn.is-dark .lamp-bulb{fill:#173a2c;stroke:#9fb8aa}
+#nightBtn.is-dark .lamp-fil{stroke:#5f7269}
+@media(prefers-reduced-motion:reduce){#nightBtn .lamp-string,#nightBtn .lamp-glow,#nightBtn .lamp-bulb{transition:none}}
+</style>
+</head>
 <body>
 
 <!-- شاشة الافتتاح: صدقة جارية -->
@@ -933,7 +962,7 @@ html[data-theme="dark"] .cat.on .tile{background:linear-gradient(135deg,#0a513b,
         <a href="atlas.html">الموسوعة</a><a href="calculator.html">الحاسبة</a><a href="virtual-u.html">الافتراضية</a><a href="open-education.html">التعليم المفتوح</a><a href="free-courses.html">الدورات</a><a href="english.html">الإنجليزية</a><a href="#channels">القنوات</a><a href="#services">خدمات المركز</a>
       </nav>
       <div class="top-actions">
-        <span class="mini-col"><button class="icon-btn" id="nightBtn" type="button" aria-label="تبديل الرؤية الليلية">🌙</button><button class="icon-btn" id="soundBtn" type="button" aria-label="صوت الواجهة">🔊</button></span>
+        <span class="mini-col"><button class="icon-btn" id="nightBtn" type="button" aria-label="مصباح الرؤية الليلية: اسحب الحبل للتبديل" aria-pressed="false" title="اسحب حبل المصباح"><svg class="lamp" viewBox="0 0 24 32" aria-hidden="true"><circle class="lamp-glow" cx="10" cy="14" r="9"/><path class="lamp-bulb" d="M10 4a7.5 7.5 0 0 1 4.2 13.6c-.7.6-1.2 1.4-1.2 2.4H7c0-1-.5-1.8-1.2-2.4A7.5 7.5 0 0 1 10 4z"/><path class="lamp-fil" d="M7.6 16.5 9 11l2 3.4L12.4 11"/><rect class="lamp-base" x="7" y="20.6" width="6" height="2" rx="1"/><rect class="lamp-base" x="7.6" y="23.2" width="4.8" height="1.8" rx=".9"/><g class="lamp-string"><line x1="19.5" y1="8" x2="19.5" y2="21"/><circle cx="19.5" cy="23" r="2"/></g></svg></button><button class="icon-btn" id="soundBtn" type="button" aria-label="صوت الواجهة">🔊</button></span>
         <a data-click="🔔 جرس الإشعارات" class="icon-btn bell-btn" href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener" aria-label="فعّل إشعارات مركز الطحان" title="فعّل إشعاراتك — القرارات والنتائج أول بأول"><svg class="bell-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bellGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path fill="url(#bellGrad)" d="M12 22c1.2 0 2.2-1 2.2-2.2H9.8C9.8 21 10.8 22 12 22zm7-4.5v-1c0-1-.5-1.9-1.3-2.4C16.9 13.5 16.5 12 16.5 9.5 16.5 6 14.6 3.6 12 3.6S7.5 6 7.5 9.5c0 2.5-.4 4-1.2 4.6C5.5 14.6 5 15.5 5 16.5v1H19z"/></svg><i>3</i></a>
       </div>
     </div>
@@ -1188,9 +1217,9 @@ syncSound();
 function blip(f){if(!soundOn||reduced)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f||660;g.gain.setValueAtTime(.06,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.16);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.17)}catch(e){}}
 soundBtn.onclick=()=>{soundOn=!soundOn;localStorage.setItem('tahhan_sound',soundOn?'on':'off');syncSound();blip(880);toast(soundOn?'الصوت شغّال 🔊':'الصوت مكتوم 🔇')};
 const nightBtn=$('#nightBtn');
-function applyNight(t){document.documentElement.setAttribute('data-theme',t);document.body.setAttribute('data-theme',t);nightBtn.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('tahan-theme',t);localStorage.setItem('theme',t)}catch(e){}}
+function applyNight(t){document.documentElement.setAttribute('data-theme',t);document.body.setAttribute('data-theme',t);nightBtn.classList.toggle('is-dark',t==='dark');nightBtn.setAttribute('aria-pressed',t==='dark'?'true':'false');try{localStorage.setItem('tahan-theme',t);localStorage.setItem('theme',t)}catch(e){}}
 applyNight(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light');
-nightBtn.onclick=()=>{const d=document.documentElement.getAttribute('data-theme')==='dark';applyNight(d?'light':'dark');blip(d?660:520)};
+nightBtn.onclick=()=>{const d=document.documentElement.getAttribute('data-theme')==='dark';nightBtn.classList.add('pulling');setTimeout(()=>nightBtn.classList.remove('pulling'),320);setTimeout(()=>{applyNight(d?'light':'dark');blip(d?660:520)},reduced?0:190)};
 document.addEventListener('click',e=>{if(e.target.closest('.cat,.fab,.glassbar a,.pop-grid a,.pop-grid button'))blip(e.target.closest('.fab')?520:700)});
 /* rotating hero word */
 if(!reduced){const words=['تطوّر إنجليزيتك','دورات مجانية','تتعرف على الافتراضية','تلاقي منحة دراسية','تعرف التعليم المفتوح'];let wi=0;const rot=$('#rot');
