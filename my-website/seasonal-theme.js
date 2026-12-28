@@ -82,15 +82,17 @@ document.addEventListener("click",function(e){
     if(!el)return;
     if(el.closest(".st-modal,.st-lock,.st-bar"))return;
     var n=_ckName(el);if(!n)return;
-    /* إغلاق/إلغاء لا تُعدّ نهائياً بطلب خالد */
+    /* إغلاق/إلغاء/رجوع/عودة/إرسال لا تُعدّ نهائياً بطلب خالد — واستمع للنطق تبقى محسوبة */
     var raw=_ckClean(el.getAttribute("aria-label")||el.getAttribute("title")||el.textContent||"");
     if(/(^|[\s\-_])(close|cancel|dismiss)([\s\-_]|$)/i.test(el.className||""))return;
-    if(/^(إغلاق|إلغاء|✕|×|x|close|cancel)(\s|$)/i.test(n)||/^(إغلاق|إلغاء|✕|×|x|close|cancel)(\s|$)/i.test(raw))return;
+    if(/^(إغلاق|إلغاء|رجوع|عودة|العودة|إرسال|✕|×|x|close|cancel|back|send)(\s|:|$)/i.test(n)||/^(إغلاق|إلغاء|رجوع|عودة|العودة|إرسال|✕|×|x|close|cancel|back|send)(\s|:|$)/i.test(raw))return;
+    /* تسميات عامة/أرقام صافية/نقرة لا تُعدّ — الاختبار المحدد يصل عبر data-click باسمه */
+    if(/^(اختبار|نقرة|نقرات)$/.test(n)||/^نموذج [0-9٠-٩]+$/.test(n)||/^[0-9٠-٩]+$/.test(n)||/^[0-9٠-٩]+\s*(نقرة|نقرات)$/.test(n))return;
     /* تصنيف الحدث: مهم (أداة/صفحة/خدمة) أو داخلي (أسئلة اختبار، التالي، فلاتر...) */
     var href=el.getAttribute("href")||"";
     var isLink=el.tagName==="A"&&href&&href!=="#"&&!/^javascript:/i.test(href);
     var meaningful=!!el.getAttribute("data-click")||isLink||
-      /(احسب|حساب المفاضلة|حمّل|تحميل|تنزيل|أنشئ|إنشاء|ابدأ الاختبار|بدء الاختبار|عرض النتيجة|شوف النتيجة|استشارة|انضم|اشترك|فعّل|تفعيل|تواصل|واتساب|إرسال الطلب|حجز)/.test(n);
+      /(احسب|حساب المفاضلة|حمّل|تحميل|تنزيل|أنشئ|إنشاء|ابدأ الاختبار|بدء الاختبار|عرض النتيجة|شوف النتيجة|استشارة|انضم|اشترك|فعّل|تفعيل|تواصل|واتساب|استمع للنطق|حجز)/.test(n);
     if(!meaningful)n="⚙️ داخلي: "+n;
     _ckQ[n]=(_ckQ[n]||0)+1;
     if(!_ckT)_ckT=setTimeout(_ckFlush,4000);
@@ -124,29 +126,32 @@ function _ckNum(n){return (n||0).toLocaleString("ar-EG")}
 function CS(){
   if(!document.getElementById("st-clicks-css")){
     var st=document.createElement("style");st.id="st-clicks-css";
-    st.textContent=".st-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.st-f{border:1.5px solid #dcebe2;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:13.5px;color:#41604f;cursor:pointer}.st-f.on{background:#0e6b4e;border-color:#0e6b4e;color:#fff}.st-views{margin-top:0}.st-views .st-f.on{background:linear-gradient(135deg,#0e6b4e,#2e8b6c);border-color:#e99b0c;box-shadow:0 0 0 1.5px #e99b0c inset}.st-range{display:none;gap:8px;align-items:center;margin-bottom:12px;font-weight:800;font-size:13.5px;color:#41604f;flex-wrap:wrap}.st-range.show{display:flex}.st-range input{font:inherit;font-weight:700;border:1.5px solid #dcebe2;border-radius:10px;padding:6px 8px}.st-total{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(145deg,#0e6b4e,#2e8b6c);color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:8px}.st-total b{font-size:24px}.st-total small{font-weight:800;opacity:.9}.st-crow{padding:9px 2px;border-bottom:1px solid #eef4f0;text-align:right}.st-crow:last-child{border-bottom:0}.st-chead{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:0;font:inherit;padding:0;cursor:pointer;text-align:right}.st-cname{font-weight:900;font-size:15px;overflow-wrap:anywhere;color:#173b2c}.st-ccount{font-weight:900;color:#0e6b4e;white-space:nowrap;background:#eef7f1;border:1.5px solid #dcebe2;border-radius:999px;padding:3px 10px}.st-cbar{height:8px;background:#eef4f0;border-radius:99px;margin-top:7px;overflow:hidden}.st-cbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2e8b6c,#e99b0c);transition:width .5s}.st-cmsg{color:#5b6b63;font-weight:700;text-align:center;padding:14px 0}.st-detail{display:none;background:#f6faf7;border:1.5px solid #e2efe6;border-radius:14px;padding:10px 12px;margin-top:9px}.st-detail.show{display:block}.st-detail h4{margin:6px 0 6px;font-size:13.5px;color:#0e6b4e}.st-drow{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:13.5px;color:#34503f;padding:3px 0}.st-drow b{color:#0e6b4e;white-space:nowrap}.st-note{font-size:12px;font-weight:700;color:#7a8a80;margin-top:8px;line-height:1.7}.st-hours{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}.st-hour{border:1.5px solid #dcebe2;background:#fff;border-radius:10px;padding:6px 2px;font:inherit;cursor:pointer;text-align:center}.st-hour small{display:block;font-size:11px;font-weight:800;color:#7a8a80;direction:ltr}.st-hour b{display:block;font-size:14px;color:#173b2c}.st-hour i{display:block;height:5px;border-radius:99px;background:#eef4f0;margin-top:4px;overflow:hidden}.st-hour i em{display:block;height:100%;background:linear-gradient(90deg,#2e8b6c,#e99b0c)}.st-hour.peak{border-color:#e99b0c;background:#fff7e8;box-shadow:0 0 0 1px #e99b0c inset}.st-hour.on{background:#0e6b4e}.st-hour.on small,.st-hour.on b{color:#fff}.st-peak{font-weight:900;color:#b97a06;font-size:14px;margin:4px 0}";
+    st.textContent=".st-period-row{display:flex;align-items:center;gap:8px;margin:10px 0;font-weight:900;font-size:14px;color:#173b2c}.st-period{flex:1;appearance:none;-webkit-appearance:none;border:1.5px solid #0e6b4e;background:#0e6b4e url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E\") no-repeat left 14px center;border-radius:999px;padding:10px 16px 10px 36px;font:inherit;font-weight:900;font-size:14.5px;color:#fff;cursor:pointer;min-height:44px}.st-period:focus{outline:2px solid #e99b0c;outline-offset:2px}.st-period option{background:#fff;color:#173b2c;font-weight:800}.st-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.st-f{border:1.5px solid #dcebe2;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:13.5px;color:#41604f;cursor:pointer}.st-f.on{background:#0e6b4e;border-color:#0e6b4e;color:#fff}.st-views{margin-top:0}.st-views .st-f.on{background:linear-gradient(135deg,#0e6b4e,#2e8b6c);border-color:#e99b0c;box-shadow:0 0 0 1.5px #e99b0c inset}.st-range{display:none;gap:8px;align-items:center;margin-bottom:12px;font-weight:800;font-size:13.5px;color:#41604f;flex-wrap:wrap}.st-range.show{display:flex}.st-range input{font:inherit;font-weight:700;border:1.5px solid #dcebe2;border-radius:10px;padding:6px 8px}.st-total{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(145deg,#0e6b4e,#2e8b6c);color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:8px}.st-total b{font-size:24px}.st-total small{font-weight:800;opacity:.9}.st-crow{padding:9px 2px;border-bottom:1px solid #eef4f0;text-align:right}.st-crow:last-child{border-bottom:0}.st-chead{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:0;font:inherit;padding:0;cursor:pointer;text-align:right}.st-cname{font-weight:900;font-size:15px;overflow-wrap:anywhere;color:#173b2c}.st-ccount{font-weight:900;color:#0e6b4e;white-space:nowrap;background:#eef7f1;border:1.5px solid #dcebe2;border-radius:999px;padding:3px 10px}.st-cbar{height:8px;background:#eef4f0;border-radius:99px;margin-top:7px;overflow:hidden}.st-cbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2e8b6c,#e99b0c);transition:width .5s}.st-cmsg{color:#5b6b63;font-weight:700;text-align:center;padding:14px 0}.st-detail{display:none;background:#f6faf7;border:1.5px solid #e2efe6;border-radius:14px;padding:10px 12px;margin-top:9px}.st-detail.show{display:block}.st-detail h4{margin:6px 0 6px;font-size:13.5px;color:#0e6b4e}.st-drow{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:13.5px;color:#34503f;padding:3px 0}.st-drow b{color:#0e6b4e;white-space:nowrap}.st-note{font-size:12px;font-weight:700;color:#7a8a80;margin-top:8px;line-height:1.7}.st-hours{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}.st-hour{border:1.5px solid #dcebe2;background:#fff;border-radius:10px;padding:6px 2px;font:inherit;cursor:pointer;text-align:center}.st-hour small{display:block;font-size:11px;font-weight:800;color:#7a8a80;direction:ltr}.st-hour b{display:block;font-size:14px;color:#173b2c}.st-hour i{display:block;height:5px;border-radius:99px;background:#eef4f0;margin-top:4px;overflow:hidden}.st-hour i em{display:block;height:100%;background:linear-gradient(90deg,#2e8b6c,#e99b0c)}.st-hour.peak{border-color:#e99b0c;background:#fff7e8;box-shadow:0 0 0 1px #e99b0c inset}.st-hour.on{background:#0e6b4e}.st-hour.on small,.st-hour.on b{color:#fff}.st-peak{font-weight:900;color:#b97a06;font-size:14px;margin:4px 0}";
     document.head.appendChild(st);
   }
   var today=_ckDay(0);
   var t=L('<h3>إدارة</h3><p>إحصائيات النقرات داخل الموقع</p>'
-    +'<div class="st-filters">'
-    +'<button class="st-f on" data-k="today" type="button">اليوم</button>'
-    +'<button class="st-f" data-k="d3" type="button">آخر 3 أيام</button>'
-    +'<button class="st-f" data-k="week" type="button">آخر أسبوع</button>'
-    +'<button class="st-f" data-k="month" type="button">آخر شهر</button>'
-    +'<button class="st-f" data-k="custom" type="button">من تاريخ إلى تاريخ</button></div>'
-    +'<div class="st-filters st-views">'
-    +'<button class="st-f on" data-v="items" type="button">العناصر</button>'
-    +'<button class="st-f" data-v="hours" type="button">🕐 الساعات الأكثر نقراً</button>'
-    +'<button class="st-f" data-v="geo" type="button">🌍 النقرات حسب الدول والمحافظات</button></div>'
+    +'<div class="st-period-row"><label for="st-period">📅 الفترة</label>'
+    +'<select class="st-period" id="st-period" aria-label="فترة إحصائيات النقرات">'
+    +'<option value="today" selected>اليوم</option>'
+    +'<option value="d3">آخر 3 أيام</option>'
+    +'<option value="week">آخر أسبوع</option>'
+    +'<option value="month">آخر شهر</option>'
+    +'<option value="custom">من تاريخ إلى تاريخ</option></select></div>'
+    +'<div class="st-period-row"><label for="st-view">عناصر القائمة</label>'
+    +'<select class="st-period" id="st-view" aria-label="عناصر القائمة">'
+    +'<option value="items" selected>العناصر</option>'
+    +'<option value="hours">🕐 الساعات الأكثر نقراً</option>'
+    +'<option value="geo">🌍 النقرات حسب الدول والمحافظات</option></select></div>'
     +'<div class="st-range"><label>من <input type="date" class="st-from" value="'+today+'"></label>'
     +'<label>إلى <input type="date" class="st-to" value="'+today+'"></label>'
     +'<button class="st-f st-go" type="button">عرض</button></div>'
-    +'<div class="st-filters st-cats">'
-    +'<button class="st-f on" data-c="main" type="button">⭐ المهم</button>'
-    +'<button class="st-f" data-c="page" type="button">📄 الصفحات</button>'
-    +'<button class="st-f" data-c="internal" type="button">⚙️ داخلي</button>'
-    +'<button class="st-f" data-c="all" type="button">الكل</button>'
+    +'<div class="st-period-row"><label for="st-cat">التصنيف</label>'
+    +'<select class="st-period" id="st-cat" aria-label="تصنيف النقرات">'
+    +'<option value="main" selected>⭐ المهم</option>'
+    +'<option value="page">📄 الصفحات</option>'
+    +'<option value="internal">⚙️ داخلي</option>'
+    +'<option value="all">الكل</option></select>'
     +'<button class="st-f st-csv" type="button">⬇️ CSV</button></div>'
     +'<div class="st-kpis"></div>'
     +'<div class="st-total"><small>مجموع النقرات المهمة</small><b class="st-tot">…</b></div>'
@@ -199,7 +204,7 @@ function CS(){
       +'<div class="st-drow"><span>⭐ ساعة الذروة</span><b><span dir="ltr">'+(hours[peak]>0?_ckHourLabel(peak):"—")+'</span></b></div>'
       +'<div class="st-drow"><span>🌍 أكثر بلد</span><b>'+_ckEsc(topCountry?_ckCountry(topCountry.country):"—")+'</b></div>'
       +'<div class="st-drow"><span>الأجهزة</span><b>'+devTxt+'</b></div>'
-      +'<p class="st-note">النقرات الداخلية (أسئلة الاختبار، التالي، الفلاتر) مستبعدة من المجموع وموجودة بتبويب ⚙️ داخلي.</p>';
+      +'<p class="st-note">النقرات الداخلية (أسئلة الاختبار، التالي، الفلاتر) مستبعدة من المجموع وموجودة بقائمة التصنيف ⚙️ داخلي.</p>';
   }
   function renderItems(){
     renderKpis();
@@ -286,19 +291,20 @@ function CS(){
       .then(function(m){
         if(!m.ok){rowsEl.innerHTML='<p class="st-cmsg">تعذر تحميل الإحصائيات</p>';totEl.textContent="—";return}
         data=m.d;selHour=null;
+        /* إخفاء رجعي: إغلاق/رجوع/عودة/إرسال لا تظهر ولا تُحسب بالمجموع */
+        var _exRe=/^(⚙️ داخلي: )?(إغلاق|إلغاء|رجوع|عودة|العودة|إرسال)(\s|:|$)|^(⚙️ داخلي: )?(اختبار|نقرة|نقرات)$|^(⚙️ داخلي: )?[0-9٠-٩]+(\s*(نقرة|نقرات))?$/;
+        (data.rows||[]).forEach(function(r){if(_exRe.test(r.name)&&(r.category||"main")!=="internal")data.total=Math.max(0,(data.total||0)-r.count)});
+        data.rows=(data.rows||[]).filter(function(r){return !_exRe.test(r.name)});
         totEl.textContent=_ckNum(data.total||0);
         render();
       })
       .catch(function(){rowsEl.innerHTML='<p class="st-cmsg">تعذر الاتصال بالخادم</p>';totEl.textContent="—"});
   }
-  t.querySelectorAll(".st-f[data-c]").forEach(function(b){
-    b.onclick=function(){
-      t.querySelectorAll(".st-f[data-c]").forEach(function(x){x.classList.toggle("on",x===b)});
-      cat=b.getAttribute("data-c");view="items";
-      t.querySelectorAll(".st-f[data-v]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-v")==="items")});
-      render();
-    };
-  });
+  t.querySelector("#st-cat").onchange=function(){
+    cat=this.value;view="items";
+    t.querySelector("#st-view").value="items";
+    render();
+  };
   t.querySelector(".st-csv").onclick=function(){
     if(!data)return;
     var lines=["العنصر,التصنيف,النقرات,الفترة السابقة"];
@@ -311,21 +317,15 @@ function CS(){
     setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
   };
   var spans={today:0,d3:2,week:6,month:29};
-  t.querySelectorAll(".st-f[data-k]").forEach(function(b){
-    b.onclick=function(){
-      t.querySelectorAll(".st-f[data-k]").forEach(function(x){x.classList.toggle("on",x===b)});
-      var k=b.getAttribute("data-k");
-      t.querySelector(".st-range").classList.toggle("show",k==="custom");
-      if(k!=="custom")load(_ckDay(spans[k]),_ckDay(0));
-    };
-  });
-  t.querySelectorAll(".st-f[data-v]").forEach(function(b){
-    b.onclick=function(){
-      t.querySelectorAll(".st-f[data-v]").forEach(function(x){x.classList.toggle("on",x===b)});
-      view=b.getAttribute("data-v");
-      render();
-    };
-  });
+  t.querySelector(".st-period").onchange=function(){
+    var k=this.value;
+    t.querySelector(".st-range").classList.toggle("show",k==="custom");
+    if(k!=="custom")load(_ckDay(spans[k]),_ckDay(0));
+  };
+  t.querySelector("#st-view").onchange=function(){
+    view=this.value;
+    render();
+  };
   function loadCustom(){
     var f=t.querySelector(".st-from").value,to=t.querySelector(".st-to").value;
     if(!f||!to)return;

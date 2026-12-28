@@ -69,6 +69,7 @@ for(var m=0;m<9;m++){(function(m){
     var qs=buildModel(m);
     EF_QUESTIONS.splice(0,EF_QUESTIONS.length);
     qs.forEach(function(q){EF_QUESTIONS.push(q)});
+    startBtn.setAttribute("data-click","اختبار المستوى نموذج رقم "+(m+1));
     startBtn.click();
   });
   grid.appendChild(b);

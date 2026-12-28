@@ -139,7 +139,7 @@ function renderList(){setExamMode(false);
   for(var n=1;n<=28;n++){var t=n<=10?'vocab':(n<=20?'grammar':'mixed');
     if(filter!=='all'&&t!==filter&&t!=='mixed')continue;
     var label=t==='vocab'?'Vocabulary':(t==='grammar'?'Grammar':'Vocabulary + Grammar');
-    html+='<button type="button" class="enm-card" data-enm-exam="'+n+'"><strong>Exam '+n+'</strong><span>'+label+'</span><span>40 سؤالاً · 50 دقيقة</span>'+(d[n]?'<em>✓ '+d[n]+' / 100</em>':'')+'</button>';}
+    html+='<button type="button" class="enm-card" data-enm-exam="'+n+'" data-click="اختبار الماجستير Exam '+n+'"><strong>Exam '+n+'</strong><span>'+label+'</span><span>40 سؤالاً · 50 دقيقة</span>'+(d[n]?'<em>✓ '+d[n]+' / 100</em>':'')+'</button>';}
   html+='</div>';
   listEl.innerHTML=html;listEl.style.display='';examEl.style.display='none';
 }
