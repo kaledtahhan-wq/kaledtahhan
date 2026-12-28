@@ -197,6 +197,14 @@ html:root[data-theme="dark"] .ai-peek{background:#10231c;color:#bff3dd}
 .ai-orb.listening{box-shadow:0 0 0 2px rgba(245,179,1,.8),0 0 26px 8px rgba(245,179,1,.45)!important}
 @media(prefers-reduced-motion:reduce){.ai-orb::before,.ai-orb .eyes,.ai-fab-icon::after{animation:none!important}}
 
+/* ===== Orb perfectly circular: no square halo corners, filled green dot ===== */
+.ai-fab,.ai-fab-icon{background:transparent!important;box-shadow:none!important}
+.ai-fab-icon{border-radius:50%!important}
+#aiFab .ai-orb:not(:has(.st-fab-wear)){overflow:hidden!important;clip-path:circle(50% at 50% 50%);border-radius:50%!important}
+.ai-orb::before{inset:0!important;border-radius:50%!important}
+.ai-fab-ring,.ai-fab-icon::after,.ai-spark{border-radius:50%!important}
+.ai-fab-dot,.ai-chat-header .ai-online{width:16px!important;height:16px!important;background:radial-gradient(circle at 38% 34%,#86ffb0 0%,#22e065 45%,#12b84a 100%)!important;border:2px solid #ffffff!important;box-shadow:0 0 8px 3px rgba(34,224,101,.9),0 0 18px 7px rgba(34,224,101,.5)!important}
+@media(prefers-reduced-motion:reduce){.ai-fab-dot,.ai-chat-header .ai-online{animation:none!important}}
 `;
 
   var HTML = `<!-- ===== AI Chat Widget ===== -->

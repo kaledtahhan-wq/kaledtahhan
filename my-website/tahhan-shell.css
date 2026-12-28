@@ -62,3 +62,9 @@
 /* AI online dot: fully visible glowing, never clipped by orb circle */
 body .ai-fab-icon{overflow:visible!important}
 body .ai-fab-dot{bottom:5px!important;left:5px!important;z-index:20!important;border:2px solid #fff!important;box-shadow:0 0 6px 2px rgba(34,197,94,.85),0 0 14px 5px rgba(34,197,94,.45)!important}
+
+/* Orb circular + filled glowing green dot (final override) */
+body .ai-fab,body .ai-fab-icon{background:transparent!important;box-shadow:none!important}
+body #aiFab .ai-orb:not(:has(.st-fab-wear)){overflow:hidden!important;clip-path:circle(50% at 50% 50%);border-radius:50%!important}
+body .ai-orb::before{inset:0!important;border-radius:50%!important}
+body .ai-fab-dot{width:16px!important;height:16px!important;background:radial-gradient(circle at 38% 34%,#86ffb0 0%,#22e065 45%,#12b84a 100%)!important;border:2px solid #fff!important;box-shadow:0 0 8px 3px rgba(34,224,101,.9),0 0 18px 7px rgba(34,224,101,.5)!important}
