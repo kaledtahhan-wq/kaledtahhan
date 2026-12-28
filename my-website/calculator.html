@@ -2434,5 +2434,138 @@ function toggleTheme(){
 <script src="site-redesign.js" defer></script>
 <script src="tahhan-shell.js" defer></script>
 <script src="mufadala-refresh.js" defer></script>
+
+<!-- بطاقة مشاركة نتيجتي بالمفاضلة (معاينة) -->
+<style>
+#shareResultWrap{display:none;margin:14px 0}
+#shareResultBtn{width:100%;border:0;cursor:pointer;border-radius:16px;padding:15px 18px;font:inherit;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(135deg,#0d5c43,#0b2e24);box-shadow:0 12px 28px rgba(11,46,36,.28)}
+#shareResultBtn:active{transform:scale(.99)}
+#shareResultHint{font-size:12.5px;color:var(--text-soft,#5b6f62);text-align:center;margin-top:8px;line-height:1.7}
+</style>
+<script>
+(function(){
+  function ready(fn){ if(document.readyState!=="loading") fn(); else document.addEventListener("DOMContentLoaded",fn); }
+  ready(function(){
+    var list=document.getElementById("calcList");
+    var results=document.getElementById("calcResults");
+    if(!list||!results) return;
+    var wrap=document.createElement("div"); wrap.id="shareResultWrap";
+    wrap.innerHTML='<button type="button" id="shareResultBtn" data-click="شارك نتيجتي بالمفاضلة">📤 شارك نتيجتي</button><div id="shareResultHint">شارك بطاقة نتيجتك مع رفقاتك على واتساب أو ستوري</div>';
+    var searchWrap=document.getElementById("calcSearchWrap");
+    if(searchWrap && searchWrap.parentNode===results) results.insertBefore(wrap, searchWrap.nextSibling);
+    else results.insertBefore(wrap, list);
+    function topRow(){
+      var rows=list.querySelectorAll(".muf-row");
+      for(var i=0;i<rows.length;i++){ if(rows[i].style.display!=="none") return rows[i]; }
+      return null;
+    }
+    function refresh(){ wrap.style.display = topRow() ? "block" : "none"; }
+    new MutationObserver(refresh).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
+    refresh();
+    function data(){
+      var row=topRow(); if(!row) return null;
+      var nameEl=row.querySelector(".m-name");
+      var spec="";
+      if(nameEl){ spec=[].filter.call(nameEl.childNodes,function(n){return n.nodeType===3;}).map(function(n){return n.textContent.trim();}).join(" ").trim(); }
+      if(!spec && nameEl) spec=nameEl.textContent.trim();
+      var uniEl=row.querySelector(".m-uni"); var cityEl=row.querySelector(".m-city");
+      var uni=(uniEl?uniEl.textContent.trim():"")||(cityEl?cityEl.textContent.trim():"");
+      var avgEl=document.getElementById("calcAvg");
+      var avg=avgEl&&avgEl.value?avgEl.value:"";
+      var citySel=document.getElementById("calcCity");
+      var city=citySel&&citySel.value?citySel.value:"";
+      return {spec:spec, uni:uni, avg:avg, city:city};
+    }
+    function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+    function wrapText(ctx,text,x,y,maxW,lh,maxLines){
+      var words=String(text).split(/\s+/),lines=[],line="";
+      words.forEach(function(w){var t=line?line+" "+w:w; if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});
+      if(line)lines.push(line); lines=lines.slice(0,maxLines||3);
+      lines.forEach(function(l,i){ctx.fillText(l,x,y+i*lh);}); return lines.length;
+    }
+    function drawCard(d){
+      var W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;
+      var ctx=c.getContext("2d");
+      var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0d5c43");g.addColorStop(.58,"#123f31");g.addColorStop(1,"#0b2e24");
+      ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+      var rg=ctx.createRadialGradient(W*.88,H*.06,40,W*.88,H*.06,520);
+      rg.addColorStop(0,"rgba(244,185,66,.42)");rg.addColorStop(1,"rgba(244,185,66,0)");
+      ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+      ctx.strokeStyle="rgba(255,255,255,.09)";ctx.lineWidth=76;
+      ctx.beginPath();ctx.arc(W+40,H+90,300,0,Math.PI*2);ctx.stroke();
+      ctx.direction="rtl";ctx.textAlign="right";
+      var F='"Alexandria","Cairo",Tahoma,Arial,sans-serif';
+      ctx.fillStyle="#fff";ctx.font="900 46px "+F;
+      ctx.fillText("🎓 مركز الطحان",W-80,110);
+      ctx.font="800 32px "+F;var pill="نتيجتي بالمفاضلة",pw=ctx.measureText(pill).width+56;
+      ctx.fillStyle="#f4b942";rr(ctx,80,58,pw,66,33);ctx.fill();
+      ctx.fillStyle="#23402f";ctx.textAlign="center";ctx.fillText(pill,80+pw/2,104);
+      ctx.textAlign="right";ctx.fillStyle="#ffd98a";ctx.font="800 40px "+F;
+      ctx.fillText("الحمد لله، طلعلي",W-80,300);
+      ctx.fillStyle="#fff";ctx.font="950 88px "+F;
+      ctx.fillText("قبولك صار",W-80,410);
+      ctx.fillText("أقرب مما بتتخيل ✨",W-80,525);
+      ctx.fillStyle="rgba(255,255,255,.10)";rr(ctx,80,590,W-160,190,42);ctx.fill();
+      ctx.strokeStyle="rgba(255,255,255,.22)";ctx.lineWidth=2;rr(ctx,80,590,W-160,190,42);ctx.stroke();
+      ctx.fillStyle="#fff";ctx.font="900 64px "+F;ctx.textAlign="center";
+      wrapText(ctx,d.spec||"تخصصي الجامعي",W/2,685,W-260,80,2);
+      var boxes=[];
+      if(d.avg)boxes.push(["معدّلي",d.avg+"٪"]);
+      if(d.uni)boxes.push(["الجامعة / المحافظة",d.uni]);
+      else if(d.city)boxes.push(["المحافظة",d.city]);
+      var bw=boxes.length>1?(W-190)/2:(W-160);
+      boxes.forEach(function(b,i){
+        var x=boxes.length>1?(i===0?W-80-bw:80):80;
+        ctx.fillStyle="rgba(255,255,255,.09)";rr(ctx,x,820,bw,150,36);ctx.fill();
+        ctx.fillStyle="#cfe5d8";ctx.font="700 32px "+F;ctx.fillText(b[0],x+bw/2,880);
+        ctx.fillStyle="#fff";ctx.font="900 46px "+F;
+        wrapText(ctx,b[1],x+bw/2,940,bw-50,54,1);
+      });
+      ctx.textAlign="right";ctx.fillStyle="#fff";ctx.font="900 44px "+F;
+      ctx.fillText("جرّب تحسب مفاضلتك",W-80,1135);
+      ctx.fillText("وشوف شو بيطلعلك",W-80,1200);
+      ctx.fillStyle="#ffd98a";ctx.font="800 40px "+F;ctx.direction="ltr";ctx.textAlign="right";
+      ctx.fillText("altahhan.vercel.app",W-80,1275);
+      ctx.direction="rtl";ctx.fillStyle="#fff";rr(ctx,80,1120,150,150,44);ctx.fill();
+      ctx.fillStyle="#0d5c43";ctx.font="950 76px "+F;ctx.textAlign="center";
+      ctx.fillText("ط",155,1225);
+      return c;
+    }
+    function shareText(d){
+      return "الحمد لله، طلعلي "+(d.spec||"تخصصي")+(d.uni?" — "+d.uni:"")+" 🎓\nجرّب تحسب مفاضلتك بمركز الطحان وشوف شو بيطلعلك:\nhttps://altahhan.vercel.app/calculator.html";
+    }
+    document.getElementById("shareResultBtn").addEventListener("click",function(){
+      var d=data(); if(!d) return;
+      var text=shareText(d);
+      try{
+        var canvas=drawCard(d);
+        canvas.toBlob(function(blob){
+          try{
+            if(blob && navigator.canShare){
+              var file=new File([blob],"natijati-altahhan.png",{type:"image/png"});
+              if(navigator.canShare({files:[file]})){
+                navigator.share({files:[file],text:text,title:"نتيجتي بالمفاضلة"}).catch(function(){});
+                return;
+              }
+            }
+            if(blob){
+              var a=document.createElement("a");
+              a.href=URL.createObjectURL(blob);a.download="natijati-altahhan.png";
+              document.body.appendChild(a);a.click();a.remove();
+              setTimeout(function(){window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");},350);
+              return;
+            }
+            throw new Error("no blob");
+          }catch(e){ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener"); }
+        },"image/png");
+      }catch(e){
+        if(navigator.share){navigator.share({text:text,title:"نتيجتي بالمفاضلة"}).catch(function(){});}
+        else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

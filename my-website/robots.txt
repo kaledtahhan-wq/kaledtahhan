@@ -5,4 +5,12 @@ Disallow: /push-broadcast.html
 Disallow: /api/
 Disallow: /preview
 
+Disallow: /banners-icons-choice.html
+
+Disallow: /icons-choice.html
+
+Disallow: /tarsheehi-nav-preview.html
+
+Disallow: /nav-beeorder.html
+
 Sitemap: https://altahhan.vercel.app/sitemap.xml

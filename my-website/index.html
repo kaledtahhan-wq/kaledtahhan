@@ -22,24 +22,26 @@
     for (var i = 0; i < events.length; i++) document.addEventListener(events[i], load, true);
   })();
 </script>
-<title>مركز الطحان | وجهتك الطلابية</title>
-<meta name="description" content="مركز الطحان للإرشاد الأكاديمي: موسوعة الاختصاصات، حاسبة المفاضلة، الجامعة الافتراضية، الدورات والقنوات الطلابية.">
+<title>مركز الطحان | وجهتك الطلابية في سوريا — مفاضلة، تخصصات، افتراضية ومنح</title>
+<meta name="description" content="كل ما يحتاجه الطالب السوري بمكان واحد: حاسبة المفاضلة، موسوعة 86 تخصصاً، الجامعة الافتراضية والتعليم المفتوح، أكثر من 60 دورة مجانية، منح ممولة وإشعارات القرارات.">
 <link rel="canonical" href="https://altahhan.vercel.app/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="مركز الطحان">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="مركز الطحان">
 <meta property="og:title" content="مركز الطحان | وجهتك الطلابية">
-<meta property="og:description" content="مركز الطحان للإرشاد الأكاديمي: موسوعة الاختصاصات، حاسبة المفاضلة، الجامعة الافتراضية، الدورات والقنوات الطلابية.">
+<meta property="og:description" content="كل ما يحتاجه الطالب السوري بمكان واحد: حاسبة المفاضلة، موسوعة 86 تخصصاً، الجامعة الافتراضية والتعليم المفتوح، أكثر من 60 دورة مجانية، منح ممولة وإشعارات القرارات.">
 <meta property="og:url" content="https://altahhan.vercel.app/">
 <meta property="og:image" content="https://altahhan.vercel.app/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:locale" content="ar_SY">
+<meta property="og:image:alt" content="مركز الطحان — وجهتك الطلابية في سوريا">
+<meta name="keywords" content="مفاضلة, تخصصات جامعية, الجامعة الافتراضية السورية, تعليم مفتوح, منح دراسية, دورات مجانية, مركز الطحان">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="مركز الطحان | وجهتك الطلابية">
-<meta name="twitter:description" content="مركز الطحان للإرشاد الأكاديمي: موسوعة الاختصاصات، حاسبة المفاضلة، الجامعة الافتراضية، الدورات والقنوات الطلابية.">
+<meta name="twitter:description" content="كل ما يحتاجه الطالب السوري بمكان واحد: حاسبة المفاضلة، موسوعة 86 تخصصاً، الجامعة الافتراضية والتعليم المفتوح، أكثر من 60 دورة مجانية، منح ممولة وإشعارات القرارات.">
 <meta name="twitter:image" content="https://altahhan.vercel.app/assets/og.jpg">
 <script type="application/ld+json">
 {
@@ -72,7 +74,7 @@
       "@id": "https://altahhan.vercel.app/#webpage",
       "url": "https://altahhan.vercel.app/",
       "name": "مركز الطحان | وجهتك الطلابية",
-      "description": "مركز الطحان للإرشاد الأكاديمي: موسوعة الاختصاصات، حاسبة المفاضلة، الجامعة الافتراضية، الدورات والقنوات الطلابية.",
+      "description": "كل ما يحتاجه الطالب السوري بمكان واحد: حاسبة المفاضلة، موسوعة 86 تخصصاً، الجامعة الافتراضية والتعليم المفتوح، أكثر من 60 دورة مجانية، منح ممولة وإشعارات القرارات.",
       "inLanguage": "ar",
       "isPartOf": {
         "@id": "https://altahhan.vercel.app/#website"
@@ -89,6 +91,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="مركز الطحان">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/logo-180.png">
+<link rel="preconnect" href="https://altahhanpush.web.app">
+<link rel="dns-prefetch" href="https://wa.me">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -114,6 +118,13 @@ h1,h2,h3,.alex{font-family:Alexandria,Cairo,sans-serif}
 .icon-btn{position:relative;width:46px;height:46px;border:1px solid #ffffff3a;background:#ffffff1f;color:#fff;border-radius:16px;display:grid;place-items:center;font-size:21px;transition:.25s}
 .icon-btn:hover{transform:translateY(-2px);background:#ffffff33}
 .icon-btn i{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--amber);color:#23402f;font:800 12px/20px Alexandria;font-style:normal;box-shadow:0 4px 10px #0003}
+.icon-btn.bell-btn{background:transparent;border:none;box-shadow:none}
+.icon-btn.bell-btn:hover{background:transparent}
+.icon-btn.bell-btn svg.bell-ico{width:34px;height:34px;transform-origin:50% 8%;animation:bellShake 2.8s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(245,158,11,.45))}
+.icon-btn.bell-btn i{background:#c62828;color:#fff}
+@keyframes bellShake{0%,72%,100%{transform:rotate(0)}76%{transform:rotate(14deg)}80%{transform:rotate(-12deg)}84%{transform:rotate(9deg)}88%{transform:rotate(-7deg)}92%{transform:rotate(4deg)}96%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.icon-btn.bell-btn svg.bell-ico{animation:none}}
+
 .hero-line{position:relative;z-index:2;margin-top:20px;display:flex;align-items:center;gap:14px}
 .hero-line img{width:62px;height:62px;object-fit:cover;border-radius:20px;box-shadow:0 14px 30px rgba(0,0,0,.35);border:2px solid #ffffff55}
 .hero-line h1{margin:0;font-size:clamp(24px,5.4vw,40px);line-height:1.25;font-weight:900}
@@ -203,6 +214,19 @@ h1,h2,h3,.alex{font-family:Alexandria,Cairo,sans-serif}
 .models-row{margin-top:8px}.models-row a{display:block;text-align:center;font-weight:900;font-size:12px;line-height:1.45;padding:7px 4px;border-radius:18px;background:linear-gradient(135deg,#ffe0a3,#ffd06b);color:#5c3d00;border:1.5px solid var(--amber)}
 .hide{display:none!important}
 .empty{background:#fff;border:1.5px dashed #c9d8cd;border-radius:24px;padding:26px;text-align:center;color:var(--muted);font-weight:800}
+.hero-sub{position:relative;z-index:2;margin:10px 0 0;max-width:640px;font-weight:700;font-size:15.5px;line-height:1.8;opacity:.95}
+.hero-cta{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero-cta a{font-weight:900;padding:12px 20px;border-radius:99px;transition:.25s}
+.hero-cta a:active{transform:scale(.97)}
+.hero-cta .primary{background:linear-gradient(135deg,var(--amber2),var(--amber));color:#23402f;box-shadow:0 10px 22px rgba(233,155,12,.4)}
+.hero-cta .ghost{background:#ffffff1f;border:1.5px solid #ffffff55;color:#fff}
+.hero-cta .ghost:hover{background:#ffffff33}
+.about{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:0 10px 26px rgba(14,80,58,.07)}
+.about h2{margin:0 0 8px;font-size:clamp(20px,4vw,26px);font-weight:900}
+.about p{margin:0;color:var(--muted);font-weight:600;line-height:1.9}
+.about .about-cta{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;font-weight:900;padding:10px 20px;border-radius:99px}
+.empty[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 /* counters */
 .stats{margin-top:30px;background:linear-gradient(120deg,#083f2d,var(--green));color:#fff;border-radius:28px;padding:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;box-shadow:var(--shadow)}
 .stats b{display:block;font:900 clamp(24px,5vw,38px) Alexandria;color:var(--amber2)}
@@ -541,6 +565,9 @@ footer{padding-bottom:14px}
 .icon-btn img.stk{width:30px;height:30px;filter:none}
 @media(max-width:640px){.banner .big img.stk{width:96px;height:96px}.card .cover img.stk{width:80px;height:80px}}
 @media(min-width:1024px){.cat .tile img.stk{width:84px;height:84px}}
+.about .about-cta{display:flex;align-items:center;justify-content:center;text-align:center}
+.about-share{margin-inline-start:8px;border:0;font:inherit;cursor:pointer;font-weight:800;font-size:clamp(12.5px,3.8vw,15px);white-space:nowrap;padding-inline:14px;max-width:100%}
+@media(max-width:560px){.about .about-cta{width:100%}.about-share{margin:10px 0 0}}
 </style>
 <style>
 /* وصولية دون تغيير الشكل: لمس أوسع، خط أوضح، مؤشر تركيز */
@@ -621,7 +648,258 @@ small,.sub,.footer-copy,.footer-made,.foot-copy,.lbl-small,.atl-badge,.en-opt-ba
 .social-menu a.social-contact:hover,.social-menu a.social-contact:active{background:rgba(37,211,102,.14);color:#25d366}
 @media(min-width:1024px){.foot-social.social-row{justify-content:flex-start;margin:14px 0 0}}
 @media(prefers-reduced-motion:reduce){.social-btn,.social-menu{transition:none}}
-</style><script>try{var _t=localStorage.getItem('tahan-theme')||localStorage.getItem('theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}</script></head>
+
+/* Preview v1 responsive: phones / tablet / desktop */
+html,body{max-width:100%;overflow-x:clip}
+img,svg,video{max-width:100%}
+.hero-cta a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.about .about-cta{min-height:48px}
+@media(max-width:430px){
+ .hero-sub{font-size:14.5px;line-height:1.75}
+ .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .hero-cta .primary{grid-column:1/-1}
+ .hero-cta a{padding:12px 10px;font-size:14.5px}
+ .about{padding:20px 18px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .searchbar button{padding:12px 14px}
+}
+@media(max-width:360px){
+ .hero-cta{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr 1fr;gap:9px}
+ .card h3{font-size:14.5px}.card p{font-size:12.5px}
+ .wrap{width:calc(100% - 20px)}
+}
+@media(min-width:641px) and (max-width:1023px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ #services .grid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .hero-sub{font-size:16px}
+ .ch-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1024px){
+ .hero-cta a:hover{transform:translateY(-2px)}
+ .about{padding:30px 34px}
+}
+@supports(padding:max(0px)){
+ body{padding-bottom:max(118px,env(safe-area-inset-bottom))}
+}
+</style><script>try{var _t=localStorage.getItem('tahan-theme')||localStorage.getItem('theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}</script><style id="ticon-system">
+/* Gold drawing only tool-card icons (Khaled: no circle, no sparkle — الرسم فقط) */
+.card .cover{height:122px;background:radial-gradient(120% 130% at 50% 0%,#1a6a4c,#0b3527 58%,#06231a)!important}
+.card:nth-child(even) .cover{background:radial-gradient(120% 130% at 50% 0%,#175c43,#093023 58%,#051f16)!important}
+.ticon{position:relative;width:84px;height:84px;display:grid;place-items:center;background:none;border:none;box-shadow:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ticonDraw{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+.ticon svg{width:56px;height:56px;overflow:visible;fill:none;stroke:#ffd84d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(255,216,77,.45))}
+.card:hover .ticon,.card:active .ticon{transform:scale(1.08)}
+.card:hover .ticon svg,.card:active .ticon svg{stroke-dasharray:80;animation:ticonDraw 1s ease forwards}
+.ticon .tletters{font-weight:900;letter-spacing:.02em;line-height:1;direction:ltr;background:linear-gradient(160deg,#fff3c4,#ffd84d 48%,#d98e04);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(255,216,77,.4))}
+.ticon .tletters.svu{font-size:30px}.ticon .tletters.cv{font-size:40px}.ticon .tletters.en{font-size:39px}
+.ticon .tar{font-size:30px;font-weight:900;background:linear-gradient(160deg,#fff3c4,#ffd84d 48%,#d98e04);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(255,216,77,.4))}
+@media(max-width:640px){.card .cover{height:116px}.ticon{width:78px;height:78px}.ticon svg{width:52px;height:52px}.ticon .tletters.svu{font-size:27px}.ticon .tletters.cv{font-size:37px}.ticon .tletters.en{font-size:36px}.ticon .tar{font-size:27px}}
+@media(max-width:430px){.card .cover{height:100px}.ticon{width:68px;height:68px}.ticon svg{width:46px;height:46px}.ticon .tletters.svu{font-size:23px}.ticon .tletters.cv{font-size:32px}.ticon .tletters.en{font-size:31px}.ticon .tar{font-size:23px}}
+@media(max-width:360px){.card .cover{height:92px}.ticon{width:60px;height:60px}.ticon svg{width:41px;height:41px}.ticon .tletters.svu{font-size:20px}.ticon .tletters.cv{font-size:28px}.ticon .tletters.en{font-size:27px}.ticon .tar{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.ticon,.card:hover .ticon svg,.card:active .ticon svg{animation:none!important;transition:none!important}}
+
+/* ===== Motion layer: 21st.dev orbs + Prompt Motion liquid glass (vanilla, lightweight) ===== */
+.banner .big.cv-gold{opacity:1;top:10px;animation:floaty 4.5s ease-in-out infinite}
+.banner .big.cv-gold svg{width:96px;height:96px;display:block;filter:drop-shadow(0 18px 24px rgba(120,72,0,.45))}
+@media(max-width:640px){.banner .big.cv-gold svg{width:72px;height:72px}}
+.wa-float{background:transparent!important;border:0!important;box-shadow:none!important;animation:waFloat 3.6s ease-in-out infinite}
+.wa-float svg{width:44px!important;height:44px!important;fill:none!important;filter:drop-shadow(0 6px 14px rgba(18,140,90,.45)) drop-shadow(0 1px 0 rgba(255,255,255,.85))}
+.wa-float .wa-bubble{fill:rgba(255,255,255,.55);stroke:#1ebe5d;stroke-width:1.9;stroke-linejoin:round}
+.wa-float .wa-phone{fill:#1ebe5d}
+.wa-float:hover{transform:translateY(-3px) scale(1.07)}
+.wa-float:active{transform:scale(.92)}
+@keyframes waFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.glassbar{isolation:isolate}
+.gb-lens{position:absolute;top:7px;bottom:7px;left:0;width:60px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(214,243,227,.75));border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,inset 0 -8px 14px rgba(14,107,78,.12),0 8px 18px rgba(8,60,42,.16);z-index:0;pointer-events:none;transition:transform .55s cubic-bezier(.22,1.25,.32,1),width .55s cubic-bezier(.22,1.25,.32,1);will-change:transform,width}
+.glassbar a,.glassbar .fab{position:relative;z-index:1}
+.glassbar a .ic svg{width:25px;height:25px;display:block;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.glassbar a:active .ic{transform:scale(.86)}
+.glassbar a.on{color:var(--green)}
+.card:active,.ch:active,.cat:active,.banner:active{transform:scale(.975)}
+.card,.ch,.cat,.banner{transition:transform .18s ease,box-shadow .3s ease}
+.ticker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+@media(hover:hover){.card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.35) 50%,transparent 58%);transform:translateX(120%);transition:transform .8s ease;pointer-events:none}.card:hover::after{transform:translateX(-120%)}}
+@media(prefers-reduced-motion:reduce){.wa-float,.banner .big.cv-gold{animation:none!important}.gb-lens{transition:none!important}.card::after{display:none}}
+/* Top categories: gold drawing only (no circle, no sparkle) + banners as luxury writing */
+.cat .tile{background:radial-gradient(120% 130% at 50% 0%,#1a6a4c,#0b3527 58%,#06231a)}
+.cat.on .tile{background:radial-gradient(120% 130% at 50% 0%,#1f7a55,#0d402d 58%,#072a1e)}
+.cat .tile svg{width:46px;height:46px;overflow:visible;fill:none;stroke:#ffd84d;color:#ffd84d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(255,216,77,.45))}
+.cat:hover .tile svg,.cat:active .tile svg{stroke-dasharray:80;animation:ticonDraw 1s ease forwards}
+.cat .tile .cat-letters,.cat .tile .cat-ar{margin:0;font-weight:900;line-height:1;background:linear-gradient(160deg,#fff3c4,#ffd84d 48%,#d98e04);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(255,216,77,.4))}
+.cat .tile .cat-letters{direction:ltr;letter-spacing:.02em}
+.cat .tile .cat-letters.svu{font-size:26px}.cat .tile .cat-letters.en{font-size:34px}.cat .tile .cat-ar{font-size:30px}
+@media(min-width:1024px){.cat .tile svg{width:52px;height:52px}.cat .tile .cat-letters.svu{font-size:30px}.cat .tile .cat-letters.en{font-size:38px}.cat .tile .cat-ar{font-size:34px}}
+@media(max-width:430px){.cat .tile svg{width:42px;height:42px}.cat .tile .cat-letters.svu{font-size:23px}.cat .tile .cat-letters.en{font-size:30px}.cat .tile .cat-ar{font-size:27px}}
+.banner .big.banner-word{opacity:1;font-family:Alexandria,Cairo,sans-serif;font-weight:900;line-height:1.15;text-align:center;background:linear-gradient(115deg,#fff6cf 0%,#ffe27a 28%,#ffd84d 48%,#d98e04 72%,#fff0b3 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 18px rgba(90,52,0,.45));animation:bannerWordShine 5s ease-in-out infinite}
+.banner .big.grant-word{font-size:64px}
+.banner .big.cv-word{font-size:82px;letter-spacing:.1em;direction:ltr;padding-inline-start:.1em}
+@keyframes bannerWordShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(max-width:640px){.banner .big.grant-word{font-size:46px}.banner .big.cv-word{font-size:58px}}
+@media(max-width:360px){.banner .big.grant-word{font-size:40px}.banner .big.cv-word{font-size:50px}}
+@media(prefers-reduced-motion:reduce){.cat:hover .tile svg,.cat:active .tile svg,.banner .big.banner-word{animation:none!important}}
+.banner .big.banner-bell{opacity:1;animation:bannerBellSwing 3.2s ease-in-out infinite;transform-origin:50% 8%}
+.banner .big.banner-bell svg{width:112px;height:112px;display:block;overflow:visible;fill:none;stroke:#ffd84d;color:#ffd84d;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 9px rgba(255,216,77,.5))}
+@keyframes bannerBellSwing{0%,100%{transform:rotate(0)}12%{transform:rotate(5deg)}24%{transform:rotate(-4deg)}36%{transform:rotate(2.5deg)}48%{transform:rotate(0)}}
+@media(max-width:640px){.banner .big.banner-bell svg{width:82px;height:82px}}
+@media(max-width:360px){.banner .big.banner-bell svg{width:70px;height:70px}}
+@media(prefers-reduced-motion:reduce){.banner .big.banner-bell{animation:none!important}}
+.cat .tile .cat-ar.free{font-size:23px}
+.ticon .tar.free{font-size:26px;white-space:nowrap}
+.banner .big.free-word{font-size:52px}
+@media(max-width:640px){.ticon .tar.free{font-size:24px}.banner .big.free-word{font-size:40px}}
+@media(max-width:430px){.cat .tile .cat-ar.free{font-size:21px}.ticon .tar.free{font-size:21px}}
+@media(max-width:360px){.ticon .tar.free{font-size:19px}.banner .big.free-word{font-size:35px}}
+
+
+
+/* ===== Night mode clarity (Khaled: search + buttons unclear in dark) =====
+   Root cause: dark surfaces (#10231c) sat on a near-identical page bg
+   (#0c1d16, ~1.06:1) with faint borders (~1.7:1) and no search outline,
+   so search/categories/cards melted into the background. Lift surfaces,
+   add visible borders, brighten labels. Light mode untouched. */
+html[data-theme="dark"] .searchbar{background:#173a2c;border:1.5px solid rgba(255,216,77,.55);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(126,226,184,.15)}
+html[data-theme="dark"] .searchbar:focus-within{border-color:#ffd84d;box-shadow:0 0 0 3px rgba(255,216,77,.35),0 18px 40px rgba(0,0,0,.5)}
+html[data-theme="dark"] .searchbar .mag{background:#0d2a1f;border:1px solid rgba(126,226,184,.4)}
+html[data-theme="dark"] .searchbar input{color:#f2f8f3}
+html[data-theme="dark"] .searchbar input::placeholder{color:#b7cec0;opacity:1}
+html[data-theme="dark"] .cat .tile{background:radial-gradient(120% 130% at 50% 0%,#227a57,#0e3d2c 58%,#082a1e);border:1.5px solid rgba(126,226,184,.38);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+html[data-theme="dark"] .cat span{color:#cfe4d6}
+html[data-theme="dark"] .cat.on .tile{background:radial-gradient(120% 130% at 50% 0%,#2a8a64,#124a35 58%,#0a3324);border:2px solid #ffd84d;box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 3px rgba(255,216,77,.22)}
+html[data-theme="dark"] .cat.on span{color:#ffd84d}
+html[data-theme="dark"] .card{background:#132c21;border:1px solid rgba(126,226,184,.3);box-shadow:0 14px 32px rgba(0,0,0,.45)}
+html[data-theme="dark"] .card .cover{border-bottom:1px solid rgba(255,216,77,.28)}
+html[data-theme="dark"] .card h3{color:#f0f7f1}
+html[data-theme="dark"] .card p{color:#b9d0c1}
+html[data-theme="dark"] .meta .rate{background:#1d3d2e;color:#bff3dd}
+html[data-theme="dark"] .banner{border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+html[data-theme="dark"] .dots button{background:#3d5f4f}
+html[data-theme="dark"] .dots button.on{background:var(--amber)}
+html[data-theme="dark"] .sec-head a{color:#7ee2b8}
+html[data-theme="dark"] .about,html[data-theme="dark"] .sheet{background:#132c21;border:1px solid rgba(126,226,184,.3);color:#e8f3ec}
+html[data-theme="dark"] .about p,html[data-theme="dark"] .sheet p{color:#b9d0c1}
+html[data-theme="dark"] .ch{background:#132c21;border-color:rgba(126,226,184,.3)}
+html[data-theme="dark"] .ch em{background:#1d3d2e;color:#bff3dd}
+html[data-theme="dark"] .empty{background:#132c21;border-color:rgba(126,226,184,.45);color:#cfe4d6}
+html[data-theme="dark"] .ticker{background:#0d3d2b;border:1px solid rgba(255,216,77,.3);color:#eafff3}
+html[data-theme="dark"] .glassbar{background:rgba(13,34,26,.9);border-color:rgba(126,226,184,.38);box-shadow:0 22px 44px rgba(0,0,0,.55)}
+html[data-theme="dark"] .glassbar a{color:#c4dacd}
+html[data-theme="dark"] .glassbar a.on{color:#0a513b}
+html[data-theme="dark"] .popmenu{background:rgba(16,38,29,.95);border-color:rgba(126,226,184,.38);color:#e8f3ec}
+html[data-theme="dark"] .pop-grid a,html[data-theme="dark"] .pop-grid button{background:#1a3a2c;border-color:rgba(126,226,184,.3);color:#e8f3ec}
+html[data-theme="dark"] .icon-btn{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .icon-btn.bell-btn{background:transparent;border:none}
+html[data-theme="dark"] .foot-brand b,html[data-theme="dark"] .foot-col h3{color:#7ee2b8}
+html[data-theme="dark"] .foot-col a{color:#b9d0c1}
+html[data-theme="dark"] .foot-btn.wa b{color:#7ee2b8}
+html[data-theme="dark"] .foot-btn.call b{color:#ffb52e}
+html[data-theme="dark"] .foot-soc{color:#b9d0c1!important}
+html[data-theme="dark"] .foot-made,html[data-theme="dark"] .foot-copy{color:#a9c2b4}
+html[data-theme="dark"] .toast{background:#1d3d2e;border:1px solid rgba(255,216,77,.45)}
+
+/* Downloads card: two equal app-icon stickers overlapping, no labels */
+.ticon.dl-apps{width:156px;height:96px;display:block}
+.dl-sticker{position:absolute;width:76px;height:76px;padding:7px;background:linear-gradient(160deg,#ffffff,#eef4f0);border:3px solid #fff;border-radius:21px;box-shadow:0 16px 30px rgba(0,0,0,.42),0 3px 8px rgba(0,0,0,.3),inset 0 0 0 1px rgba(14,107,78,.1);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.dl-sticker img{width:100%!important;height:100%!important;object-fit:contain;display:block;filter:none!important}
+.dl-sticker.jamiati{top:2px;inset-inline-start:8px;transform:rotate(5deg);z-index:1}
+.dl-sticker.svu{bottom:2px;inset-inline-end:8px;transform:rotate(-5deg);z-index:2}
+.card:hover .dl-sticker.jamiati,.card:active .dl-sticker.jamiati{transform:rotate(8deg) translate(4px,-3px)}
+.card:hover .dl-sticker.svu,.card:active .dl-sticker.svu{transform:rotate(-8deg) translate(-4px,3px)}
+.card:hover .dl-sticker img,.card:active .dl-sticker img{transform:none}
+/* Courses card: real program app-icons as neat overlapping horizontal cards */
+.ticon.prog-cluster{width:auto;height:auto;display:flex;align-items:center;direction:ltr;padding:6px 2px}
+.ticon .prog{position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center;margin-inline-start:-11px;border-radius:15px;font-family:Alexandria,Cairo,system-ui,sans-serif;font-weight:900;line-height:1;box-shadow:0 14px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 14px rgba(0,0,0,.16);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.ticon .prog:first-child{margin-inline-start:0}
+.ticon .prog b{font-weight:900;position:relative;z-index:1}
+.ticon .prog.icdl{background:linear-gradient(160deg,#ffffff,#dbeafe);color:#0057a8;font-size:15px;letter-spacing:.03em;transform:rotate(-6deg) translateY(3px);z-index:1}
+.ticon .prog.icdl:after{content:"";position:absolute;left:9px;right:9px;bottom:10px;height:4px;border-radius:99px;background:linear-gradient(90deg,#f5b301,#0057a8)}
+.ticon .prog.icdl b{transform:translateY(-4px)}
+.ticon .prog.w{background:linear-gradient(150deg,#2b7cd3,#185abd 58%,#0f4c9c);color:#fff;font-size:30px;transform:rotate(-2deg) translateY(-2px);z-index:2}
+.ticon .prog.x{background:linear-gradient(150deg,#33c481,#107c41 58%,#0b5c30);color:#fff;font-size:30px;transform:rotate(2deg) translateY(-2px);z-index:3}
+.ticon .prog.w:before,.ticon .prog.x:before{content:"";position:absolute;top:0;right:0;width:15px;height:15px;border-radius:0 15px 0 9px;background:rgba(255,255,255,.34);box-shadow:-2px 2px 5px rgba(0,0,0,.18)}
+.ticon .prog.pr{background:linear-gradient(150deg,#2a0a5e,#00005b 65%,#12002e);color:#ea77ff;font-size:24px;letter-spacing:-.02em;box-shadow:0 14px 26px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(234,119,255,.55),inset 0 1px 0 rgba(255,255,255,.3);transform:rotate(6deg) translateY(3px);z-index:4}
+.card:hover .ticon .prog,.card:active .ticon .prog{transform:rotate(0) translateY(-5px)}
+@media(max-width:640px){.ticon.dl-apps{width:148px;height:92px}.dl-sticker{width:72px;height:72px}.ticon .prog{width:50px;height:50px;margin-inline-start:-10px}.ticon .prog.w,.ticon .prog.x{font-size:28px}.ticon .prog.pr{font-size:22px}}
+@media(max-width:430px){.ticon.dl-apps{width:132px;height:84px}.dl-sticker{width:64px;height:64px;padding:6px;border-radius:18px}.ticon .prog{width:44px;height:44px;margin-inline-start:-9px;border-radius:13px}.ticon .prog.icdl{font-size:12.5px}.ticon .prog.w,.ticon .prog.x{font-size:25px}.ticon .prog.pr{font-size:20px}}
+@media(max-width:360px){.ticon.dl-apps{width:120px;height:78px}.dl-sticker{width:58px;height:58px}.ticon .prog{width:40px;height:40px;margin-inline-start:-8px}.ticon .prog.icdl{font-size:11.5px}.ticon .prog.w,.ticon .prog.x{font-size:22px}.ticon .prog.pr{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.dl-sticker,.ticon .prog{transition:none!important}}
+
+
+/* Service cards: professional sticker compositions */
+.ticon.svc{width:158px;height:98px;display:block}
+.ticon.svc .svc-img{width:100%!important;height:100%!important;object-fit:contain;display:block;filter:none!important}
+.card:hover .ticon.svc .svc-img{transform:none}
+/* Expat passport: passport sticker + orbit + plane + globe */
+.ticon.svc-passport .orbit{position:absolute;inset:8px -4px;border:2px dashed rgba(255,216,77,.75);border-radius:50%;transform:rotate(-13deg)}
+.ticon.svc-passport .globe{position:absolute;width:64px;height:64px;inset-inline-end:2px;top:14px;opacity:.5}
+.ticon.svc-passport .globe svg{width:64px;height:64px;stroke-width:1.3}
+.ticon.svc-passport .passport-img{position:absolute;height:94px;width:auto;left:50%;top:2px;transform:translateX(-58%) rotate(-4deg);border:2.5px solid #fff;outline:1.5px solid rgba(255,216,77,.85);border-radius:9px;box-shadow:0 14px 24px rgba(0,0,0,.5);object-fit:cover;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.ticon.svc-passport .plane{position:absolute;top:0;inset-inline-end:16px;width:34px;height:34px;display:grid;place-items:center;background:linear-gradient(150deg,#ffe27a,#f5b301);border:2.5px solid #fff;border-radius:50%;box-shadow:0 10px 20px rgba(0,0,0,.4);transform:rotate(8deg)}
+.ticon.svc-passport .plane svg{width:18px;height:18px;stroke:#0b3527;stroke-width:2.1;filter:none}
+.card:hover .ticon.svc-passport .passport-img{transform:translateX(-58%) rotate(-1deg) translateY(-3px)}
+/* Student consult: WhatsApp bubble + black graduation cap side by side */
+.ticon.svc-consult{display:flex;align-items:center;justify-content:center}
+.ticon.svc-consult>svg{width:86px;height:78px;flex:none;overflow:visible;filter:drop-shadow(0 14px 22px rgba(0,0,0,.42));transform:rotate(2deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.ticon.svc-consult .student{flex:none;width:82px;height:96px;margin-inline-start:-18px;transform:rotate(-3deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.ticon.svc-consult .student svg{width:82px;height:96px;filter:none;overflow:visible}
+.card:hover .ticon.svc-consult>svg,.card:active .ticon.svc-consult>svg{transform:rotate(0) translateY(-3px)}
+.card:hover .ticon.svc-consult .student,.card:active .ticon.svc-consult .student{transform:rotate(0) translateY(-4px)}
+/* CCTV: real camera photo as sticker card */
+.ticon.svc-cctv{width:156px;height:88px;border:3px solid #fff;border-radius:19px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 16px 30px rgba(0,0,0,.45);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.ticon.svc-cctv .svc-img{object-fit:cover;object-position:center}
+.card:hover .ticon.svc-cctv{transform:rotate(0) scale(1.04)}
+/* Lectures: white paper sheets with gold edges, overlapping stickers */
+.ticon.svc-lectures{width:152px;height:98px;display:grid;place-items:center}
+.ticon.svc-lectures svg{width:144px;height:96px;overflow:visible;filter:drop-shadow(0 14px 20px rgba(0,0,0,.45))}
+.ticon.svc-lectures .sheet{transition:transform .4s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:50% 90%}
+.card:hover .ticon.svc-lectures .sheet-l,.card:active .ticon.svc-lectures .sheet-l{transform:rotate(-5deg) translate(-3px,-2px)}
+.card:hover .ticon.svc-lectures .sheet-r,.card:active .ticon.svc-lectures .sheet-r{transform:rotate(5deg) translate(3px,-2px)}
+.card:hover .ticon.svc-lectures .sheet-c,.card:active .ticon.svc-lectures .sheet-c{transform:translateY(-4px)}
+@media(max-width:640px){.ticon.svc{width:148px;height:94px}.ticon.svc-passport .passport-img{height:90px}.ticon.svc-cctv{width:146px;height:84px}}
+@media(max-width:430px){.ticon.svc{width:132px;height:86px}.ticon.svc-passport .passport-img{height:82px}.ticon.svc-passport .globe,.ticon.svc-passport .globe svg{width:54px;height:54px}.ticon.svc-consult>svg{width:74px;height:67px}.ticon.svc-consult .student{width:72px;height:84px}.ticon.svc-consult .student svg{width:72px;height:84px}.ticon.svc-cctv{width:130px;height:76px}.ticon.svc-lectures{width:132px;height:86px}.ticon.svc-lectures svg{width:126px;height:84px}}
+@media(max-width:360px){.ticon.svc{width:120px;height:80px}.ticon.svc-passport .passport-img{height:76px}.ticon.svc-cctv{width:118px;height:70px}.ticon.svc-lectures{width:120px;height:80px}.ticon.svc-lectures svg{width:114px;height:76px}}
+@media(prefers-reduced-motion:reduce){.ticon.svc *{transition:none!important}}
+
+
+/* Syrian passport booking: Khaled's passport photo as elegant sticker */
+.ticon.svc-book{width:110px;height:104px;display:grid;place-items:center}
+.ticon.svc-book:before{content:"";position:absolute;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,77,.5),rgba(255,216,77,0) 68%)}
+.ticon.svc-book .book-passport{position:relative;height:100px;width:auto;border:3px solid #fff;outline:1.5px solid rgba(255,216,77,.85);border-radius:10px;box-shadow:0 16px 30px rgba(0,0,0,.5);transform:rotate(-3deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .ticon.svc-book .book-passport{transform:rotate(0) translateY(-3px) scale(1.04)}
+@media(max-width:430px){.ticon.svc-book{height:92px}.ticon.svc-book .book-passport{height:88px}}
+@media(max-width:360px){.ticon.svc-book{height:84px}.ticon.svc-book .book-passport{height:80px}}
+@media(prefers-reduced-motion:reduce){.ticon.svc-book .book-passport{transition:none!important}}
+
+
+/* FIX consult+lectures: large, vertically centered, always visible */
+.card .cover:has(>.svc-consult),.card .cover:has(>.svc-lectures){display:flex!important;align-items:center!important;justify-content:center!important;height:122px!important;padding:0!important;overflow:hidden}
+.ticon.svc-consult{width:176px!important;height:104px!important;display:flex!important;align-items:center!important;justify-content:center!important;transform:none!important}
+.ticon.svc-consult>svg{width:98px!important;height:88px!important;flex:none}
+.ticon.svc-consult .student{width:88px!important;height:102px!important;margin-inline-start:-20px!important}
+.ticon.svc-consult .student svg{width:88px!important;height:102px!important}
+.ticon.svc-lectures{width:168px!important;height:108px!important;display:flex!important;align-items:center!important;justify-content:center!important;transform:none!important}
+.ticon.svc-lectures>svg{width:162px!important;height:108px!important;display:block!important;overflow:visible}
+.card:hover .ticon.svc-lectures svg,.card:active .ticon.svc-lectures svg,.card:hover .ticon.svc-consult svg,.card:active .ticon.svc-consult svg{stroke-dasharray:none!important;animation:none!important}
+@media(max-width:430px){.card .cover:has(>.svc-consult),.card .cover:has(>.svc-lectures){height:112px!important}.ticon.svc-consult{width:158px!important;height:96px!important}.ticon.svc-consult>svg{width:88px!important;height:79px!important}.ticon.svc-consult .student{width:80px!important;height:94px!important}.ticon.svc-consult .student svg{width:80px!important;height:94px!important}.ticon.svc-lectures{width:150px!important;height:98px!important}.ticon.svc-lectures>svg{width:146px!important;height:98px!important}}
+@media(max-width:360px){.ticon.svc-consult{width:140px!important}.ticon.svc-consult>svg{width:78px!important;height:70px!important}.ticon.svc-consult .student{width:70px!important;height:82px!important}.ticon.svc-consult .student svg{width:70px!important;height:82px!important}.ticon.svc-lectures{width:134px!important}.ticon.svc-lectures>svg{width:130px!important;height:88px!important}}
+
+/* consult stickers: accurate WhatsApp + 3D student photo */
+.ticon.svc-consult>svg.wa-sticker{width:92px!important;height:92px!important;overflow:visible;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45));transform:rotate(3deg)}
+.ticon.svc-consult .student{display:block;z-index:2}
+.ticon.svc-consult .student img{width:88px;height:102px;object-fit:cover;object-position:center 18%;display:block;border:4px solid #fff;border-radius:24px;box-shadow:0 14px 24px rgba(0,0,0,.5);box-sizing:border-box;background:#0b3d2e}
+.card:hover .ticon.svc-consult>svg.wa-sticker,.card:active .ticon.svc-consult>svg.wa-sticker{transform:rotate(0) translateY(-3px) scale(1.04)}
+@media(max-width:430px){.ticon.svc-consult>svg.wa-sticker{width:82px!important;height:82px!important}.ticon.svc-consult .student img{width:80px;height:94px;border-width:3.5px;border-radius:21px}}
+@media(max-width:360px){.ticon.svc-consult>svg.wa-sticker{width:72px!important;height:72px!important}.ticon.svc-consult .student img{width:70px;height:82px;border-radius:18px}}
+
+/* Header-green gradient for category tiles + card covers (Khaled: dark green too heavy; reuse exact .top gradient) */
+.cat .tile,.cat.on .tile,.card .cover,.card:nth-child(even) .cover{background:linear-gradient(135deg,#0a513b,#0e6b4e 48%,#2e8b6c)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -14px 24px rgba(4,40,28,.22),0 10px 22px rgba(14,80,58,.20)}
+.cat.on .tile{border:2px solid #ffd84d;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -14px 24px rgba(4,40,28,.22),0 14px 28px rgba(233,155,12,.32),0 0 0 3px rgba(255,216,77,.25)}
+.ticon svg,.cat .tile svg{stroke:#ffe27a;color:#ffe27a;filter:drop-shadow(0 2px 3px rgba(4,40,28,.55)) drop-shadow(0 0 7px rgba(255,216,77,.35))}
+.ticon .tletters,.ticon .tar,.cat .tile .cat-letters,.cat .tile .cat-ar{filter:drop-shadow(0 2px 3px rgba(4,40,28,.6)) drop-shadow(0 0 6px rgba(255,216,77,.35))}
+html[data-theme="dark"] .cat .tile,html[data-theme="dark"] .card .cover,html[data-theme="dark"] .card:nth-child(even) .cover{background:linear-gradient(135deg,#083f2e,#0a513b 48%,#17634a)!important}
+html[data-theme="dark"] .cat.on .tile{background:linear-gradient(135deg,#0a513b,#0e6b4e 48%,#1f7a55)!important;border:2px solid #ffd84d}
+</style></head>
 <body>
 
 <!-- شاشة الافتتاح: صدقة جارية -->
@@ -638,13 +916,13 @@ small,.sub,.footer-copy,.footer-made,.foot-copy,.lbl-small,.atl-badge,.en-opt-ba
   <span class="chip c1">🎓</span><span class="chip c2">📚</span><span class="chip c3">✨</span>
   <div class="wrap">
     <div class="top-in">
-      <img class="top-logo" src="assets/logo-icon.png" alt="شعار مركز الطحان" decoding="async" loading="lazy">
+      <img class="top-logo" src="assets/logo-icon.png" alt="شعار مركز الطحان" decoding="async" loading="lazy" width="384" height="384">
       <nav class="desk-nav" aria-label="أقسام الموقع">
         <a href="atlas.html">الموسوعة</a><a href="calculator.html">الحاسبة</a><a href="virtual-u.html">الافتراضية</a><a href="open-education.html">التعليم المفتوح</a><a href="free-courses.html">الدورات</a><a href="english.html">الإنجليزية</a><a href="#channels">القنوات</a><a href="#services">خدمات المركز</a>
       </nav>
       <div class="top-actions">
         <span class="mini-col"><button class="icon-btn" id="nightBtn" type="button" aria-label="تبديل الرؤية الليلية">🌙</button><button class="icon-btn" id="soundBtn" type="button" aria-label="صوت الواجهة">🔊</button></span>
-        <a data-click="🔔 جرس الإشعارات" class="icon-btn" href="push-activate.html?activate=free" onclick="if(location.hostname==='altahhan.vercel.app')this.href='https://altahhanpush.web.app/?activate=free'" target="_blank" rel="noopener" aria-label="إشعاراتي"><img class="stk" src="assets/stickers/mybell.webp" alt="" loading="lazy" decoding="async"><i>3</i></a>
+        <a data-click="🔔 جرس الإشعارات" class="icon-btn bell-btn" href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener" aria-label="فعّل إشعارات مركز الطحان" title="فعّل إشعاراتك — القرارات والنتائج أول بأول"><svg class="bell-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bellGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path fill="url(#bellGrad)" d="M12 22c1.2 0 2.2-1 2.2-2.2H9.8C9.8 21 10.8 22 12 22zm7-4.5v-1c0-1-.5-1.9-1.3-2.4C16.9 13.5 16.5 12 16.5 9.5 16.5 6 14.6 3.6 12 3.6S7.5 6 7.5 9.5c0 2.5-.4 4-1.2 4.6C5.5 14.6 5 15.5 5 16.5v1H19z"/></svg><i>3</i></a>
       </div>
     </div>
     <div class="hero-line">
@@ -661,26 +939,25 @@ small,.sub,.footer-copy,.footer-made,.foot-copy,.lbl-small,.atl-badge,.en-opt-ba
   </form>
 
   <nav class="cats" id="cats" aria-label="تصنيفات">
-    <button class="cat on" data-cat="all"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span>الكل</span></button>
-    <a class="cat" href="virtual-u.html"><span class="tile"><img class="svu-letters-img" src="assets/svu-letters.png" alt="SVU" loading="lazy" decoding="async"></span><span>الافتراضية</span></a>
-    <a class="cat" href="open-education.html"><span class="tile"><img class="stk" src="assets/stickers/open.webp" alt="" loading="lazy" decoding="async"></span><span>المفتوح</span></a>
-    <a class="cat" href="calculator.html"><span class="tile"><img class="stk" src="assets/stickers/mufadala.webp" alt="" loading="lazy" decoding="async"></span><span>مفاضلات</span></a>
-    <a class="cat" href="free-courses.html"><span class="tile"><img class="stk" src="assets/stickers/courses.webp" alt="" loading="lazy" decoding="async"></span><span>دورات</span></a>
-    <a class="cat" href="#" id="learnCat" aria-haspopup="true" aria-expanded="false"><span class="tile"><img class="stk" src="assets/stickers/english.webp" alt="" loading="lazy" decoding="async"></span><span>تعلّم</span></a>
-    <a class="cat" href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank" rel="noopener"><span class="tile"><img class="stk" src="assets/stickers/grants.webp" alt="" loading="lazy" decoding="async"></span><span class="lbl-small">منح دراسية</span></a>
-    <a class="cat" href="#services"><span class="tile"><img class="stk" src="assets/stickers/center.webp" alt="" loading="lazy" decoding="async"></span><span>خدمات المركز</span></a>
-    <a class="cat" href="#channels"><span class="tile"><img class="stk" src="assets/stickers/channels.webp" alt="" loading="lazy" decoding="async"></span><span>قنواتي</span></a>
+    <button class="cat on" data-cat="all"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></span><span>الكل</span></button>
+    <a class="cat" href="virtual-u.html"><span class="tile"><span class="cat-letters svu" aria-hidden="true">SVU</span></span><span>الافتراضية</span></a>
+    <a class="cat" href="open-education.html"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.2 4 4.8v13.7c3-.6 6 0 8 1.7 2-1.7 5-2.3 8-1.7V4.8c-3-.6-6 0-8 1.7z"/><path d="M12 6.5v13.7"/></svg></span><span>المفتوح</span></a>
+    <a class="cat" href="calculator.html"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 14v3.5"/></svg></span><span>مفاضلات</span></a>
+    <a class="cat" href="free-courses.html"><span class="tile"><span class="cat-ar free" aria-hidden="true">مجانية</span></span><span>دورات</span></a>
+    <a class="cat" href="#" id="learnCat" aria-haspopup="true" aria-expanded="false"><span class="tile"><span class="cat-letters en" aria-hidden="true">EN</span></span><span>تعلّم</span></a>
+    <a class="cat" href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank" rel="noopener"><span class="tile"><span class="cat-ar" aria-hidden="true">منح</span></span><span class="lbl-small">منح دراسية</span></a>
+    <a class="cat" href="#services"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V5.8A2.8 2.8 0 0 1 11.8 3h.4A2.8 2.8 0 0 1 15 5.8v1.7M3 13h18"/></svg></span><span>خدمات المركز</span></a>
+    <a class="cat" href="#channels"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a8 8 0 0 1 15 0M7 14a5.2 5.2 0 0 1 10 0"/><circle cx="12" cy="17.6" r="1.5" fill="currentColor" stroke="none"/></svg></span><span>قنواتي</span></a>
   </nav>
 
   <section class="banners" aria-label="عروض المركز">
     <div class="track" id="track">
-      <a class="banner b6" href="downloads.html" data-click="⬇️ بنر مركز التحميلات"><span class="dl-stage" aria-hidden="true"><span class="dl-glow"></span><span class="dl-phone"><span class="dl-notch"></span><span class="dl-app"><img src="assets/jamiati-logo.png" alt="" loading="lazy" decoding="async"><i>جامعتي</i></span><span class="dl-app"><img src="assets/svu-logo.png" alt="" loading="lazy" decoding="async"><i>الافتراضية</i></span><span class="dl-bar"><b></b></span></span><span class="dl-arrow">⬇</span></span><small>مركز التحميلات</small><h2>تطبيقات الجامعات بمكان واحد</h2><span class="go">حمّل الآن ←</span></a>
-      <a class="banner b8" href="cv.html" data-click="📄 بنر إنشاء سيرة ذاتية"><span class="big"><img class="stk" src="assets/stickers/cv.webp" alt="" loading="lazy" decoding="async"></span><small>إنشاء سيرة ذاتية</small><h2>سيرتك الذاتية جاهزة بدقائق</h2><p>قوالب احترافية وصورة وتنزيل PDF، عربي وإنكليزي</p><span class="go">أنشئ سيرتك ←</span></a>
-      <a class="banner b5" href="free-courses.html" data-click="🎓 بنر دورات مجانية"><span class="big"><img class="stk" src="assets/stickers/freecourses.webp" alt="" loading="lazy" decoding="async"></span><small>دورات مجانية</small><h2>أكثر من <b class="num60">60</b> دورة بتفتحلك باب شغل</h2><p>Word وExcel وبرمجة ولغات</p><span class="go">شوف الدورات ←</span></a>
-      <a class="banner b2" href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener" data-click="🔔 بنر إشعارات مركز الطحان"><span class="big" aria-hidden="true"><img class="stk" src="assets/stickers/mybell.webp" alt="" loading="lazy" decoding="async"></span><small>إشعارات مركز الطحان</small><h2>القرار بيوصلك قبل الكل</h2><p>فعّل إشعاراتك وخليك أول من يعرف بالقرارات والنتائج</p><span class="go">فعّل إشعاراتي ←</span></a>
-      <a class="banner b3" href="passport.html" data-click="🛂 بنر حجز جواز السفر"><span class="big pp-icon"><img src="assets/passport-transparent.png" alt="جواز السفر السوري" loading="lazy" decoding="async"></span><small>خدمات المركز</small><h2>حجز جواز السفر السوري</h2><p>إلك ولقريبك المغترب، يوجد لدينا خدمة عن بعد</p><span class="go">اعرف التفاصيل ←</span></a>
-      <a class="banner b7" href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank" rel="noopener" data-click="🎁 بنر منح دراسية ممولة"><span class="big"><img class="stk" src="assets/stickers/grants.webp" alt="" loading="lazy" decoding="async"></span><small>منح دراسية ممولة</small><h2>منحتك الممولة أقرب مما بتتخيّل</h2><p>منح عربية وأجنبية توصلك أول بأول</p><span class="go">شوف المنح ←</span></a>
-      <a class="banner b4" href="#channels" data-click="📣 بنر قنوات واتساب"><span class="big ch-icons"><img src="assets/channels/svu.jpg" alt="تجمع طلاب الافتراضية" loading="lazy" decoding="async"><img src="assets/channels/syrian.jpg" alt="التجمع الطلابي السوري" loading="lazy" decoding="async"><img src="assets/channels/grants.jpg" alt="منح دراسية" loading="lazy" decoding="async"><img src="assets/channels/english.jpg" alt="اختبار اللغة الإنجليزية" loading="lazy" decoding="async"><img src="assets/channels/altahhan.jpg" alt="مركز الطحان" loading="lazy" decoding="async"></span><small>قنوات واتساب</small><h2>خمس قنوات طلابية</h2><p>افتراضية، تجمع طلابي، منح، إنجليزي ومركز الطحان</p><span class="go">انضم لقنواتك ←</span></a>
+      <a class="banner b6" href="downloads.html" data-click="⬇️ بنر مركز التحميلات"><span class="dl-stage" aria-hidden="true"><span class="dl-glow"></span><span class="dl-phone"><span class="dl-notch"></span><span class="dl-app"><img src="assets/jamiati-logo.png" alt="" loading="lazy" decoding="async" width="256" height="249"><i>جامعتي</i></span><span class="dl-app"><img src="assets/svu-logo.png" alt="" loading="lazy" decoding="async" width="256" height="211"><i>الافتراضية</i></span><span class="dl-bar"><b></b></span></span><span class="dl-arrow">⬇</span></span><small>مركز التحميلات</small><h2>تطبيقات الجامعات بمكان واحد</h2><span class="go">حمّل الآن ←</span></a>
+      <a class="banner b8" href="cv.html" data-click="📄 بنر إنشاء سيرة ذاتية"><span class="big banner-word cv-word" aria-hidden="true">CV</span><small>إنشاء سيرة ذاتية</small><h2>سيرتك الذاتية جاهزة بدقائق</h2><p>قوالب احترافية وصورة وتنزيل PDF، عربي وإنكليزي</p><span class="go">أنشئ سيرتك ←</span></a>
+      <a class="banner b5" href="free-courses.html" data-click="🎓 بنر دورات مجانية"><span class="big banner-word free-word" aria-hidden="true">مجانية</span><small>دورات مجانية</small><h2>أكثر من <b class="num60">60</b> دورة بتفتحلك باب شغل</h2><p>Word وExcel وبرمجة ولغات</p><span class="go">شوف الدورات ←</span></a>
+      <a class="banner b2" href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener" data-click="🔔 بنر إشعارات مركز الطحان"><span class="big banner-bell" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2v1.6"/><circle cx="12" cy="2.6" r="1.1"/><path d="M6.2 16.8c.9-1 1.3-2.2 1.3-4.1 0-3.6 2-6.2 4.5-6.2s4.5 2.6 4.5 6.2c0 1.9.4 3.1 1.3 4.1.5.6.1 1.5-.7 1.5H6.9c-.8 0-1.2-.9-.7-1.5z"/><path d="M9.8 20.6a2.4 2.4 0 0 0 4.4 0"/><path d="M4.6 9.5a8.6 8.6 0 0 1 1.2-2.6M19.4 9.5a8.6 8.6 0 0 0-1.2-2.6"/></svg></span><small>إشعارات مركز الطحان</small><h2>القرار بيوصلك قبل الكل</h2><p>فعّل إشعاراتك وخليك أول من يعرف بالقرارات والنتائج</p><span class="go">فعّل إشعاراتي ←</span></a>
+      <a class="banner b7" href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank" rel="noopener" data-click="🎁 بنر منح دراسية ممولة"><span class="big banner-word grant-word" aria-hidden="true">منحة</span><small>منح دراسية ممولة</small><h2>منحتك الممولة أقرب مما بتتخيّل</h2><p>منح عربية وأجنبية توصلك أول بأول</p><span class="go">شوف المنح ←</span></a>
+      <a class="banner b4" href="#channels" data-click="📣 بنر قنوات واتساب"><span class="big ch-icons"><img src="assets/channels/svu.jpg" alt="تجمع طلاب الافتراضية" loading="lazy" decoding="async" width="320" height="320"><img src="assets/channels/syrian.jpg" alt="التجمع الطلابي السوري" loading="lazy" decoding="async" width="320" height="320"><img src="assets/channels/grants.jpg" alt="منح دراسية" loading="lazy" decoding="async" width="320" height="320"><img src="assets/channels/english.jpg" alt="اختبار اللغة الإنجليزية" loading="lazy" decoding="async" width="320" height="320"><img src="assets/channels/altahhan.jpg" alt="مركز الطحان" loading="lazy" decoding="async" width="320" height="320"></span><small>قنوات واتساب</small><h2>خمس قنوات طلابية</h2><p>افتراضية، تجمع طلابي، منح، إنجليزي ومركز الطحان</p><span class="go">انضم لقنواتك ←</span></a>
     </div>
     <div class="dots" id="dots"></div>
   </section>
@@ -689,29 +966,29 @@ small,.sub,.footer-copy,.footer-made,.foot-copy,.lbl-small,.atl-badge,.en-opt-ba
   <section class="sec" id="tools">
     <div class="sec-head"><div><h2>أدوات الطالب <svg class="tools-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 14v-3a7 7 0 0 1 14 0v3" fill="none" stroke="#e99b0c" stroke-width="3.4" stroke-linecap="round"/><rect x="9" y="13" width="30" height="29" rx="9" fill="#0e6b4e"/><rect x="9" y="13" width="30" height="11" rx="5.5" fill="#2e8b6c"/><rect x="17" y="27" width="14" height="10" rx="4" fill="#f9e7bf"/><rect x="21.5" y="21" width="5" height="7" rx="2" fill="#e99b0c"/></svg></h2><p>كل أدواتك الدراسية بمكان واحد</p></div><a href="faq.html">الأسئلة الشائعة ←</a></div>
     <div class="grid" id="cards">
-      <a class="card rv" data-cat="services" data-keys="تحميلات مركز التحميلات تحميل تطبيقات تطبيق جامعتي apk أندرويد جامعات الافتراضية" href="downloads.html"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#fff1d6)"><span style="width:min(156px,100%);height:92px;display:flex;align-items:center;justify-content:center;gap:8px"><img src="assets/svu-logo-original.png" alt="شعار الجامعة الافتراضية الأصلي" loading="lazy" style="width:74px;height:74px;box-sizing:border-box;object-fit:contain;background:#fff;border-radius:22px;padding:5px;box-shadow:0 6px 18px rgba(14,80,120,.22);flex:0 0 auto" decoding="async"><img src="assets/jamiati-logo.png" alt="شعار تطبيق جامعتي" loading="lazy" style="width:74px;height:74px;box-sizing:border-box;object-fit:contain;background:#fff;border-radius:22px;padding:5px;box-shadow:0 6px 18px rgba(233,155,12,.35);flex:0 0 auto" decoding="async"></span></div><div class="body"><h3>مركز التحميلات</h3><p>تطبيقات الجامعات بمكان واحد</p><div class="meta"><span class="rate">⭐ جامعتي + الافتراضية</span><span class="cta">حمّل</span></div></div></a>
-      <a class="card rv" data-cat="grants" data-keys="منح منحة دراسية ممولة سفر دراسة خارج" href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank" rel="noopener"><div class="cover" style="background:linear-gradient(135deg,#e6f7df,#cdeec0)"><img class="stk" src="assets/stickers/grants.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>المنح الدراسية</h3><p>منح ممولة وفرص دراسة تصلك أول بأول</p><div class="meta"><span class="rate">⭐ قناة واتساب</span><span class="cta">انضم</span></div></div></a>
-      <div class="card rv" data-cat="mufadala" data-keys="بكالوريا حرة تسجيل طلبة أحرار علمي أدبي مهني نموذج استرشادي نماذج 2027 إنكليزية لائحة انتظار ورقيات قرار وزاري واتساب اتصال"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#ffe0a3)"><img class="stk" src="assets/stickers/bakaloria.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>بكالوريا حرة</h3><p>ابعت «بكالوريا حرة» واتساب، منخبرك عند بدء التسجيل والورقيات</p><div class="card-actions"><a class="wa" href="https://wa.me/963999278956?text=%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7%20%D8%AD%D8%B1%D8%A9" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg width="22" height="22" style="display:block;margin:auto" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a><a class="call" href="tel:+963947627404" aria-label="اتصال" title="اتصال"><svg class="call-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 3.8h3.4l1.5 4.4-2.2 1.7a13.5 13.5 0 0 0 6.2 6.2l1.7-2.2 4.4 1.5v3.4a1.8 1.8 0 0 1-2 1.8C10.4 19.9 4.1 13.6 3.4 5.8a1.8 1.8 0 0 1 1.8-2Z"/></svg></a></div></div></div>
-      <div class="card rv" data-cat="mufadala" data-keys="تاسع حرة تسجيل طلبة أحرار نموذج استرشادي نماذج 2027 إنكليزية لائحة انتظار ورقيات قرار وزاري واتساب اتصال"><div class="cover" style="background:linear-gradient(135deg,#fff1d6,#ffe0a3)"><img class="stk" src="assets/stickers/tasea.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>تاسع حرة</h3><p>ابعت «تاسع حرة» واتساب، منخبرك عند بدء التسجيل والورقيات</p><div class="card-actions"><a class="wa" href="https://wa.me/963999278956?text=%D8%AA%D8%A7%D8%B3%D8%B9%20%D8%AD%D8%B1%D8%A9" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg width="22" height="22" style="display:block;margin:auto" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a><a class="call" href="tel:+963947627404" aria-label="اتصال" title="اتصال"><svg class="call-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 3.8h3.4l1.5 4.4-2.2 1.7a13.5 13.5 0 0 0 6.2 6.2l1.7-2.2 4.4 1.5v3.4a1.8 1.8 0 0 1-2 1.8C10.4 19.9 4.1 13.6 3.4 5.8a1.8 1.8 0 0 1 1.8-2Z"/></svg></a></div></div></div>
-      <a class="card rv" data-cat="svu" data-keys="افتراضية الجامعة الافتراضية svu تسجيل مواد امتحانات رسوم ترقيات معاهد" href="virtual-u.html"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#fff1d6)"><img src="assets/svu-logo-tahhan.png" alt="شعار الجامعة الافتراضية" style="width:auto;height:82px;object-fit:contain" loading="lazy" decoding="async"></div><div class="body"><h3>الجامعة الافتراضية</h3><p>دليلك للتسجيل والمواد والامتحانات خطوة بخطوة</p><div class="meta"><span class="rate">⭐ SVU</span><span class="cta">ادخل</span></div></div></a>
-      <a class="card rv" data-cat="open" data-keys="تعليم مفتوح مفتوح جامعة دمشق تسجيل قبول شهادة قديمة موظفين" href="open-education.html"><div class="cover" style="background:linear-gradient(135deg,#e8f6ee,#cdeed9)"><img class="stk" src="assets/stickers/open.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>التعليم المفتوح</h3><p>تخصصات وشروط ورسوم التعليم المفتوح</p><div class="meta"><span class="rate">⭐ شهادة معادلة</span><span class="cta">ادخل</span></div></div></a>
-      <a class="card rv" data-cat="courses english" data-keys="دورات مجانية تعلم كورسات كورس تدريب" href="free-courses.html"><span class="badge">أكثر من 60 دورة</span><div class="cover"><img class="stk" src="assets/stickers/freecourses.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>الدورات المجانية</h3><p>دورات تقوّي مهاراتك ولغتك من البيت</p><div class="meta"><span class="rate">⭐ تعلّم ذاتي</span><span class="cta">ابدأ</span></div></div></a>
-      <a class="card rv" data-cat="mufadala" data-keys="مفاضلة مفاضلات حاسبة معدل علامات قبول بكالوريا اعرف تخصصك فرع محافظة" href="calculator.html"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#bfe6d2)"><img class="stk" src="assets/stickers/calc.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>حاسبة المفاضلة</h3><p>احسب معدلك واعرف فرص قبولك بالتخصصات</p><div class="meta"><span class="rate">⭐ أداة الطالب الأولى</span><span class="cta">احسب الآن</span></div></div></a>
-      <a class="card rv" data-cat="mufadala" data-keys="موسوعة اختصاصات أطلس تخصصات تخصص جامعة كليات فروع مهن رواتب" href="atlas.html"><div class="cover" style="background:linear-gradient(135deg,#fff1d6,#ffe0a3)"><img class="stk" src="assets/stickers/atlas.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>موسوعة الاختصاصات</h3><p>86 تخصصاً في 11 مجموعة، بحث وفلترة فورية</p><div class="meta"><span class="rate">⭐ 86 تخصصاً</span><span class="cta">اكتشف</span></div></div></a>
-      <a class="card rv" data-cat="services" data-keys="لابتوب كمبيوتر مواصفات جهاز تخصص pc رام معالج كرت شاشة شراء" href="laptop.html" data-click="💻 لابتوبك حسب تخصصك"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#fff1d6)"><img class="stk" src="assets/stickers/laptop.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>لابتوبك حسب تخصصك</h3><p>اكتب اختصاصك واعرف مواصفات جهازك</p><div class="meta"><span class="rate">⭐ 86 تخصصاً</span><span class="cta">جرّب</span></div></div></a><a class="card rv" data-cat="services" data-keys="سيرة ذاتية cv وظيفة عمل توظيف" href="cv.html"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#fff1d6)"><img class="stk" src="assets/stickers/cv.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>أنشئ سيرتك الذاتية</h3><p>صورة وقوالب وتنزيل PDF بلا حساب</p><div class="meta"><span class="rate">⭐ عربي وإنكليزي</span><span class="cta">جرّب</span></div></div></a>
-      <a class="card rv" data-cat="english" data-keys="انجليزي إنجليزية english لغة اختبار مستوى تحديد مستوى تعلم" href="english.html#en-test"><div class="cover" style="background:linear-gradient(135deg,#ffe4ec,#ffc9d9)"><img class="stk" src="assets/stickers/english.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>اختبار اللغة الإنجليزية</h3><p>قيّم مستواك وتدرّب على أسئلة الاختبار</p><div class="meta"><span class="rate">⭐ تدريب يومي</span><span class="cta">اختبر نفسك</span></div></div></a>
-      <a class="card rv" data-cat="services" data-keys="جواز سفر حجز مغترب فوري مستعجل بطيء" href="passport.html"><span class="badge">خدمة المركز</span><div class="cover"><img src="assets/services/passport-fast.webp" alt="حجز جواز السفر السوري" loading="lazy" decoding="async"></div><div class="body"><h3>حجز جواز السفر</h3><p>خدمة الجواز إلك ولقريبك المغترب من سوريا</p><div class="meta"><span class="rate">⭐ خدمة عن بعد</span><span class="cta">استفسر</span></div></div></a>
-      <a class="card rv" data-cat="services svu" data-keys="اشعارات إشعارات تنبيه قرارات نتائج جرس" href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener"><div class="cover" style="background:linear-gradient(135deg,#fff1d6,#ffd98a)"><img class="stk" src="assets/stickers/mybell.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>إشعاراتي</h3><p>تنبيه مباشر على هاتفك عند صدور أي قرار يهمك</p><div class="meta"><span class="rate">⭐ ثلاث بطاقات</span><span class="cta">فعّل</span></div></div></a>
-      <a class="card rv" data-cat="courses" data-keys="أسئلة شائعة استفسار مساعدة اسئلة" href="faq.html"><div class="cover" style="background:linear-gradient(135deg,#efe6ff,#ddccff)"><img class="stk" src="assets/stickers/faq.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>الأسئلة الشائعة</h3><p>إجابات سريعة عن أكثر ما يسأله الطلاب</p><div class="meta"><span class="rate">⭐ إرشاد أكاديمي</span><span class="cta">اقرأ</span></div></div></a>
+      <a class="card rv" data-cat="mufadala" data-keys="مفاضلة مفاضلات حاسبة معدل علامات قبول بكالوريا اعرف تخصصك فرع محافظة" href="calculator.html"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#bfe6d2)"><span class="ticon g" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 14v3.5"/></svg></span></div><div class="body"><h3>حاسبة المفاضلة</h3><p>احسب معدلك واعرف فرص قبولك بالتخصصات</p><div class="meta"><span class="rate">⭐ أداة الطالب الأولى</span><span class="cta">احسب الآن</span></div></div></a>
+      <a class="card rv" data-cat="mufadala" data-keys="موسوعة اختصاصات أطلس تخصصات تخصص جامعة كليات فروع مهن رواتب" href="atlas.html"><div class="cover" style="background:linear-gradient(135deg,#fff1d6,#ffe0a3)"><span class="ticon a" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></span></div><div class="body"><h3>موسوعة الاختصاصات</h3><p>86 تخصصاً في 11 مجموعة، بحث وفلترة فورية</p><div class="meta"><span class="rate">⭐ 86 تخصصاً</span><span class="cta">اكتشف</span></div></div></a>
+      <a class="card rv" data-cat="svu" data-keys="افتراضية الجامعة الافتراضية svu تسجيل مواد امتحانات رسوم ترقيات معاهد" href="virtual-u.html"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#fff1d6)"><span class="ticon t" aria-hidden="true"><span class="tletters svu">SVU</span></span></div><div class="body"><h3>الجامعة الافتراضية</h3><p>دليلك للتسجيل والمواد والامتحانات خطوة بخطوة</p><div class="meta"><span class="rate">⭐ SVU</span><span class="cta">ادخل</span></div></div></a>
+      <a class="card rv" data-cat="open" data-keys="تعليم مفتوح مفتوح جامعة دمشق تسجيل قبول شهادة قديمة موظفين" href="open-education.html"><div class="cover" style="background:linear-gradient(135deg,#e8f6ee,#cdeed9)"><span class="ticon g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 4.8 7 4.2 4 4.8v13.7c3-.6 6 0 8 1.7 2-1.7 5-2.3 8-1.7V4.8c-3-.6-6 0-8 1.7z"/><path d="M12 6.5v13.7"/></svg></span></div><div class="body"><h3>التعليم المفتوح</h3><p>تخصصات وشروط ورسوم التعليم المفتوح</p><div class="meta"><span class="rate">⭐ شهادة معادلة</span><span class="cta">ادخل</span></div></div></a>
+      <div class="card rv" data-cat="mufadala" data-keys="بكالوريا حرة تسجيل طلبة أحرار علمي أدبي مهني نموذج استرشادي نماذج 2027 إنكليزية لائحة انتظار ورقيات قرار وزاري واتساب اتصال"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#ffe0a3)"><span class="ticon a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9 16 2 2 4-4.5"/></svg></span></div><div class="body"><h3>بكالوريا حرة</h3><p>ابعت «بكالوريا حرة» واتساب، منخبرك عند بدء التسجيل والورقيات</p><div class="card-actions"><a class="wa" href="https://wa.me/963999278956?text=%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7%20%D8%AD%D8%B1%D8%A9" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg width="22" height="22" style="display:block;margin:auto" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a><a class="call" href="tel:+963947627404" aria-label="اتصال" title="اتصال"><svg class="call-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 3.8h3.4l1.5 4.4-2.2 1.7a13.5 13.5 0 0 0 6.2 6.2l1.7-2.2 4.4 1.5v3.4a1.8 1.8 0 0 1-2 1.8C10.4 19.9 4.1 13.6 3.4 5.8a1.8 1.8 0 0 1 1.8-2Z"/></svg></a></div></div></div>
+      <div class="card rv" data-cat="mufadala" data-keys="تاسع حرة تسجيل طلبة أحرار نموذج استرشادي نماذج 2027 إنكليزية لائحة انتظار ورقيات قرار وزاري واتساب اتصال"><div class="cover" style="background:linear-gradient(135deg,#fff1d6,#ffe0a3)"><span class="ticon t" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 4v16"/><path d="M12.5 9h3.5M12.5 13h3.5"/></svg></span></div><div class="body"><h3>تاسع حرة</h3><p>ابعت «تاسع حرة» واتساب، منخبرك عند بدء التسجيل والورقيات</p><div class="card-actions"><a class="wa" href="https://wa.me/963999278956?text=%D8%AA%D8%A7%D8%B3%D8%B9%20%D8%AD%D8%B1%D8%A9" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg width="22" height="22" style="display:block;margin:auto" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a><a class="call" href="tel:+963947627404" aria-label="اتصال" title="اتصال"><svg class="call-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 3.8h3.4l1.5 4.4-2.2 1.7a13.5 13.5 0 0 0 6.2 6.2l1.7-2.2 4.4 1.5v3.4a1.8 1.8 0 0 1-2 1.8C10.4 19.9 4.1 13.6 3.4 5.8a1.8 1.8 0 0 1 1.8-2Z"/></svg></a></div></div></div>
+      <a class="card rv" data-cat="services" data-keys="تحميلات مركز التحميلات تحميل تطبيقات تطبيق جامعتي apk أندرويد جامعات الافتراضية" href="downloads.html"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#fff1d6)"><span class="ticon dl-apps" aria-hidden="true"><span class="dl-sticker jamiati"><img src="assets/jamiati-logo.png" alt="" loading="lazy" decoding="async" width="256" height="249"></span><span class="dl-sticker svu"><img src="assets/svu-logo.png" alt="" loading="lazy" decoding="async" width="256" height="211"></span></span></div><div class="body"><h3>مركز التحميلات</h3><p>تطبيقات الجامعات بمكان واحد</p><div class="meta"><span class="rate">⭐ جامعتي + الافتراضية</span><span class="cta">حمّل</span></div></div></a>
+      <a class="card rv" data-cat="courses english" data-keys="دورات مجانية تعلم كورسات كورس تدريب" href="free-courses.html"><span class="badge">أكثر من 60 دورة</span><div class="cover"><span class="ticon prog-cluster" aria-hidden="true"><span class="prog icdl"><b>ICDL</b></span><span class="prog w"><b>W</b></span><span class="prog x"><b>X</b></span><span class="prog pr"><b>Pr</b></span></span></div><div class="body"><h3>الدورات المجانية</h3><p>دورات تقوّي مهاراتك ولغتك من البيت</p><div class="meta"><span class="rate">⭐ تعلّم ذاتي</span><span class="cta">ابدأ</span></div></div></a>
+      <a class="card rv" data-cat="english" data-keys="انجليزي إنجليزية english لغة اختبار مستوى تحديد مستوى تعلم" href="english.html#en-test"><div class="cover" style="background:linear-gradient(135deg,#ffe4ec,#ffc9d9)"><span class="ticon r" aria-hidden="true"><span class="tletters en">EN</span></span></div><div class="body"><h3>اختبار اللغة الإنجليزية</h3><p>قيّم مستواك وتدرّب على أسئلة الاختبار</p><div class="meta"><span class="rate">⭐ تدريب يومي</span><span class="cta">اختبر نفسك</span></div></div></a>
+      <a class="card rv" data-cat="grants" data-keys="منح منحة دراسية ممولة سفر دراسة خارج" href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank" rel="noopener"><div class="cover" style="background:linear-gradient(135deg,#e6f7df,#cdeec0)"><span class="ticon g" aria-hidden="true"><span class="tar">منح</span></span></div><div class="body"><h3>المنح الدراسية</h3><p>منح ممولة وفرص دراسة تصلك أول بأول</p><div class="meta"><span class="rate">⭐ قناة واتساب</span><span class="cta">انضم</span></div></div></a>
+      <a class="card rv" data-cat="services" data-keys="سيرة ذاتية cv وظيفة عمل توظيف" href="cv.html"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#fff1d6)"><span class="ticon t" aria-hidden="true"><span class="tletters cv">CV</span></span></div><div class="body"><h3>أنشئ سيرتك الذاتية</h3><p>صورة وقوالب وتنزيل PDF بلا حساب</p><div class="meta"><span class="rate">⭐ عربي وإنكليزي</span><span class="cta">جرّب</span></div></div></a>
+      <a class="card rv" data-cat="services" data-keys="لابتوب كمبيوتر مواصفات جهاز تخصص pc رام معالج كرت شاشة شراء" href="laptop.html" data-click="💻 لابتوبك حسب تخصصك"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#fff1d6)"><span class="ticon a" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.8"/><path d="M3 19h18l-1.6-2.5H4.6z"/></svg></span></div><div class="body"><h3>لابتوبك حسب تخصصك</h3><p>اكتب اختصاصك واعرف مواصفات جهازك</p><div class="meta"><span class="rate">⭐ 86 تخصصاً</span><span class="cta">جرّب</span></div></div></a>
+      <a class="card rv" data-cat="services svu" data-keys="اشعارات إشعارات تنبيه قرارات نتائج جرس" href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener"><div class="cover" style="background:linear-gradient(135deg,#fff1d6,#ffd98a)"><span class="ticon a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span></div><div class="body"><h3>إشعاراتي</h3><p>تنبيه مباشر على هاتفك عند صدور أي قرار يهمك</p><div class="meta"><span class="rate">⭐ ثلاث بطاقات</span><span class="cta">فعّل</span></div></div></a>
+      <a class="card rv" data-cat="courses" data-keys="أسئلة شائعة استفسار مساعدة اسئلة" href="faq.html"><div class="cover" style="background:linear-gradient(135deg,#efe6ff,#ddccff)"><span class="ticon p" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5A2.6 2.6 0 1 1 12 13v1.5"/><path d="M12 17.5h.01"/></svg></span></div><div class="body"><h3>الأسئلة الشائعة</h3><p>إجابات سريعة عن أكثر ما يسأله الطلاب</p><div class="meta"><span class="rate">⭐ إرشاد أكاديمي</span><span class="cta">اقرأ</span></div></div></a>
     </div>
-    <div class="empty hide" id="empty">ما لقينا شي بهالاسم، جرّب كلمة تانية أو اختر تصنيفاً من فوق 🧭</div>
+    <div class="empty hide" id="empty" hidden role="status">ما لقينا شي بهالاسم، جرّب كلمة تانية أو اختر تصنيفاً من فوق 🧭</div>
   </section>
 
   <section class="stats rv" aria-label="أرقام المركز">
-    <div><b data-count="86">0</b><span>تخصصاً جامعياً</span></div>
-    <div><b data-count="61">0</b><span>دورة مجانية</span></div>
-    <div><b data-count="5000" data-suffix="+">0</b><span>طالب ساعدناهم</span></div>
-    <div><b data-count="5">0</b><span>قنوات واتساب</span></div>
+    <div><b data-count="86">86</b><span>تخصصاً جامعياً</span></div>
+    <div><b data-count="61">61</b><span>دورة مجانية</span></div>
+    <div><b data-count="5000" data-suffix="+">5,000+</b><span>طالب ساعدناهم</span></div>
+    <div><b data-count="5">5</b><span>قنوات واتساب</span></div>
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="ticker-in" id="tickerIn">
@@ -721,29 +998,37 @@ small,.sub,.footer-copy,.footer-made,.foot-copy,.lbl-small,.atl-badge,.en-opt-ba
   <section class="sec" id="channels">
     <div class="sec-head"><div><h2>قنواتي على واتساب 📣</h2><p>اختر قناتك وتابع الأخبار والقرارات أول بأول</p></div></div>
     <div class="ch-grid">
-      <a class="ch rv" href="https://whatsapp.com/channel/0029Vb85e73LSmbiWe2FnX2I" target="_blank" rel="noopener"><img src="assets/channels/svu.jpg" alt="تجمع طلاب الافتراضية SVU" loading="lazy" decoding="async"><div><b>تجمع طلاب الافتراضية SVU</b><span>كل ما يهم الطالب في مكان واحد</span></div><em>انضم</em></a>
-      <a class="ch rv" href="https://whatsapp.com/channel/0029Vb8MZUwBKfhvMzgUyV0p" target="_blank" rel="noopener"><img src="assets/channels/syrian.jpg" alt="التجمع الطلابي السوري" loading="lazy" decoding="async"><div><b>التجمع الطلابي السوري</b><span>من الإعدادي إلى الجامعة</span></div><em>انضم</em></a>
-      <a class="ch rv" href="https://whatsapp.com/channel/0029VajTL83GZNCiTd4Zz21Q" target="_blank" rel="noopener"><img src="assets/channels/altahhan.jpg" alt="مركز الطحان" loading="lazy" decoding="async"><div><b>مركز الطحان</b><span>جديد المركز وخدماته</span></div><em>انضم</em></a>
-      <a class="ch rv" href="https://whatsapp.com/channel/0029Vb9BWGOI7Be8Xq5ULu0k" target="_blank" rel="noopener"><img src="assets/channels/english.jpg" alt="اختبار اللغة الإنجليزية" loading="lazy" decoding="async"><div><b>اختبار اللغة الإنجليزية</b><span>أسئلة وتدريب يقوّي لغتك</span></div><em>انضم</em></a>
-      <a class="ch rv" href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank" rel="noopener"><img src="assets/channels/grants.jpg" alt="المنح الدراسية" loading="lazy" decoding="async"><div><b>المنح الدراسية</b><span>منح ممولة وفرص دراسة</span></div><em>انضم</em></a>
+      <a class="ch rv" href="https://whatsapp.com/channel/0029Vb85e73LSmbiWe2FnX2I" target="_blank" rel="noopener"><img src="assets/channels/svu.jpg" alt="تجمع طلاب الافتراضية SVU" loading="lazy" decoding="async" width="320" height="320"><div><b>تجمع طلاب الافتراضية SVU</b><span>كل ما يهم الطالب في مكان واحد</span></div><em>انضم</em></a>
+      <a class="ch rv" href="https://whatsapp.com/channel/0029Vb8MZUwBKfhvMzgUyV0p" target="_blank" rel="noopener"><img src="assets/channels/syrian.jpg" alt="التجمع الطلابي السوري" loading="lazy" decoding="async" width="320" height="320"><div><b>التجمع الطلابي السوري</b><span>من الإعدادي إلى الجامعة</span></div><em>انضم</em></a>
+      <a class="ch rv" href="https://whatsapp.com/channel/0029VajTL83GZNCiTd4Zz21Q" target="_blank" rel="noopener"><img src="assets/channels/altahhan.jpg" alt="مركز الطحان" loading="lazy" decoding="async" width="320" height="320"><div><b>مركز الطحان</b><span>جديد المركز وخدماته</span></div><em>انضم</em></a>
+      <a class="ch rv" href="https://whatsapp.com/channel/0029Vb9BWGOI7Be8Xq5ULu0k" target="_blank" rel="noopener"><img src="assets/channels/english.jpg" alt="اختبار اللغة الإنجليزية" loading="lazy" decoding="async" width="320" height="320"><div><b>اختبار اللغة الإنجليزية</b><span>أسئلة وتدريب يقوّي لغتك</span></div><em>انضم</em></a>
+      <a class="ch rv" href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank" rel="noopener"><img src="assets/channels/grants.jpg" alt="المنح الدراسية" loading="lazy" decoding="async" width="320" height="320"><div><b>المنح الدراسية</b><span>منح ممولة وفرص دراسة</span></div><em>انضم</em></a>
     </div>
       <a class="bot-btn rv" href="https://t.me/TahhanCenterBot" target="_blank" rel="noopener"><span class="bot-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><span><b>بوت مركز الطحان على تيليغرام</b><span>كل أدوات الطالب بمحادثة وحدة</span></span><em>افتح البوت</em></a>
   </section>
 
   <section class="sec" id="services">
-    <div class="sec-head"><div><h2>خدمات 🤝</h2><p>للتواصل ومعرفة كل شيء عبر واتساب 0999278956</p></div></div>
+    <div class="sec-head"><div><h2>خدمات المركز الإضافية 🤝</h2><p>خدمات مساندة بجانب أدوات الطالب — للتواصل واتساب 0999278956</p></div></div>
     <div class="grid">
-      <a class="card rv" href="passport.html"><div class="cover"><img src="assets/services/passport-abroad.webp" alt="جواز سفر للمغترب" loading="lazy" decoding="async"></div><div class="body"><h3>جواز قريبك المغترب</h3><p>احجز جواز قريبك برا سوريا وانت بمكانك</p><div class="meta"><span class="rate">⭐ للاستعلام والحجز</span><span class="cta">اضغط واستفد من الخدمة</span></div></div></a>
-      <a class="card rv" href="https://wa.me/963999278956" target="_blank" rel="noopener"><div class="cover"><img src="assets/services/whatsapp-consult.webp" alt="استشارة واتساب" loading="lazy" decoding="async"></div><div class="body"><h3>استشارة طالب</h3><p>محتار بتخصصك أو مفاضلتك؟ راسلنا واتساب</p><div class="meta"><span class="rate">⭐ رد سريع</span><span class="cta">اضغط واستفد من الخدمة</span></div></div></a>
-      <a class="card rv" href="https://wa.me/963960928892?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D8%A7%D8%AA%20%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9" target="_blank" rel="noopener"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#a9dec4)"><img src="assets/cctv-camera-real.webp" alt="كاميرا مراقبة" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy" decoding="async"></div><div class="body"><h3>تركيب كاميرات مراقبة</h3><p>لبيتك أو محلك، استفسر واتساب</p><div class="meta"><span class="rate">⭐ للاستعلام</span><span class="cta">اضغط واستفد من الخدمة</span></div></div></a>
-      <a class="card rv" href="#" onclick="openFares(event)" data-click="📚 تأمين محاضرات طلاب الجامعة"><div class="cover" style="background:linear-gradient(135deg,#0e6b4e,#2e8b6c);display:flex;align-items:center;justify-content:center"><img class="stk" src="assets/stickers/lectures.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>تأمين محاضرات طلاب الجامعة</h3><p>عبر مكتبة الفارس – جسرين، للتواصل واتساب 0959933016</p><div class="meta"><span class="rate">⭐ للاستعلام</span><span class="cta">اضغط واستفد من الخدمة</span></div></div></a>
+      <a class="card rv" data-cat="services" data-keys="جواز سفر حجز مغترب فوري مستعجل بطيء" href="passport.html"><span class="badge">خدمة المركز</span><div class="cover"><span class="ticon svc svc-book" aria-hidden="true"><img class="book-passport" src="assets/passport-syrian.webp" alt="" loading="lazy" decoding="async" width="320" height="482"></span></div><div class="body"><h3>حجز جواز السفر</h3><p>خدمة الجواز إلك ولقريبك المغترب من سوريا</p><div class="meta"><span class="rate">⭐ خدمة عن بعد</span><span class="cta">استفسر</span></div></div></a>
+      <a class="card rv" href="passport.html"><div class="cover"><span class="ticon svc svc-passport" aria-hidden="true"><span class="orbit"></span><span class="globe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5S9.5 5.8 12 3.5z"/></svg></span><img class="passport-img" src="assets/passport-syrian.webp" alt="" loading="lazy" decoding="async" width="320" height="482"><span class="plane"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span></span></div><div class="body"><h3>جواز قريبك المغترب</h3><p>احجز جواز قريبك برا سوريا وانت بمكانك</p><div class="meta"><span class="rate">⭐ للاستعلام والحجز</span><span class="cta">اضغط واستفد من الخدمة</span></div></div></a>
+      <a class="card rv" href="https://wa.me/963999278956" target="_blank" rel="noopener"><div class="cover"><span class="ticon svc svc-consult" aria-hidden="true"><svg class="wa-sticker" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" style="fill:#25D366;stroke:#fff;stroke-width:1.15;stroke-linejoin:round;paint-order:stroke fill"/></svg><span class="student"><img src="assets/student-consult.webp" alt="" width="360" height="417" loading="lazy" decoding="async"></span></span></div><div class="body"><h3>استشارة طالب</h3><p>محتار بتخصصك أو مفاضلتك؟ راسلنا واتساب</p><div class="meta"><span class="rate">⭐ رد سريع</span><span class="cta">اضغط واستفد من الخدمة</span></div></div></a>
+      <a class="card rv" href="https://wa.me/963960928892?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D8%A7%D8%AA%20%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9" target="_blank" rel="noopener"><div class="cover"><span class="ticon svc svc-cctv" aria-hidden="true"><img class="svc-img" src="assets/cctv-camera-real.webp" alt="" loading="lazy" decoding="async" width="800" height="380"></span></div><div class="body"><h3>تركيب كاميرات مراقبة</h3><p>لبيتك أو محلك، استفسر واتساب</p><div class="meta"><span class="rate">⭐ للاستعلام</span><span class="cta">اضغط واستفد من الخدمة</span></div></div></a>
+      <a class="card rv" href="#" onclick="openFares(event)" data-click="📚 تأمين محاضرات طلاب الجامعة"><div class="cover"><span class="ticon svc svc-lectures" aria-hidden="true"><svg viewBox="0 0 140 98"><g  transform="rotate(-11 70 52)"><rect x="43" y="14" width="54" height="70" rx="7" fill="#ffffff" stroke="#f5b301" stroke-width="2.6" style="fill:#ffffff;stroke:#f5b301;stroke-width:2.6"/><rect x="43" y="14" width="54" height="70" rx="7" fill="none" stroke="#fff" stroke-width="5" opacity=".55" style="fill:none;stroke:#fff;stroke-width:5;opacity:.55"/><path d="M43 21a7 7 0 0 1 7-7h40a7 7 0 0 1 7 7v4H43z" fill="#fff3c4" style="fill:#fff3c4"/><path d="M52 34h36M52 43h36M52 52h28" stroke="#c3d4ca" stroke-width="3" stroke-linecap="round" style="stroke:#c3d4ca;stroke-width:3"/></g><g  transform="rotate(11 70 52)"><rect x="43" y="14" width="54" height="70" rx="7" fill="#ffffff" stroke="#f5b301" stroke-width="2.6" style="fill:#ffffff;stroke:#f5b301;stroke-width:2.6"/><rect x="43" y="14" width="54" height="70" rx="7" fill="none" stroke="#fff" stroke-width="5" opacity=".55" style="fill:none;stroke:#fff;stroke-width:5;opacity:.55"/><path d="M43 21a7 7 0 0 1 7-7h40a7 7 0 0 1 7 7v4H43z" fill="#fff3c4" style="fill:#fff3c4"/><path d="M52 34h36M52 43h36M52 52h28" stroke="#c3d4ca" stroke-width="3" stroke-linecap="round" style="stroke:#c3d4ca;stroke-width:3"/></g><g  transform="rotate(0 70 52)"><rect x="43" y="14" width="54" height="70" rx="7" fill="#ffffff" stroke="#f5b301" stroke-width="2.6" style="fill:#ffffff;stroke:#f5b301;stroke-width:2.6"/><rect x="43" y="14" width="54" height="70" rx="7" fill="none" stroke="#fff" stroke-width="5" opacity=".55" style="fill:none;stroke:#fff;stroke-width:5;opacity:.55"/><path d="M43 21a7 7 0 0 1 7-7h40a7 7 0 0 1 7 7v4H43z" fill="#fff3c4" style="fill:#fff3c4"/><rect x="52" y="26" width="36" height="7" rx="3.5" fill="#f5b301" style="fill:#f5b301"/><text x="70" y="31.6" text-anchor="middle" font-size="6.4" font-weight="900" fill="#0b3527" font-family="Alexandria,Cairo,sans-serif" style="fill:#0b3527">محاضرات</text><path d="M52 42h36M52 50h36M52 58h26" stroke="#9db8ab" stroke-width="3" stroke-linecap="round" style="stroke:#9db8ab;stroke-width:3"/><circle cx="84" cy="66" r="7" fill="#0e6b4e" stroke="#ffd84d" stroke-width="2" style="fill:#0e6b4e;stroke:#ffd84d;stroke-width:2"/><path d="M80.8 66.2l2.2 2.2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="fill:none;stroke:#fff;stroke-width:1.8"/></g></svg></span></div><div class="body"><h3>تأمين محاضرات طلاب الجامعة</h3><p>عبر مكتبة الفارس – جسرين، للتواصل واتساب 0959933016</p><div class="meta"><span class="rate">⭐ للاستعلام</span><span class="cta">اضغط واستفد من الخدمة</span></div></div></a>
 
-      <a class="card rv" href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#a9dec4)"><img class="stk" src="assets/stickers/activate.webp" alt="" loading="lazy" decoding="async"></div><div class="body"><h3>تفعيل الإشعارات</h3><p>مجانية بضغطة، وطلاب الافتراضية وتجمع الطلاب بكود</p><div class="meta"><span class="rate">⭐ على هاتفك</span><span class="cta">اضغط واستفد من الخدمة</span></div></div></a>
+      <a class="card rv" href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener"><div class="cover" style="background:linear-gradient(135deg,#dff3e8,#a9dec4)"><span class="ticon a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><path d="M18.5 3.5a5 5 0 0 1 2 3"/></svg></span></div><div class="body"><h3>تفعيل الإشعارات</h3><p>مجانية بضغطة، وطلاب الافتراضية وتجمع الطلاب بكود</p><div class="meta"><span class="rate">⭐ على هاتفك</span><span class="cta">اضغط واستفد من الخدمة</span></div></div></a>
     </div>
   </section>
 
+  <section class="about rv" id="about" aria-label="من نحن">
+    <h2>من نحن — مركز الطحان 🎓</h2>
+    <p>مركز الطحان خدمة إرشاد أكاديمي للطالب السوري من التاسع والبكالوريا حتى الجامعة وما بعدها: مفاضلات وتخصصات، جامعة افتراضية وتعليم مفتوح، دورات مجانية ومنح، وقنوات متابعة وإشعارات قرارات. هدفنا تختصر عليك الدوران وتوصلك المعلومة الصحيحة بوقتها.</p>
+    <a class="about-cta" href="https://wa.me/963999278956" target="_blank" rel="noopener" data-click="💬 من نحن: استشارة واتساب">محتار؟ استشيرنا واتساب 0999278956</a>
+    <button type="button" class="about-cta about-share" data-share data-click="📤 مشاركة الموقع">📤 شارك مركز الطحان مع رفيقك الطالب</button>
+  </section>
+
   <footer>
-    <div class="foot-brand"><img src="assets/logo-icon.png" alt="شعار مركز الطحان" loading="lazy" decoding="async"><b>مركز الطحان</b></div>
+    <div class="foot-brand"><img src="assets/logo-icon.png" alt="شعار مركز الطحان" loading="lazy" decoding="async" width="384" height="384"><b>مركز الطحان</b></div>
     <div class="foot-cols"><nav class="foot-col" aria-label="روابط مهمة"><h3>روابط مهمة</h3><a href="index.html">الرئيسية</a><a href="calculator.html">المفاضلة</a><a href="atlas.html">موسوعة الاختصاصات</a><a href="quiz.html">بوصلة الميول</a><a href="virtual-u.html">الجامعة الافتراضية</a><a href="open-education.html">التعليم المفتوح</a><a href="free-courses.html">الدورات المجانية</a><a href="downloads.html">مركز التحميلات</a><a href="english.html">تعلم الإنكليزية</a></nav><nav class="foot-col" aria-label="الدعم والقنوات"><h3>الدعم والقنوات</h3><a href="faq.html">الأسئلة الشائعة</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">الشروط والأحكام</a><a href="https://whatsapp.com/channel/0029Vb85e73LSmbiWe2FnX2I" target="_blank" rel="noopener">تجمع طلاب الافتراضية SVU</a><a href="https://whatsapp.com/channel/0029Vb8MZUwBKfhvMzgUyV0p" target="_blank" rel="noopener">التجمع الطلابي السوري</a><a href="https://whatsapp.com/channel/0029VajTL83GZNCiTd4Zz21Q" target="_blank" rel="noopener">مركز الطحان</a><a href="https://whatsapp.com/channel/0029Vb9BWGOI7Be8Xq5ULu0k" target="_blank" rel="noopener">اختبار اللغة الإنجليزية</a><a href="https://whatsapp.com/channel/0029Vb7yT0jC6ZvagEWWVQ1D" target="_blank" rel="noopener">المنح الدراسية</a></nav></div>
     <div class="foot-contact">
       <a class="foot-btn wa" href="https://wa.me/963999278956" target="_blank" rel="noopener" aria-label="للاستعلام والحجز واتساب 0999278956"><span>💬 واتساب</span><b dir="ltr">0999278956</b></a>
@@ -770,12 +1055,12 @@ small,.sub,.footer-copy,.footer-made,.foot-copy,.lbl-small,.atl-badge,.en-opt-ba
 <div class="popmenu" id="popmenu" aria-hidden="true">
   <h3>وين بدك تروح؟ 🧭</h3>
   <div class="pop-grid">
-    <a href="virtual-u.html"><span class="ic"><img class="svu-tahhan-ic" src="assets/svu-logo-tahhan.png" alt="" loading="lazy" decoding="async"></span><span class="lbl">الافتراضية</span></a>
-    <a href="open-education.html"><span class="ic"><img class="stk" src="assets/stickers/open.webp" alt="" loading="lazy" decoding="async"></span><span class="lbl">التعليم المفتوح</span></a>
-    <a href="atlas.html"><span class="ic"><img class="stk" src="assets/stickers/atlas.webp" alt="" loading="lazy" decoding="async"></span><span class="lbl">موسوعة الاختصاصات</span></a>
-    <a href="calculator.html"><span class="ic"><img class="stk" src="assets/stickers/calc.webp" alt="" loading="lazy" decoding="async"></span><span class="lbl">حاسبة المفاضلة</span></a>
-    <a href="free-courses.html"><span class="ic"><img class="stk" src="assets/stickers/freecourses.webp" alt="" loading="lazy" decoding="async"></span><span class="lbl">دورات مجانية</span></a>
-    <a href="#channels"><span class="ic"><img class="stk" src="assets/stickers/channels.webp" alt="" loading="lazy" decoding="async"></span><span class="lbl">قنواتي</span></a>
+    <a href="virtual-u.html"><span class="ic"><img class="svu-tahhan-ic" src="assets/svu-logo-tahhan.png" alt="" loading="lazy" decoding="async" width="587" height="640"></span><span class="lbl">الافتراضية</span></a>
+    <a href="open-education.html"><span class="ic"><img class="stk" src="assets/stickers/open.webp" alt="" loading="lazy" decoding="async" width="320" height="320"></span><span class="lbl">التعليم المفتوح</span></a>
+    <a href="atlas.html"><span class="ic"><img class="stk" src="assets/stickers/atlas.webp" alt="" loading="lazy" decoding="async" width="320" height="320"></span><span class="lbl">موسوعة الاختصاصات</span></a>
+    <a href="calculator.html"><span class="ic"><img class="stk" src="assets/stickers/calc.webp" alt="" loading="lazy" decoding="async" width="320" height="320"></span><span class="lbl">حاسبة المفاضلة</span></a>
+    <a href="free-courses.html"><span class="ic"><img class="stk" src="assets/stickers/freecourses.webp" alt="" loading="lazy" decoding="async" width="320" height="320"></span><span class="lbl">دورات مجانية</span></a>
+    <a href="#channels"><span class="ic"><img class="stk" src="assets/stickers/channels.webp" alt="" loading="lazy" decoding="async" width="320" height="320"></span><span class="lbl">قنواتي</span></a>
     <button type="button" id="popInstall" class="wide"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="lbl">ثبّت التطبيق</span></button>
   </div>
 </div>
@@ -788,13 +1073,13 @@ small,.sub,.footer-copy,.footer-made,.foot-copy,.lbl-small,.atl-badge,.en-opt-ba
   </div>
 </div>
 
-<a class="wa-float" data-click="💬 زر واتساب العائم" href="https://wa.me/963999278956" target="_blank" rel="noopener" aria-label="تواصل مع مركز الطحان واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.6L4 29l7.7-2c1.3.7 2.8 1 4.3 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.4 0-2.8-.4-4-1.1l-.3-.2-3 .8.8-2.9-.2-.3c-.8-1.3-1.3-2.8-1.3-4.3C8 11.4 11.6 7.9 16 7.9s8 3.5 8 7.8-3.6 9-8 9zm4.4-6.6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-2.2-1.1-3.7-2.4-4.9-4.3-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.7-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.2 2.3 3 4.1 5.5 5.3 1.7.8 2.4.9 3.2.7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/></svg></a>
-<nav class="glassbar" aria-label="التنقل الرئيسي">
+<a class="wa-float" data-click="💬 زر واتساب العائم" href="https://wa.me/963999278956" target="_blank" rel="noopener" aria-label="تواصل مع مركز الطحان واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="wa-bubble" d="M20.6 11.6a8.6 8.6 0 0 1-12.5 7.6L3.4 20.6l1.5-4.5A8.6 8.6 0 1 1 20.6 11.6z"/><path class="wa-phone" d="M9.1 9.3c.4 2.4 2.8 4.8 5.2 5.2l1-1.5 2.5 1c-.3 1.2-1.3 2-2.6 1.9C10.9 15.6 8.2 12.9 7.9 8.6 7.8 7.3 8.6 6.3 9.8 6l1 2.5z"/></svg></a>
+<nav class="glassbar" id="glassbar" aria-label="التنقل الرئيسي"><span class="gb-lens" aria-hidden="true"></span>
   <a href="#" class="on"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>الرئيسية</a>
-  <a href="#channels"><span class="ic"><img class="stk" src="assets/stickers/channels.webp" alt="" loading="lazy" decoding="async"></span>قنواتي</a>
+  <a href="#channels"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a8 8 0 0 1 15 0M7 14a5.2 5.2 0 0 1 10 0"/><circle cx="12" cy="17.6" r="1.5" fill="currentColor" stroke="none"/></svg></span>قنواتي</a>
   <button class="fab" id="fab" type="button" aria-label="افتح قائمة الأقسام" aria-expanded="false">＋</button>
-  <a href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener"><span class="ic"><img class="stk" src="assets/stickers/mybell.webp" alt="" loading="lazy" decoding="async"></span>إشعاراتي</a>
-  <a href="#services"><span class="ic"><img class="stk" src="assets/stickers/center.webp" alt="" loading="lazy" decoding="async"></span>خدماتي</a>
+  <a href="https://altahhanpush.web.app/?activate=free" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-1.5 2.8h15L18 16z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>إشعاراتي</a>
+  <a href="#services"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V5.8A2.8 2.8 0 0 1 11.8 3h.4A2.8 2.8 0 0 1 15 5.8v1.7M3 13h18"/></svg></span>خدماتي</a>
 </nav>
 
 <div class="sheet" id="installSheet" role="dialog" aria-hidden="true">
@@ -824,7 +1109,7 @@ function applyFilter(){
     c.classList.toggle('hide',!(okCat&&okQ));
     if(okCat&&okQ)shown++;
   });
-  $('#empty').classList.toggle('hide',shown>0);
+  const searching=q.length>0||cat!=='all';const em=$('#empty');em.classList.toggle('hide',!(searching&&shown===0));em.hidden=!(searching&&shown===0);
   return shown;
 }
 $('#cats').addEventListener('click',e=>{
@@ -867,7 +1152,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
     const end=+el.dataset.count,suf=el.dataset.suffix||'';
     if(reduced){el.textContent=end.toLocaleString('en')+suf;return}
     const t0=performance.now();
-    (function step(t){const p=Math.min(1,(t-t0)/1300),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en')+suf;if(p<1)requestAnimationFrame(step)})(t0);
+    (function step(t){const p=Math.min(1,(t-t0)/1300),v=Math.round(end*(0.7+0.3*(1-Math.pow(1-p,3))));el.textContent=v.toLocaleString('en')+suf;if(p<1)requestAnimationFrame(step)})(t0);
   });
 }),{threshold:.14});
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
@@ -958,6 +1243,17 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape')document.querySelectorAll('.social-item.open').forEach(function(i){i.classList.remove('open');i.querySelector('[data-social]').setAttribute('aria-expanded','false')});
 });
+</script>
+
+<script>
+/* Liquid-glass lens for bottom nav (Prompt Motion inspired, vanilla) */
+(function(){var bar=document.getElementById('glassbar');if(!bar)return;var lens=bar.querySelector('.gb-lens');var links=[].slice.call(bar.querySelectorAll('a'));var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function move(a,animate){if(!a||!lens)return;var br=bar.getBoundingClientRect(),r=a.getBoundingClientRect();lens.style.width=r.width+'px';lens.style.transform='translateX('+(r.left-br.left)+'px)';if(animate&&!reduced&&lens.animate){lens.animate([{scale:'1 1'},{scale:'1.18 .9',offset:.45},{scale:'1 1'}],{duration:560,easing:'cubic-bezier(.22,1.25,.32,1)'})}}
+function current(){return bar.querySelector('a.on')||links[0]}
+requestAnimationFrame(function(){move(current(),false)});
+addEventListener('resize',function(){move(current(),false)},{passive:true});
+links.forEach(function(a){a.addEventListener('click',function(){links.forEach(function(x){x.classList.remove('on')});a.classList.add('on');move(a,true)})});
+})();
 </script>
 </body>
 </html>

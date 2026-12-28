@@ -58,6 +58,21 @@ function geoOf(req) {
   };
 }
 const SEP = '\u0001';
+/* تصنيف الحدث: page=مشاهدة صفحة، internal=نقرة داخلية (أسئلة/التالي/فلاتر)، main=أداة/خدمة مهمة.
+   البيانات القديمة بلا بادئة: تُصنَّف داخلية إن طابقت أنماط الضوضاء المعروفة. */
+function categoryOf(name) {
+  if (name.startsWith('📄 صفحة:')) return 'page';
+  if (name.startsWith('⚙️ داخلي:')) return 'internal';
+  if (/^(التالي|السابق|إعادة المحاولة|حاول مجدداً|إنهاء|تخطي|التالي ←|→ التالي)$/.test(name)) return 'internal';
+  if (/^[A-Za-z0-9 ,.'?!:;()\/-]+$/.test(name) && name.includes(' ')) return 'internal'; // خيارات أسئلة إنجليزية قديمة
+  return 'main';
+}
+function deviceOf(req) {
+  const ua = String((req.headers || {})['user-agent'] || '');
+  if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
+  if (/Mobi|Android|iPhone|iPod/i.test(ua)) return 'mobile';
+  return 'desktop';
+}
 async function handleClicks(req, res, url) {
   if (req.method === 'POST') {
     if (await rateLimit('clicks:' + clientIp(req), 120, 60)) { sendJson(res, 429, { error: 'too many' }); return; }
@@ -71,14 +86,17 @@ async function handleClicks(req, res, url) {
     if (!entries.length) { sendJson(res, 200, { ok: true, ignored: true }); return; }
     /* عدّ إجمالي فقط: دولة/محافظة/مدينة تقريبية وساعة دمشق، بلا IP ولا أي معرّف شخصي */
     const day = damascusDay(), hour = damascusHour(), geo = geoOf(req);
-    const kMain = 'clicks:' + day, kGeo = 'clicks-geo:' + day, kHour = 'clicks-hour:' + day;
+    const kMain = 'clicks:' + day, kGeo = 'clicks-geo:' + day, kHour = 'clicks-hour:' + day, kDev = 'clicks-dev:' + day;
+    const device = deviceOf(req);
+    const totalCount = entries.reduce((a, [, c]) => a + c, 0);
     const pipe = redis.pipeline();
     entries.forEach(([n, c]) => {
       pipe.hincrby(kMain, n, c);
       pipe.hincrby(kGeo, [n, geo.country, geo.region, geo.city].join(SEP), c);
       pipe.hincrby(kHour, n + SEP + hour, c);
     });
-    [kMain, kGeo, kHour].forEach((k) => pipe.expire(k, 370 * 24 * 3600));
+    pipe.hincrby(kDev, device, totalCount);
+    [kMain, kGeo, kHour, kDev].forEach((k) => pipe.expire(k, 370 * 24 * 3600));
     await pipe.exec();
     noStore(res);
     sendJson(res, 200, { ok: true });
@@ -97,11 +115,21 @@ async function handleClicks(req, res, url) {
       if (days[days.length - 1] >= to || days.length > 92) break;
     }
     if (days.length > 92) { sendJson(res, 400, { error: 'range too large' }); return; }
-    const [mainH, geoH, hourH] = await Promise.all([
+    const prevDays = days.map((d) => {
+      const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - days.length);
+      return t.toISOString().slice(0, 10);
+    });
+    const [mainH, geoH, hourH, devH, prevH] = await Promise.all([
       Promise.all(days.map((d) => redis.hgetall('clicks:' + d).catch(() => null))),
       Promise.all(days.map((d) => redis.hgetall('clicks-geo:' + d).catch(() => null))),
       Promise.all(days.map((d) => redis.hgetall('clicks-hour:' + d).catch(() => null))),
+      Promise.all(days.map((d) => redis.hgetall('clicks-dev:' + d).catch(() => null))),
+      Promise.all(prevDays.map((d) => redis.hgetall('clicks:' + d).catch(() => null))),
     ]);
+    const devices = {};
+    devH.forEach((h) => { if (h) Object.entries(h).forEach(([k, c]) => { devices[k] = (devices[k] || 0) + (Number(c) || 0); }); });
+    const prevByName = {};
+    prevH.forEach((h) => { if (h) Object.entries(h).forEach(([n, c]) => { prevByName[n] = (prevByName[n] || 0) + (Number(c) || 0); }); });
     const byName = {};
     const rowOf = (name) => byName[name] || (byName[name] = {
       name, count: 0, geo: {}, hours: new Array(24).fill(0), knownGeo: 0, knownHour: 0,
@@ -133,6 +161,7 @@ async function handleClicks(req, res, url) {
     const rows = Object.values(byName)
       .map((r) => ({
         name: r.name, count: r.count, hours: r.hours,
+        category: categoryOf(r.name), prevCount: prevByName[r.name] || 0,
         knownGeo: r.knownGeo, knownHour: r.knownHour,
         geo: Object.values(r.geo).sort((a, b) => b.count - a.count),
       }))
@@ -148,9 +177,16 @@ async function handleClicks(req, res, url) {
       });
     });
     noStore(res);
+    const mainRows = rows.filter((r) => r.category !== 'internal');
     sendJson(res, 200, {
       from, to,
-      total: rows.reduce((sum, r) => sum + r.count, 0),
+      total: mainRows.reduce((sum, r) => sum + r.count, 0),
+      internalTotal: rows.filter((r) => r.category === 'internal').reduce((sum, r) => sum + r.count, 0),
+      pageviews: rows.filter((r) => r.category === 'page').reduce((sum, r) => sum + r.count, 0),
+      prevTotal: Object.entries(prevByName)
+        .filter(([n]) => categoryOf(n) !== 'internal')
+        .reduce((sum, [, c]) => sum + c, 0),
+      devices,
       rows, hours,
       geo: Object.values(geoTotals).sort((a, b) => b.count - a.count),
     });

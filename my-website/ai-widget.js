@@ -180,6 +180,22 @@ html:root[data-theme="dark"] .ai-peek{background:#10231c;color:#bff3dd}
 .ai-fab.peek-left .ai-peek{left:auto;right:56px;border-radius:16px 16px 5px 16px;transform-origin:right bottom}
 .ai-fab.edge-right .ai-fab-label{transform:translateX(-26%)}
 @media(prefers-reduced-motion:reduce){.ai-fab.dragging .ai-fab-icon .ai-orb{transform:none}}
+/* ===== Aurora orb face: rotating green/gold gradients, gold halo, eyes only (no mouth) ===== */
+.ai-orb{background:radial-gradient(circle at 35% 28%,#177a58,#0b4530 60%,#041f15)!important;isolation:isolate}
+.ai-orb::before{content:'';position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(ellipse 55% 38% at 30% 28%,rgba(45,212,191,.85),transparent 70%),radial-gradient(ellipse 50% 36% at 72% 74%,rgba(245,179,1,.8),transparent 70%),radial-gradient(ellipse 42% 30% at 76% 26%,rgba(126,226,184,.7),transparent 70%),radial-gradient(ellipse 40% 30% at 24% 78%,rgba(14,165,164,.65),transparent 70%);filter:blur(5px);animation:aiAuroraSpin 11s linear infinite;z-index:0}
+@keyframes aiAuroraSpin{to{transform:rotate(360deg)}}
+.ai-orb::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 32% 22%,rgba(255,255,255,.5),transparent 55%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);z-index:1;pointer-events:none}
+.ai-orb .noise,.ai-orb .grain{display:none}
+.ai-smile{display:none!important}
+.ai-orb .eyes{z-index:10;animation:aiLook 6.5s ease-in-out infinite}
+@keyframes aiLook{0%,100%{transform:translate(0,-3px)}25%{transform:translate(2.5px,-4px)}55%{transform:translate(-2.5px,-2px)}}
+.ai-orb .eye{width:8px;height:13px;background:#fff;box-shadow:0 1px 3px rgba(2,24,16,.45)}
+.ai-chat-header .ai-orb .eye{width:4.5px;height:7px}
+.ai-fab-icon::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(245,179,1,.75);animation:aiHalo 3.2s ease-out infinite;pointer-events:none}
+@keyframes aiHalo{0%{transform:scale(.88);opacity:.75}70%,100%{transform:scale(1.28);opacity:0}}
+.ai-orb.listening{box-shadow:0 0 0 2px rgba(245,179,1,.8),0 0 26px 8px rgba(245,179,1,.45)!important}
+@media(prefers-reduced-motion:reduce){.ai-orb::before,.ai-orb .eyes,.ai-fab-icon::after{animation:none!important}}
+
 `;
 
   var HTML = `<!-- ===== AI Chat Widget ===== -->
@@ -190,7 +206,7 @@ html:root[data-theme="dark"] .ai-peek{background:#10231c;color:#bff3dd}
       <svg class="noise" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg"><filter id="aiFabNoise"><feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#aiFabNoise)"/></svg>
       <svg class="grain" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg"><filter id="aiFabGrain"><feTurbulence type="fractalNoise" baseFrequency="3.2" numOctaves="1" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#aiFabGrain)"/></svg>
       <span class="shine"></span><span class="shadow"></span>
-      <span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye r"></span></span><span class="ai-smile" aria-hidden="true"></span>
+      <span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye r"></span></span>
     </div><span class="ai-spark" aria-hidden="true"></span>
     <span class="ai-fab-dot" aria-hidden="true"></span>
     <span class="ai-fab-badge" id="aiBadge" aria-hidden="true">1</span>
