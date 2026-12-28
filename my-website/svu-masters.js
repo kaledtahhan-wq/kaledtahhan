@@ -127,7 +127,9 @@ var root=document.getElementById('enMasters');if(!root)return;
 var listEl=document.getElementById('enMastersList'),examEl=document.getElementById('enMastersExam');
 var filter='all',timer=null,state=null;
 function done(){try{return JSON.parse(localStorage.getItem('tahhan-masters')||'{}');}catch(e){return{};}}
-function renderList(){
+function setExamMode(on){var sec=root.closest?root.closest('section,.program-section'):null;if(sec)sec.classList.toggle('enm-exam-active',!!on);root.classList.toggle('enm-exam-active',!!on);}
+function scrollToExam(){var sc=examEl.closest?examEl.closest('.mapp-sheet-body'):null;requestAnimationFrame(function(){if(sc){var top=examEl.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-2;sc.scrollTo({top:Math.max(top,0),behavior:'auto'});}else examEl.scrollIntoView({block:'start'});});}
+function renderList(){setExamMode(false);
   var d=done(),doneCount=Object.keys(d).length,html='';
   html+='<div class="enm-head"><h3>🎓 اختبار إنكليزية للماجستير SVU</h3><p>28 اختباراً · كل اختبار 40 سؤالاً · 50 دقيقة · 100 علامة</p>';
   html+='<p class="enm-prog">أنجزت '+doneCount+' من 28 اختباراً</p>';
@@ -143,7 +145,7 @@ function renderList(){
 }
 function startExam(num){
   state={exam:buildExam(num),i:0,score:0,left:50*60,answered:false};
-  listEl.style.display='none';examEl.style.display='';
+  setExamMode(true);listEl.style.display='none';examEl.style.display='';
   clearInterval(timer);
   timer=setInterval(function(){state.left--;var t=document.getElementById('enmTimer');
     if(t)t.textContent=fmt(state.left);if(state.left<=0)finish();},1000);
@@ -156,11 +158,13 @@ function renderQ(){
     '<span>Exam '+state.exam.num+'</span><span id="enmTimer">⏱ '+fmt(state.left)+'</span></div>'+
     '<div class="enm-bar"><i style="width:'+((state.i)/40*100)+'%"></i></div>'+
     '<p class="enm-meta" dir="ltr">Question '+(state.i+1)+' of 40 · '+q.cat+'</p>'+
-    '<h4 class="enm-q" dir="ltr">'+q.q+'</h4><div class="enm-opts" dir="ltr">'+
+    '<h4 class="enm-q" dir="ltr">'+q.q+'</h4>'+
+    '<div class="enm-expl" id="enmExpl" style="display:none"></div><div class="enm-opts" dir="ltr">'+
     q.options.map(function(o,idx){return '<button type="button" class="enm-opt" data-enm-opt="'+idx+'"><b>'+'ABCD'[idx]+'</b> '+o+'</button>';}).join('')+
-    '</div><div class="enm-expl" id="enmExpl" style="display:none"></div>'+
+    '</div>'+
     '<button type="button" class="btn btn-primary enm-next" data-enm-next style="display:none">'+(state.i===39?'إنهاء وعرض النتيجة':'السؤال التالي ←')+'</button>';
   state.answered=false;
+  scrollToExam();
 }
 function answer(idx){
   if(state.answered)return;state.answered=true;
@@ -170,16 +174,17 @@ function answer(idx){
   btns.forEach(function(b,j){b.disabled=true;if(j===q.answer)b.classList.add('ok');else if(j===idx)b.classList.add('bad');});
   var ex=document.getElementById('enmExpl');
   ex.style.display='';ex.innerHTML=(ok?'✅ إجابة صحيحة':'❌ إجابة خاطئة')+'<br>'+q.ar;
-  examEl.querySelector('[data-enm-next]').style.display='';
+  var nb=examEl.querySelector('[data-enm-next]');nb.style.display='';
+  setTimeout(function(){nb.scrollIntoView({behavior:'smooth',block:'nearest'});},60);
 }
 function finish(){
   clearInterval(timer);
   var d=done();d[state.exam.num]=state.score;
   try{localStorage.setItem('tahhan-masters',JSON.stringify(d));}catch(e){}
-  examEl.innerHTML='<div class="enm-result"><h3>نتيجتك بـ Exam '+state.exam.num+'</h3>'+
+  setExamMode(true);examEl.innerHTML='<div class="enm-result"><h3>نتيجتك بـ Exam '+state.exam.num+'</h3>'+
     '<div class="enm-score">'+state.score+' / 100</div>'+
     '<p>'+(state.score>=60?'أحسنت، مستواك جاهز للامتحان 🎉':'تابع التدريب، كل اختبار بيقربك أكتر 💪')+'</p>'+
-    '<button type="button" class="btn btn-primary" data-enm-back>عودة للاختبارات</button></div>';
+    '<button type="button" class="btn btn-primary" data-enm-back>عودة للاختبارات</button></div>';scrollToExam();
 }
 root.addEventListener('click',function(e){
   var t=e.target.closest?e.target.closest('[data-enm-filter],[data-enm-exam],[data-enm-opt],[data-enm-next],[data-enm-back]'):null;
@@ -195,4 +200,5 @@ if(openBtn)openBtn.addEventListener('click',function(){
   root.style.display='';renderList();
   root.scrollIntoView({behavior:'smooth',block:'start'});
 });
+if(/masters/.test(location.hash)&&openBtn)setTimeout(function(){openBtn.click();},350);
 })();

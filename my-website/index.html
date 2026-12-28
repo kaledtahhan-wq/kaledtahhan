@@ -568,6 +568,18 @@ footer{padding-bottom:14px}
 .about .about-cta{display:flex;align-items:center;justify-content:center;text-align:center}
 .about-share{margin-inline-start:8px;border:0;font:inherit;cursor:pointer;font-weight:800;font-size:clamp(12.5px,3.8vw,15px);white-space:nowrap;padding-inline:14px;max-width:100%}
 @media(max-width:560px){.about .about-cta{width:100%}.about-share{margin:10px 0 0}}
+
+/* قائمة + : أيقونات معتمدة ذهبية على تدرّج الهيدر + هلال/سماعة بلا إطارات */
+.pop-grid .pop-tile{width:64px;height:52px;flex:0 0 52px;border-radius:16px;background:linear-gradient(135deg,#0a513b,#0e6b4e 48%,#2e8b6c);color:#ffe27a;box-shadow:inset 0 1px 0 #ffffff33,0 8px 18px -10px rgba(8,60,42,.7)}
+.pop-grid .pop-tile svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.pop-grid .pop-letters{font:900 19px Alexandria,Cairo,sans-serif;letter-spacing:.5px;color:#ffe27a;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pop-grid .pop-progs{gap:2px;padding:0 4px}
+.pop-grid .pop-progs .prog{width:15px;height:20px;border-radius:4px;display:grid;place-items:center;transform:rotate(-3deg)}
+.pop-grid .pop-progs .prog b{font-size:5.5px;font-weight:900;line-height:1}
+.pop-grid .pop-progs .icdl{background:#fff;color:#0b5fa5}.pop-grid .pop-progs .w{background:#185abd;color:#fff}
+.pop-grid .pop-progs .x{background:#107c41;color:#fff}.pop-grid .pop-progs .pr{background:#00005b;color:#ea77ff}
+.mini-col .icon-btn{background:none!important;border:0!important;box-shadow:none!important;outline:none;width:44px;height:36px;font-size:23px;line-height:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.mini-col .icon-btn:active{transform:scale(.9)}
 </style>
 <style>
 /* وصولية دون تغيير الشكل: لمس أوسع، خط أوضح، مؤشر تركيز */
@@ -1055,12 +1067,12 @@ html[data-theme="dark"] .cat.on .tile{background:linear-gradient(135deg,#0a513b,
 <div class="popmenu" id="popmenu" aria-hidden="true">
   <h3>وين بدك تروح؟ 🧭</h3>
   <div class="pop-grid">
-    <a href="virtual-u.html"><span class="ic"><img class="svu-tahhan-ic" src="assets/svu-logo-tahhan.png" alt="" loading="lazy" decoding="async" width="587" height="640"></span><span class="lbl">الافتراضية</span></a>
-    <a href="open-education.html"><span class="ic"><img class="stk" src="assets/stickers/open.webp" alt="" loading="lazy" decoding="async" width="320" height="320"></span><span class="lbl">التعليم المفتوح</span></a>
-    <a href="atlas.html"><span class="ic"><img class="stk" src="assets/stickers/atlas.webp" alt="" loading="lazy" decoding="async" width="320" height="320"></span><span class="lbl">موسوعة الاختصاصات</span></a>
-    <a href="calculator.html"><span class="ic"><img class="stk" src="assets/stickers/calc.webp" alt="" loading="lazy" decoding="async" width="320" height="320"></span><span class="lbl">حاسبة المفاضلة</span></a>
-    <a href="free-courses.html"><span class="ic"><img class="stk" src="assets/stickers/freecourses.webp" alt="" loading="lazy" decoding="async" width="320" height="320"></span><span class="lbl">دورات مجانية</span></a>
-    <a href="#channels"><span class="ic"><img class="stk" src="assets/stickers/channels.webp" alt="" loading="lazy" decoding="async" width="320" height="320"></span><span class="lbl">قنواتي</span></a>
+    <a href="virtual-u.html"><span class="ic pop-tile"><span class="pop-letters">SVU</span></span><span class="lbl">الافتراضية</span></a>
+    <a href="open-education.html"><span class="ic pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.2 4 4.8v13.7c3-.6 6 0 8 1.7 2-1.7 5-2.3 8-1.7V4.8c-3-.6-6 0-8 1.7z"/><path d="M12 6.5v13.7"/></svg></span><span class="lbl">التعليم المفتوح</span></a>
+    <a href="atlas.html"><span class="ic pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></span><span class="lbl">موسوعة الاختصاصات</span></a>
+    <a href="calculator.html"><span class="ic pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 14v3.5"/></svg></span><span class="lbl">حاسبة المفاضلة</span></a>
+    <a href="free-courses.html"><span class="ic pop-tile pop-progs" aria-hidden="true"><span class="prog icdl"><b>ICDL</b></span><span class="prog w"><b>W</b></span><span class="prog x"><b>X</b></span><span class="prog pr"><b>Pr</b></span></span><span class="lbl">دورات مجانية</span></a>
+    <a href="#channels"><span class="ic pop-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a8 8 0 0 1 15 0M7 14a5.2 5.2 0 0 1 10 0"/><circle cx="12" cy="17.6" r="1.5" fill="currentColor" stroke="none"/></svg></span><span class="lbl">قنواتي</span></a>
     <button type="button" id="popInstall" class="wide"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="lbl">ثبّت التطبيق</span></button>
   </div>
 </div>

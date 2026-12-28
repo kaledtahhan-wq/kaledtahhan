@@ -681,14 +681,35 @@ a{color:var(--primary);text-decoration:none}
   <div id="tab-test" data-mapp-sheet="tab-test" data-sheet-call="switchTab" data-sheet-title="اختبار اللغة" class="program-section">
     <div class="test-wrap">
       <div class="test-hero test-hero-slim">
-        <h3>اختبار اللغة — SVU</h3>
-        <p>اختر نموذجاً وابدأ · تصحيح فوري</p>
+        <h3>اختبار اللغة الإنجليزية — SVU</h3>
+        <p>اختر الاختبار المناسب إلك · تصحيح فوري وشرح عربي</p>
       </div>
-      <div class="quiz-zone">
-        <div class="qtabs" id="ptTabs"></div>
-        <div class="q-card" id="ptCard"></div>
+      <h3 class="test-subhead" style="margin:6px 0 4px">النماذج — ابدأ الاختبار من هنا 👇</h3>
+      <div class="svu-test-choices">
+        <a class="svu-test-choice" href="english.html#en-test">
+          <span class="svu-test-ic">🏛️</span>
+          <strong>اختبار اللغة SVU</strong>
+          <span>تحديد مستوى · 9 نماذج · 20 سؤالاً · تصحيح فوري</span>
+          <em>ابدأ الاختبار ←</em>
+        </a>
+        <button type="button" class="svu-test-choice svu-test-hot" id="enMastersOpen">
+          <span class="svu-test-ic">🎓</span>
+          <strong>اختبار الماجستير SVU</strong>
+          <span>28 اختباراً · 40 سؤالاً · 50 دقيقة · شرح عربي</span>
+          <em>افتح اختبارات الماجستير ←</em>
+        </button>
       </div>
-      <h3 class="test-subhead">مرجع القواعد</h3>
+      <div class="q-disclaimer">تدريب غير رسمي — النتيجة تقريبية.</div>
+      <div id="enMasters" style="display: none">
+        <div id="enMastersList"></div>
+        <div id="enMastersExam" style="display: none"></div>
+      </div>
+      <nav class="svu-review-bar" aria-label="استعراض الأزمنة والدروس">
+        <span>بدك تراجع قبل الاختبار؟</span>
+        <a href="#svu-grammar">⏳ الأزمنة والقواعد وتدقيقها ↓</a>
+        <a href="english.html#en-learn">📚 الدروس والدورات</a>
+      </nav>
+      <h3 class="test-subhead" id="svu-grammar">مرجع القواعد والأزمنة</h3>
 
       <details class="acc">
         <summary>الأزمنة (Tenses) <span class="chev">▾</span></summary>
@@ -816,8 +837,6 @@ a{color:var(--primary);text-decoration:none}
         </div>
       </details>
 
-      <h3 class="test-subhead">النماذج</h3>
-      <div class="q-disclaimer">تدريب غير رسمي — النتيجة تقريبية.</div>
     </div>
   </div>
 </div>
@@ -913,6 +932,7 @@ a{color:var(--primary);text-decoration:none}
 <script src="mobile-app.js" defer></script>
 <script src="site-redesign.js" defer></script>
 <script src="tahhan-shell.js" defer></script>
+<script src="svu-masters.js" defer></script>
 <script src="english-listen.js" defer></script>
 
 <!-- دليل المسارات داخل الصفحة -->

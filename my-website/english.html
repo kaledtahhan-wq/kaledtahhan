@@ -475,11 +475,14 @@
     .enm-opt b{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;background:#0e6b4e;color:#fff;border-radius:8px;margin-right:8px}
     .enm-opt.ok{border-color:#0e6b4e;background:rgba(14,107,78,.16)}
     .enm-opt.bad{border-color:#d64545;background:rgba(214,69,69,.12)}
-    .enm-expl{margin-top:14px;background:rgba(233,155,12,.12);border-radius:14px;padding:14px;line-height:1.9;font-weight:700}
+    .enm-expl{margin:0 0 14px;background:rgba(233,155,12,.12);border-radius:14px;padding:14px;line-height:1.9;font-weight:700}
     .enm-next{margin-top:14px;width:100%}
     .enm-result{text-align:center;padding:20px 0}
     .enm-score{font-size:52px;font-weight:900;color:#0e6b4e}
 
+    .en-review-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:18px auto 4px;padding:14px 16px;border:2px dashed rgba(233,155,12,.55);border-radius:18px;background:linear-gradient(135deg,rgba(10,81,59,.07),rgba(233,155,12,.10));font-weight:800}
+    .en-review-bar a{background:linear-gradient(135deg,#0a513b,#0e6b4e 48%,#2e8b6c);color:#ffe27a;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:900;box-shadow:0 8px 18px -10px rgba(8,60,42,.7)}
+    .ef-expl{margin-bottom:12px}
   </style>
 
   <!-- بنر البداية -->
@@ -491,8 +494,8 @@
 <!-- دوائر الأقسام: تظهر على الهاتف فقط (mobile-app.css) -->
 <nav class="mapp-orbit" data-mapp-orbit aria-label="أقسام تعلم الإنكليزية">
   <span class="mapp-hub" aria-hidden="true">ماذا<br>تريد؟</span>
-  <button type="button" class="mapp-node is-hot" data-mapp-open="en-learn" style="--a:0deg;--d:0ms"><em class="mapp-tag">ابدأ من هنا</em><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></i><span>تعلم الإنكليزية</span></button>
-  <button type="button" class="mapp-node" data-mapp-open="en-test" style="--a:120deg;--d:70ms"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></i><span>اختبار المستوى</span></button>
+  <button type="button" class="mapp-node" data-mapp-open="en-learn" style="--a:120deg;--d:70ms"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></i><span>تعلم الإنكليزية</span></button>
+  <button type="button" class="mapp-node is-hot" data-mapp-open="en-test" style="--a:0deg;--d:0ms"><em class="mapp-tag">ابدأ من هنا</em><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></i><span>اختبار المستوى</span></button>
   <button type="button" class="mapp-node" data-mapp-open="en-vu" style="--a:240deg;--d:140ms"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></i><span>استعداد لامتحان SVU</span></button>
 </nav>
 
@@ -521,36 +524,6 @@
     </a>
   </section>
 
-  <!-- ===== المسار الأول: تعلم اللغة الإنكليزية ===== -->
-  <section class="en-sec" id="en-learn" data-mapp-sheet="en-learn" data-sheet-title="تعلم الإنكليزية">
-    <div class="en-sec-head">
-      <h2>الدورات</h2>
-    </div>
-
-    <div class="en-levels">
-      <article class="en-level lvl-easy">
-        <span class="en-lvl-badge lb-easy">A1 – A2</span>
-        <h3 class="en-lvl-title">🌱 دورات المبتدئين</h3>
-        <ul class="en-lvl-words"><li>مفردات</li><li>قواعد</li><li>استماع</li></ul>
-        <a class="btn btn-primary" href="https://www.bbc.co.uk/learningenglish/easy_course" target="_blank" rel="noopener">ابدأ الدورات ↗</a>
-      </article>
-
-      <article class="en-level lvl-med">
-        <span class="en-lvl-badge lb-med">B1 – B2</span>
-        <h3 class="en-lvl-title">🌿 دورات المتوسطين</h3>
-        <ul class="en-lvl-words"><li>قواعد</li><li>أخبار</li><li>تعابير</li></ul>
-        <a class="btn btn-primary" href="https://www.bbc.co.uk/learningenglish/medium_course" target="_blank" rel="noopener">ابدأ الدورات ↗</a>
-      </article>
-
-      <article class="en-level lvl-adv">
-        <span class="en-lvl-badge lb-adv">B2 – C1</span>
-        <h3 class="en-lvl-title">🌳 دورات المتقدمين</h3>
-        <ul class="en-lvl-words"><li>أخبار</li><li>أكاديمي</li><li>كتابة</li></ul>
-        <a class="btn btn-primary" href="https://www.bbc.co.uk/learningenglish/hard_course" target="_blank" rel="noopener">ابدأ الدورات ↗</a>
-      </article>
-    </div>
-  </section>
-
   <!-- ===== اختبار المستوى ===== -->
   <section class="en-sec" id="en-test" data-mapp-sheet="en-test" data-sheet-title="اختبار المستوى">
     <div class="en-sec-head en-test-head">
@@ -571,8 +544,8 @@
               <div class="quiz-progress"><div class="quiz-progress-fill" id="efProgress"></div></div>
               <div class="quiz-meta"><span class="quiz-num" id="efNum">1 / 20</span><span class="chip" id="efCatChip">Grammar</span></div>
               <h3 class="question-text" id="efQuestion" style="direction:ltr;text-align:left;font-size:18px"></h3>
-              <div id="efOptions"></div>
               <div class="ef-expl" id="efExpl"></div>
+              <div id="efOptions"></div>
               <div class="quiz-nav">
                 <button class="btn btn-ghost btn-sm" id="efBack" style="visibility:hidden">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
@@ -610,6 +583,43 @@
     </div>
   </section>
 
+  <!-- مؤشر استعراض الدروس والأزمنة تحت الاختبار -->
+  <nav class="en-review-bar" aria-label="استعراض الدروس والأزمنة">
+    <span>خلصت الاختبار؟ راجع وتدرّب:</span>
+    <a href="#en-learn">📚 الدروس والدورات ↓</a>
+    <a href="virtual-u.html#tab-test">⏳ الأزمنة والقواعد وتدقيقها</a>
+  </nav>
+
+  <!-- ===== المسار الأول: تعلم اللغة الإنكليزية ===== -->
+  <section class="en-sec" id="en-learn" data-mapp-sheet="en-learn" data-sheet-title="تعلم الإنكليزية">
+    <div class="en-sec-head">
+      <h2>الدورات</h2>
+    </div>
+
+    <div class="en-levels">
+      <article class="en-level lvl-easy">
+        <span class="en-lvl-badge lb-easy">A1 – A2</span>
+        <h3 class="en-lvl-title">🌱 دورات المبتدئين</h3>
+        <ul class="en-lvl-words"><li>مفردات</li><li>قواعد</li><li>استماع</li></ul>
+        <a class="btn btn-primary" href="https://www.bbc.co.uk/learningenglish/easy_course" target="_blank" rel="noopener">ابدأ الدورات ↗</a>
+      </article>
+
+      <article class="en-level lvl-med">
+        <span class="en-lvl-badge lb-med">B1 – B2</span>
+        <h3 class="en-lvl-title">🌿 دورات المتوسطين</h3>
+        <ul class="en-lvl-words"><li>قواعد</li><li>أخبار</li><li>تعابير</li></ul>
+        <a class="btn btn-primary" href="https://www.bbc.co.uk/learningenglish/medium_course" target="_blank" rel="noopener">ابدأ الدورات ↗</a>
+      </article>
+
+      <article class="en-level lvl-adv">
+        <span class="en-lvl-badge lb-adv">B2 – C1</span>
+        <h3 class="en-lvl-title">🌳 دورات المتقدمين</h3>
+        <ul class="en-lvl-words"><li>أخبار</li><li>أكاديمي</li><li>كتابة</li></ul>
+        <a class="btn btn-primary" href="https://www.bbc.co.uk/learningenglish/hard_course" target="_blank" rel="noopener">ابدأ الدورات ↗</a>
+      </article>
+    </div>
+  </section>
+
   <!-- ===== المسار الثالث: اختبار الجامعة الافتراضية ===== -->
   <section class="en-sec" id="en-vu" data-mapp-sheet="en-vu" data-sheet-title="استعداد لامتحان SVU">
     <div class="en-vu en-vu-slim">
@@ -632,9 +642,9 @@
         <em>افتح الاختبارات ←</em>
       </button>
     </div>
-    <div id="enMasters" style="display:none">
+    <div id="enMasters" style="display: none">
       <div id="enMastersList"></div>
-      <div id="enMastersExam" style="display:none"></div>
+      <div id="enMastersExam" style="display: none"></div>
     </div>
   </section>
 <div class="wa-ch-banner"><img src="assets/channels/english.jpg" alt="شعار اختبار اللغة الإنجليزية" width="72" height="72" loading="lazy" decoding="async"><div><h3>اختبار اللغة الإنجليزية على واتساب</h3><p>أسئلة وتدريب يقوّي لغتك للجامعة. تابع القناة حتى يوصلك كل جديد.</p></div><a target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb9BWGOI7Be8Xq5ULu0k">انضم للقناة</a></div>
