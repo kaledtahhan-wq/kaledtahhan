@@ -151,3 +151,36 @@ html[data-theme="dark"] .ai-quick-btn{background:#10231c!important;color:#e8f3ec
 .popmenu .pop-grid a .ic.pop-tile.pop-progs .prog b{font-size:6.5px;font-weight:900;line-height:1;letter-spacing:0}
 .popmenu .pop-grid a{gap:7px}
 .popmenu .pop-grid .lbl{margin-top:1px}
+
+/* Ramadan + Games bottom nav (preview publish3) — 6 balanced slots incl. center + */
+.glassbar,.ts-glassbar{grid-template-columns:1fr 1fr 54px 1fr 1fr 1fr!important;width:min(560px,calc(100% - 14px))!important;padding:8px 6px!important;column-gap:2px}
+.glassbar a,.ts-glassbar a{font-size:11px!important;padding:4px 0!important;white-space:nowrap;min-width:0}
+.glassbar .ic svg,.ts-glassbar .ic svg{width:23px;height:23px}
+.glassbar .fab,.ts-glassbar .fab{width:48px!important;height:48px!important;margin-inline:auto}
+.ramadan-crescent{display:block;color:#f5c542!important;animation:ramadanPulse 2.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(245,197,66,.8))}
+.ramadan-crescent svg{color:#f5c542!important;fill:rgba(245,197,66,.28)!important;stroke:#f5c542!important}
+@keyframes ramadanPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media(min-width:640px){.glassbar,.ts-glassbar{grid-template-columns:1fr 1fr 62px 1fr 1fr 1fr!important;padding:10px 8px!important}.glassbar a,.ts-glassbar a{font-size:12.5px!important}.glassbar .ic svg,.ts-glassbar .ic svg{width:25px;height:25px}}
+@media(prefers-reduced-motion:reduce){.ramadan-crescent{animation-duration:4s}}
+
+/* Desktop top nav one elegant line + Ramadan gold crescent + bottom nav visible (publish3) */
+@media(min-width:900px){
+ .top-in{display:flex;align-items:center;gap:10px}
+ .desk-nav{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:2px!important;margin-inline-start:10px!important;flex:1 1 auto;min-width:0}
+ .desk-nav a{white-space:nowrap!important;font-size:13px!important;padding:8px 10px!important;line-height:1.2}
+ .desk-nav a .ramadan-crescent{display:inline-block;vertical-align:-4px;margin-inline-end:4px}
+ .desk-nav a .ramadan-crescent svg{width:18px;height:18px;display:block}
+ body .glassbar#glassbar{display:grid!important}
+}
+@media(min-width:900px) and (max-width:1240px){
+ .desk-nav a{font-size:12px!important;padding:7px 7px!important}
+ .top-logo{width:54px!important;height:54px!important}
+}
+.desk-nav a .ramadan-crescent svg,.glassbar .ramadan-crescent svg,.ts-glassbar .ramadan-crescent svg{color:#ffd84d!important;fill:#ffd84d!important;stroke:#f5b921!important}
+
+/* Bottom nav arrangement1 publish4: home|games|+|ramadan|services, fixed visible */
+body .glassbar#glassbar,body .ts-glassbar{display:grid!important;position:fixed!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:9990!important;visibility:visible!important;opacity:1!important;grid-template-columns:1fr 1fr 58px 1fr 1fr!important;width:min(520px,calc(100% - 16px))!important;padding:9px 8px calc(9px + env(safe-area-inset-bottom)*0)!important;align-items:end!important}
+body .glassbar#glassbar a,body .ts-glassbar a{font-size:12px!important;white-space:nowrap}
+body .glassbar#glassbar .fab,body .ts-glassbar .ts-fab{width:54px!important;height:54px!important;justify-self:center;margin-inline:auto}
+body{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
+@media(min-width:640px){body .glassbar#glassbar,body .ts-glassbar{grid-template-columns:1fr 1fr 64px 1fr 1fr!important;padding:10px 10px!important}body .glassbar#glassbar a,body .ts-glassbar a{font-size:12.5px!important}}

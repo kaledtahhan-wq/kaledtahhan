@@ -9,3 +9,15 @@ if("requestIdleCallback" in window)requestIdleCallback(loadAi,{timeout:3500});el
 })();
 
 (function(){var s=document.createElement("script");s.src="seasonal-theme.js";s.defer=true;document.body.appendChild(s)})();
+
+/* شاشة الافتتاح: الضغط يغلقها فوراً، وإغلاق تلقائي احتياطي إن تعطّلت حركة CSS */
+(function(){"use strict";
+var sp=document.getElementById("splash");if(!sp)return;
+var done=false;
+function close(){if(done)return;done=true;sp.classList.add("hide");sp.classList.add("ts-hide");
+ setTimeout(function(){sp.remove()},900)}
+sp.addEventListener("click",close);
+sp.addEventListener("touchend",close,{passive:true});
+addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" ")close()});
+setTimeout(close,4200);
+})();

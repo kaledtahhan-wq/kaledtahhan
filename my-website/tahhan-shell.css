@@ -68,3 +68,15 @@ body .ai-fab,body .ai-fab-icon{background:transparent!important;box-shadow:none!
 body #aiFab .ai-orb:not(:has(.st-fab-wear)){overflow:hidden!important;clip-path:circle(50% at 50% 50%);border-radius:50%!important}
 body .ai-orb::before{inset:0!important;border-radius:50%!important}
 body .ai-fab-dot{width:16px!important;height:16px!important;background:radial-gradient(circle at 38% 34%,#86ffb0 0%,#22e065 45%,#12b84a 100%)!important;border:2px solid #fff!important;box-shadow:0 0 8px 3px rgba(34,224,101,.9),0 0 18px 7px rgba(34,224,101,.5)!important}
+
+/* Ramadan + Games bottom nav (preview 2027-01-01) */
+.glassbar,.ts-glassbar{grid-template-columns:1fr 1fr 62px 1fr 1fr 1fr!important;width:min(560px,calc(100% - 18px))!important;padding:10px 8px!important}
+.ramadan-crescent{color:#f5c542!important;animation:ramadanPulse 2.4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(245,197,66,.75))}
+@keyframes ramadanPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+@media(prefers-reduced-motion:reduce){.ramadan-crescent{animation:none}}
+
+/* Bottom nav arrangement1 publish4 */
+body .ts-glassbar{display:grid!important;position:fixed!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;left:50%!important;transform:translateX(-50%)!important;z-index:9990!important;visibility:visible!important;opacity:1!important;grid-template-columns:1fr 1fr 58px 1fr 1fr!important;width:min(520px,calc(100% - 16px))!important;padding:9px 8px!important;align-items:end!important}
+body .ts-glassbar a{font-size:12px!important;white-space:nowrap}
+body .ts-glassbar .ts-fab{width:54px!important;height:54px!important;justify-self:center}
+@media(min-width:640px){body .ts-glassbar{grid-template-columns:1fr 1fr 64px 1fr 1fr!important;padding:10px!important}body .ts-glassbar a{font-size:12.5px!important}}
