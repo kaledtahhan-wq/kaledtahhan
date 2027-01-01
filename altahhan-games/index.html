@@ -1,0 +1,523 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ألعاب الطحان | Altahhan Games</title><meta name="description" content="ألعاب الطحان Altahhan Games: مسابقات مركز الطحان: لغة إنجليزية، كلمات متقاطعة، معلومات عامة"><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d7a5c55,transparent),linear-gradient(160deg,#06231a,#0a513b 55%,#0e6b4e);color:#fff;min-height:100vh}
+.wrap{max-width:1080px;margin:auto;padding:22px 16px 48px}header{text-align:center;padding:26px 10px 10px}.logo{font-size:54px}.gold{background:linear-gradient(90deg,#ffe27a,#f5b921,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent}h1{font-size:clamp(34px,7vw,58px);margin:4px}header p{color:#d8f3e7;font-size:18px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px}.pill{background:#ffffff1c;border:1px solid #ffffff33;border-radius:999px;padding:9px 16px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}.card{background:linear-gradient(165deg,#ffffff1f,#ffffff0d);border:1px solid #ffffff2e;border-radius:24px;padding:24px;box-shadow:0 18px 40px #0006}.icon{font-size:52px}.card h2{margin:8px 0}.card p{color:#d8f3e7;line-height:1.7;min-height:56px}
+button,.btn{border:0;border-radius:14px;padding:13px 20px;font:inherit;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#ffd84d,#f59e0b);color:#17301f;text-decoration:none;display:inline-block;min-height:48px}button:active{transform:scale(.97)}
+.panel{display:none;background:#fff;color:#123528;border-radius:26px;padding:22px;margin-top:22px;box-shadow:0 22px 50px #0007}.panel.open{display:block}.panel h2{margin:6px 0 4px}
+.backbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.backbtn{background:#0a513b;color:#fff;border-radius:999px;padding:11px 18px;box-shadow:0 6px 16px #0a513b44}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.levels button{background:#e7f4ee;color:#0a513b}.levels button.on{background:#0e6b4e;color:#fff}
+.bar{height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e6b4e,#ffd84d);transition:.3s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.msg{font-weight:900;font-size:18px}.ghost{background:#fff;color:#0a513b;border:2px solid #0e6b4e}
+.opt{display:block;width:100%;text-align:right;margin:9px 0;background:#eef7f2;color:#123528;border:2px solid #cfe7da}.opt.right{background:#c9f7dc;border-color:#16a34a}.opt.wrong{background:#ffe1e1;border-color:#dc2626}
+footer{text-align:center;color:#cdeede;margin-top:28px}footer a{color:#ffe27a}
+iframe.quizframe{width:100%;height:76dvh;min-height:520px;border:2px solid #cfe7da;border-radius:18px;background:#fff}
+/* ===== Crossword: classic black & white ===== */
+.cw-current{background:#0a513b;color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;font-size:17px;line-height:1.7;margin:14px 0 4px;text-align:center}
+.cw-current b{color:#ffe27a}
+.cw-wrap{display:flex;justify-content:center;padding:16px 0 6px}
+.cw{display:grid;gap:0;direction:rtl;background:#111;border:3px solid #111;border-radius:6px;overflow:hidden;box-shadow:0 14px 34px #0003}
+.cw .cell{position:relative;width:var(--cs,48px);height:var(--cs,48px);background:#fff;border:.5px solid #111}
+.cw .cell.black{background:#111}
+.cw .cell .num{position:absolute;top:1px;right:3px;font-size:11px;font-weight:800;color:#333;line-height:1;pointer-events:none;z-index:2}
+.cw .cell input{width:100%;height:100%;border:0;background:transparent;text-align:center;font:inherit;font-size:calc(var(--cs,48px)*.48);font-weight:900;color:#111;padding:6px 0 0;outline:none;caret-color:#0e6b4e}
+.cw .cell.hl{background:#fff3c4}
+.cw .cell.active{background:#ffe27a;box-shadow:inset 0 0 0 3px #0e6b4e}
+.cw .cell input.good{color:#15803d}.cw .cell input.bad{color:#dc2626}
+.cw-help{text-align:center;color:#44685a;font-size:14px;margin:6px 0 0;line-height:1.8}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.clue-col{background:#f7faf8;border:1px solid #dbe9e0;border-radius:18px;padding:14px}
+.clue-col h3{margin:0 0 10px;color:#0a513b;font-size:19px}
+.clue{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:right;background:#fff;color:#123528;border:1.5px solid #dbe9e0;border-radius:12px;padding:10px 12px;margin:0 0 8px;font-weight:600;min-height:44px;line-height:1.6}
+.clue .n{flex:0 0 auto;background:#111;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:1px}
+.clue .len{color:#7a9487;font-size:13px;white-space:nowrap}
+.clue.on{border-color:#0e6b4e;background:#fff3c4;box-shadow:0 4px 12px #0e6b4e22}
+.clue.done{opacity:.65}.clue.done .n{background:#16a34a}
+@media(max-width:640px){.clues{grid-template-columns:1fr}.panel{padding:16px 13px}.card p{min-height:0}iframe.quizframe{height:72dvh;min-height:460px}}
+
+/* ===== Phone redesign + sticker options ===== */
+.stats{margin:0 0 6px}.pill{padding:7px 13px;font-size:14px;background:#ffffff24;backdrop-filter:blur(6px)}
+header{padding:14px 10px 4px}.logo{line-height:1}
+.trophy{width:104px;height:104px;margin:8px auto 0;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff8,#fff2 55%,transparent 72%);border-radius:50%;filter:drop-shadow(0 14px 22px #0007)}
+.trophy svg{width:92px;height:92px}
+h1{margin:2px 0 0}
+.grid{grid-template-columns:repeat(3,1fr);gap:12px}
+.card{padding:18px 14px;text-align:center;border-radius:22px}
+.card p{min-height:0;font-size:14px}
+.sticker{width:76px;height:76px;margin:0 auto 8px;display:grid;place-items:center;background:#fff;border-radius:22px;box-shadow:0 10px 22px #0005,inset 0 0 0 3px #ffffff;transform:rotate(-2deg)}
+.sticker svg{width:62px;height:62px}
+.card:nth-child(2) .sticker{transform:rotate(2deg)}
+.opts-sec{margin-top:26px;background:#ffffff14;border:1px solid #ffffff2e;border-radius:24px;padding:20px 16px}
+.opts-sec h2{margin:0 0 4px;text-align:center}.opts-sec>p{text-align:center;color:#d8f3e7;margin:0 0 16px}
+.opts-group{margin:16px 0}.opts-group h3{margin:0 0 10px;color:#ffe27a}
+.opts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt-st{background:#fff;color:#123528;border-radius:18px;padding:12px 6px;text-align:center;box-shadow:0 8px 18px #0004}
+.opt-st svg{width:64px;height:64px}.opt-st b{display:block;margin-top:6px;font-size:14px}.opt-st span{color:#0e6b4e;font-weight:900}
+@media(max-width:640px){
+ .wrap{padding:14px 12px 40px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}
+ .card{padding:14px 7px;border-radius:18px}.card h2{font-size:15px;line-height:1.5;min-height:44px}
+ .card p{display:none}.card button{padding:10px 8px;font-size:13px;width:100%}
+ .sticker{width:60px;height:60px;border-radius:18px}.sticker svg{width:50px;height:50px}
+ .trophy{width:88px;height:88px}.trophy svg{width:78px;height:78px}
+ h1{font-size:36px}header p{font-size:15px}.pill{font-size:13px;padding:6px 10px}
+ .opts-row{gap:8px}.opt-st svg{width:54px;height:54px}.opt-st b{font-size:12px}
+}
+
+/* single small back */
+.backbar{justify-content:flex-start;margin-bottom:6px}
+.backbtn{padding:8px 14px;font-size:14px;min-height:40px;border-radius:999px}
+#english{padding:12px}
+#english iframe.quizframe{height:82dvh;min-height:560px;border:0;border-radius:16px}
+@media(max-width:640px){#english{padding:10px 8px}#english iframe.quizframe{height:84dvh;min-height:520px}}
+
+/* ===== Word search كلمة السر ===== */
+.grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card h2{min-height:44px}}
+.ws-wrap{display:flex;justify-content:center;margin:14px 0}
+.ws{display:grid;direction:rtl;gap:4px;background:#0a513b;padding:10px;border-radius:20px;box-shadow:0 14px 34px #0003;touch-action:none;user-select:none;-webkit-user-select:none}
+.ws .wcell{width:var(--ws,44px);height:var(--ws,44px);display:grid;place-items:center;background:#fff;color:#123528;border-radius:10px;font-weight:900;font-size:calc(var(--ws,44px)*.46);cursor:pointer;transition:background .15s,transform .15s}
+.ws .wcell.sel{background:#ffe27a;transform:scale(1.08);box-shadow:inset 0 0 0 3px #f59e0b}
+.ws .wcell.found{background:#c9f7dc;color:#0a513b;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#16a34a}
+.ws .wcell.secret{background:linear-gradient(145deg,#ffd84d,#f59e0b);color:#17301f;box-shadow:0 0 0 3px #fff,0 6px 16px #f59e0b88;transform:scale(1.1)}
+.ws .wcell.faded{opacity:.28}
+.ws .wcell.hintcell{box-shadow:inset 0 0 0 4px #2563eb}
+.ws-words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.ws-words span{background:#eef7f2;border:2px solid #cfe7da;color:#123528;border-radius:999px;padding:8px 16px;font-weight:900;font-size:17px}
+.ws-words span.done{background:#c9f7dc;border-color:#16a34a;color:#0a513b;text-decoration:line-through;text-decoration-thickness:3px}
+.ws-secret{text-align:center;font-size:clamp(22px,6vw,34px);font-weight:900;color:#0a513b;background:#fff3c4;border:2px dashed #f59e0b;border-radius:18px;padding:14px;margin:12px 0;display:none}
+.ws-secret.show{display:block}
+
+/* ===== Quiz phone balance + equal level rows ===== */
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.levels button{width:100%;padding:11px 6px;font-size:15px;min-height:46px;white-space:nowrap}
+#quiz h2{font-size:26px}
+#quizMeta{font-size:15px;margin:10px 0 4px}
+#quizQ{font-size:22px;line-height:1.65;margin:8px 0 12px}
+#quiz .opt{font-size:17px;padding:12px 16px;margin:8px 0;min-height:50px;border-radius:14px}
+#quizMsg{font-size:16px}
+@media(max-width:640px){
+ .stats{flex-wrap:nowrap;gap:6px}.pill{font-size:12px;padding:6px 9px;white-space:nowrap}
+ #quiz{padding:14px 13px}
+ #quiz h2{font-size:21px;line-height:1.5}
+ .levels{gap:6px;margin:10px 0}
+ .levels button{font-size:13.5px;padding:9px 2px;min-height:44px;border-radius:12px}
+ #quizMeta{font-size:13.5px}
+ #quizQ{font-size:19px;line-height:1.6;margin:6px 0 10px}
+ #quiz .opt{font-size:16px;padding:11px 14px;margin:7px 0;min-height:48px}
+ #quizMsg{font-size:15px}
+ #quiz .row button{font-size:14px;padding:11px 14px}
+}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9999}
+
+/* ===== Luxurious generated stickers (Khaled choices) ===== */
+.sticker{width:104px;height:104px;background:none;border-radius:26px;overflow:hidden;transform:none;box-shadow:0 16px 32px #0008,0 0 0 2px #ffd84d66,inset 0 0 0 2px #ffffff33}
+.card:nth-child(2) .sticker{transform:none}
+.sticker img{width:100%;height:100%;object-fit:cover;display:block}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 48px #0009}
+@media(max-width:640px){.sticker{width:92px;height:92px;border-radius:24px}.card{padding:16px 8px 14px}}
+/* word-search continuous strike line + empty cells */
+.ws{position:relative}
+.ws .wcell{position:relative;z-index:1}
+.ws .wcell.empty{background:transparent;box-shadow:none;pointer-events:none}
+.ws .wcell.found{text-decoration:none}
+.ws-lines{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible}
+/* ===== Luxurious trophy + stats icons ===== */
+.stats{align-items:center}.pill{display:inline-flex;align-items:center;gap:7px}
+.stat-ic{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 4px 12px #0008,0 0 0 2px #ffd84d88}
+.trophy{width:132px;height:132px;background:none;border-radius:34px;overflow:hidden;box-shadow:0 20px 42px #0009,0 0 0 2px #ffd84d77,0 0 34px #ffd84d33}
+.trophy img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:640px){.trophy{width:116px;height:116px;border-radius:30px}.stat-ic{width:26px;height:26px}.stats{gap:5px;flex-wrap:nowrap}.pill{gap:4px;padding:4px 7px;font-size:12px;white-space:nowrap}}
+/* ===== Clearly visible motion: excitement without clutter ===== */
+.trophy{position:relative;margin-top:20px;animation:trophyFloat 2.8s ease-in-out infinite;will-change:transform,box-shadow}
+.trophy::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:
+ radial-gradient(circle at 15% 17%,#fff 0 3px,#ffd84d 5px,transparent 11px),
+ radial-gradient(circle at 85% 13%,#fff 0 3px,#ffd84d 5px,transparent 12px),
+ radial-gradient(circle at 79% 73%,#fff 0 3px,#ffd84d 5px,transparent 11px),
+ radial-gradient(circle at 21% 82%,#fff 0 2.5px,#ffd84d 4px,transparent 9px);
+ animation:trophySparkles 1.6s ease-in-out infinite alternate}
+.trophy::after{content:"";position:absolute;z-index:3;inset:-20% auto -20% -75%;width:48%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.58),transparent);transform:skewX(-18deg);animation:trophyShine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes trophyFloat{0%,100%{transform:translateY(0) rotate(-1.6deg) scale(1);box-shadow:0 20px 42px #0009,0 0 0 2px #ffd84d77,0 0 28px #ffd84d33}50%{transform:translateY(-13px) rotate(1.6deg) scale(1.035);box-shadow:0 30px 52px #000a,0 0 0 3px #ffd84daa,0 0 52px #ffd84d66}}
+@keyframes trophyShine{0%,48%{left:-75%}78%,100%{left:130%}}
+@keyframes trophySparkles{from{opacity:.25;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+.ic-heart{animation:heartBeat 1.7s ease-in-out infinite;transform-origin:center;will-change:transform,filter}
+@keyframes heartBeat{0%,100%{transform:scale(1);filter:brightness(1)}12%{transform:scale(1.38);filter:brightness(1.22) drop-shadow(0 0 8px #ff4d6d)}24%{transform:scale(1.02)}36%{transform:scale(1.26);filter:brightness(1.16) drop-shadow(0 0 7px #ff4d6d)}52%{transform:scale(1)}}
+.ic-star{animation:starTwinkle 2.2s ease-in-out infinite;animation-delay:.35s;will-change:transform,filter}
+@keyframes starTwinkle{0%,100%{transform:scale(1) rotate(-6deg);filter:brightness(1)}50%{transform:scale(1.38) rotate(18deg);filter:brightness(1.35) drop-shadow(0 0 10px #ffd84d)}}
+.ic-points{animation:coinBob 2.1s ease-in-out infinite;animation-delay:.7s;will-change:transform,filter}
+@keyframes coinBob{0%,100%{transform:translateY(1px) rotate(-7deg) scale(1);filter:brightness(1)}50%{transform:translateY(-7px) rotate(7deg) scale(1.18);filter:brightness(1.22) drop-shadow(0 4px 7px #f59e0b)}}
+.card .sticker{animation:stickerFloat 3s ease-in-out infinite;will-change:transform}
+.card:nth-child(2) .sticker{animation-delay:.45s}.card:nth-child(3) .sticker{animation-delay:.9s}.card:nth-child(4) .sticker{animation-delay:1.35s}
+@keyframes stickerFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.trophy{animation-duration:4.5s}.ic-heart,.ic-star,.ic-points,.card .sticker{animation-duration:3.5s}}
+
+
+/* ===== v12: JS-driven motion (visible even if device animation settings suppress CSS) + clean trophy ===== */
+.trophy{overflow:visible;border-radius:0;box-shadow:none!important;animation:none;background:none}
+.trophy::before,.trophy::after{display:none!important;content:none!important}
+.trophy img{-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 58%,transparent 78%);mask-image:radial-gradient(circle at 50% 46%,#000 58%,transparent 78%);filter:drop-shadow(0 16px 22px #0009)}
+.ic-heart,.ic-star,.ic-points,.card .sticker{animation:none}
+
+/* ===== v14: red racing card, spinning wheels + engine ===== */
+@media(min-width:901px){.grid{grid-template-columns:repeat(5,1fr);gap:12px}.card{padding:18px 10px}.sticker{width:96px;height:96px}}
+.racing-card{cursor:pointer;border-color:#ff5a4d88;box-shadow:0 18px 40px #0006,0 0 0 1px #ff3b3022,0 0 28px #ff3b3026}
+.racing-card .sticker{position:relative;overflow:hidden}
+.racing-card .wheel{position:absolute;border-radius:50%;pointer-events:none;z-index:2;background:repeating-conic-gradient(from 0deg,transparent 0 18deg,rgba(255,210,80,.9) 18deg 24deg,transparent 24deg 45deg);-webkit-mask:radial-gradient(circle,transparent 16%,#000 30%,#000 72%,transparent 79%);mask:radial-gradient(circle,transparent 16%,#000 30%,#000 72%,transparent 79%);mix-blend-mode:screen;filter:drop-shadow(0 0 5px #ffd84d)}
+.racing-card .speedlines{position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 30px,rgba(255,255,255,.16) 30px 32px,transparent 32px 62px);mix-blend-mode:screen}
+.racing-card.rev .sticker img{animation:raceShake .07s linear infinite}
+@keyframes raceShake{0%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}
+@media(max-width:640px){.racing-card{grid-column:span 2}.racing-card .sticker{width:118px;height:118px}.racing-card h2{min-height:0}}
+</style></head><body><canvas id="confetti"></canvas><div class="wrap" id="top">
+<header>
+<div class="stats"><span class="pill"><img class="stat-ic ic-points" src="assets/icon-points.webp?v=14" alt="نقاط ذهبية" width="512" height="512"> النقاط: <b id="points">0</b></span><span class="pill"><img class="stat-ic ic-heart" src="assets/icon-heart.webp?v=14" alt="قلب أحمر فاخر" width="512" height="512"> القلوب: <b id="hearts">4</b></span><span class="pill"><img class="stat-ic ic-star" src="assets/icon-star.webp?v=14" alt="نجمة ذهبية فاخرة" width="512" height="512"> النجوم: <b id="stars">0</b></span><button class="pill" id="muteBtn" onclick="toggleMute()" aria-label="كتم الصوت" style="color:#fff;min-height:0;cursor:pointer">🔊</button></div>
+<div class="trophy"><img src="assets/icon-trophy.webp?v=14" alt="كأس ذهبي فاخر" width="512" height="512"></div>
+<h1>ألعاب <span class="gold">الطحان</span></h1><p class="gold" style="letter-spacing:2px;font-weight:700;margin:0">ALTAHHAN GAMES</p><p>تحدَّ نفسك، اجمع النقاط والنجوم، وشارك نتيجتك مع رفقاتك</p>
+</header>
+
+<main class="grid" id="hub">
+<section class="card"><div class="sticker"><img src="assets/sticker-english.webp?v=14" alt="مكعبات ABC ذهبية وزمردية" width="512" height="512" loading="eager"></div><h2>مسابقة اللغة الإنجليزية</h2><p>مستويات ونقاط وقلوب ونجوم، وكلما أجبت أسرع زادت نقاطك.</p><button onclick="location.href='english.html?v=14'">ابدأ المسابقة ←</button></section>
+<section class="card"><div class="sticker"><img src="assets/sticker-crossword.webp?v=14" alt="شبكة كلمات متقاطعة وقلم ذهبي" width="512" height="512" loading="eager"></div><h2>الكلمات المتقاطعة</h2><p>ثلاثة مستويات عربية بشبكة كلاسيكية أبيض وأسود، أفقي وعمودي مرقّمة بوضوح.</p><button onclick="openPanel('cross')">العب الآن ←</button></section>
+<section class="card"><div class="sticker"><img src="assets/sticker-knowledge.webp?v=14" alt="بومة حكيمة زمردية وذهبية مع لمبة أفكار" width="512" height="512" loading="eager"></div><h2>المعلومات العامة</h2><p>أسئلة ثقافية وعلمية وتاريخية بمستويات متدرجة ووقت لكل سؤال.</p><button onclick="openPanel('quiz')">العب الآن ←</button></section>
+<section class="card"><div class="sticker"><img src="assets/sticker-secret.webp?v=14" alt="عدسة ذهبية فوق شبكة حروف عربية" width="512" height="512" loading="eager"></div><h2>كلمة السر</h2><p>دوّر على الكلمات بشبكة الحروف ووصّلها بخط، والحروف الباقية بتكشف كلمة السر.</p><button onclick="openPanel('secret')">العب الآن ←</button></section>
+<section class="card racing-card" id="racingCard" onclick="startRacing()" role="button" tabindex="0" aria-label="سباق السيارات — اضغط لسماع صوت المحرك وبدء اللعب"><div class="sticker"><img src="assets/sticker-racing.webp?v=14" alt="سيارة سباق حمراء رياضية وعلم نهاية" width="512" height="512" loading="eager"><div class="speedlines"></div><div class="wheel" style="left:6.7%;top:49%;width:15%;aspect-ratio:1"></div><div class="wheel" style="left:47%;top:52.5%;width:19%;aspect-ratio:1"></div></div><h2>سباق السيارات</h2><p>سيارة حمراء ودواليب بتدور! اضغط واسمع صوت المحرك وبلّش السباق.</p><button type="button" onclick="event.stopPropagation();startRacing()">شغّل المحرك والعب ←</button></section>
+</main>
+
+<section id="cross" class="panel">
+<div class="backbar"><button class="backbtn" onclick="backToHub()" aria-label="رجوع للمسابقات">→ رجوع</button></div>
+<h2>الكلمات المتقاطعة</h2>
+<div class="levels" id="cwLevels"></div>
+<div class="bar"><i id="cwBar" style="width:0"></i></div>
+<div class="cw-current" id="cwCurrent"></div>
+<div class="cw-wrap"><div id="cwGrid" class="cw" role="grid" aria-label="شبكة الكلمات المتقاطعة"></div></div>
+<p class="cw-help">اضغط على أي تلميح أو خلية لتحديد الكلمة، ثم اكتب بالكيبورد وستنتقل الحروف تلقائياً. اضغط الخلية مرة ثانية لتبديل أفقي / عمودي.</p>
+<div class="clues">
+<div class="clue-col"><h3>➡️ أفقي</h3><div id="cluesH"></div></div>
+<div class="clue-col"><h3>⬇️ عمودي</h3><div id="cluesV"></div></div>
+</div>
+<p class="msg" id="cwMsg"></p>
+<div class="row"><button onclick="checkCross()">تحقق من الحل ✓</button><button class="ghost" onclick="hintCross()">تلميح 💡</button><button class="ghost" onclick="shareResult('الكلمات المتقاطعة')">شارك نتيجتي واتساب 📤</button></div>
+</section>
+
+<section id="quiz" class="panel">
+<div class="backbar"><button class="backbtn" onclick="backToHub()" aria-label="رجوع للمسابقات">→ رجوع</button></div>
+<h2 id="quizTitle">المعلومات العامة</h2><div class="levels" id="quizLevels"></div><div class="bar"><i id="quizBar" style="width:0"></i></div><p class="msg" id="quizMeta"></p><h3 id="quizQ"></h3><div id="quizOpts"></div><p class="msg" id="quizMsg"></p>
+<div class="row"><button id="nextBtn" onclick="nextQ()" style="display:none">السؤال التالي ←</button><button class="ghost" onclick="shareResult('المعلومات العامة')">شارك نتيجتي واتساب 📤</button></div></section>
+
+
+
+<section id="secret" class="panel">
+<div class="backbar"><button class="backbtn" onclick="backToHub()" aria-label="رجوع للمسابقات">→ رجوع</button></div>
+<h2>كلمة السر 🔑</h2>
+<div class="levels" id="wsLevels"></div>
+<div class="bar"><i id="wsBar" style="width:0"></i></div>
+<p class="cw-help">اسحب بإصبعك أو بالفأرة على حروف الكلمة بخط واحد متصل (أفقي أو عمودي أو مائل)، أو اضغط أول حرف ثم آخر حرف. كل كلمة بتلاقيها بتتشطّب، والحروف الباقية بتكوّن كلمة السر!</p>
+<div class="ws-wrap"><div id="wsGrid" class="ws" role="grid" aria-label="شبكة كلمة السر"></div></div>
+<div class="ws-words" id="wsWords"></div>
+<div class="ws-secret" id="wsSecret"></div>
+<p class="msg" id="wsMsg"></p>
+<div class="row"><button class="ghost" onclick="hintWS()">تلميح 💡</button><button class="ghost" onclick="loadWS(wsLevel)">إعادة المستوى ↺</button><button class="ghost" onclick="shareResult('كلمة السر')">شارك نتيجتي واتساب 📤</button></div>
+</section>
+
+<footer>مركز الطحان — وجهتك الطلابية<br><a href="https://altahhan.vercel.app/">العودة للموقع الرئيسي</a></footer></div>
+<script>
+const $=id=>document.getElementById(id);
+let S=JSON.parse(localStorage.getItem('tahhan-competitions')||'{"points":0,"hearts":4,"stars":0}');
+function save(){localStorage.setItem('tahhan-competitions',JSON.stringify(S));$('points').textContent=S.points;$('hearts').textContent=S.hearts;$('stars').textContent=S.stars}save();
+function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));$(id).classList.add('open');
+ $(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function backToHub(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));$('hub').scrollIntoView({behavior:'smooth',block:'start'})}
+function award(p,st){S.points+=p;S.stars+=st;save()}
+
+/* ===== Sounds (WebAudio, no files) ===== */
+let muted=localStorage.getItem('tahhan-muted')==='1',AC=null;
+function updMute(){$('muteBtn').textContent=muted?'🔇':'🔊'}
+function toggleMute(){muted=!muted;localStorage.setItem('tahhan-muted',muted?'1':'0');updMute();if(!muted)playSound('found')}
+updMute();
+function tone(f,t0,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();
+ o.type=type||'sine';o.frequency.value=f;
+ g.gain.setValueAtTime(0.0001,AC.currentTime+t0);
+ g.gain.exponentialRampToValueAtTime(vol||0.16,AC.currentTime+t0+0.02);
+ g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+t0+d);
+ o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+0.05);}
+
+/* ===== Golden confetti celebration ===== */
+function celebrate(){const cv=$('confetti'),ctx=cv.getContext('2d');
+ cv.width=innerWidth;cv.height=innerHeight;
+ const cols=['#ffd84d','#f59e0b','#ffe27a','#0e6b4e','#ffffff','#ffb52e'];
+ const ps=Array.from({length:170},()=>({x:Math.random()*cv.width,y:-30-Math.random()*cv.height*.35,
+  w:6+Math.random()*8,h:9+Math.random()*12,vy:2.4+Math.random()*3.4,vx:-1.6+Math.random()*3.2,
+  r:Math.random()*Math.PI,vr:-.16+Math.random()*.32,c:cols[Math.floor(Math.random()*cols.length)],
+  circ:Math.random()<.3}));
+ const t0=performance.now();
+ (function frame(t){ctx.clearRect(0,0,cv.width,cv.height);let alive=false;
+  ps.forEach(q=>{q.x+=q.vx+Math.sin((t-t0)/300+q.r)*1.1;q.y+=q.vy;q.r+=q.vr;
+   if(q.y<cv.height+30)alive=true;
+   ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.r);ctx.fillStyle=q.c;
+   if(q.circ){ctx.beginPath();ctx.arc(0,0,q.w/2,0,7);ctx.fill()}
+   else ctx.fillRect(-q.w/2,-q.h/2,q.w,q.h);
+   ctx.restore()});
+  if(alive&&t-t0<5200)requestAnimationFrame(frame);
+  else ctx.clearRect(0,0,cv.width,cv.height);})(t0);}
+function playSound(kind){if(muted)return;
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended')AC.resume();
+  if(kind==='correct'){tone(660,0,.14);tone(880,.11,.2)}
+  else if(kind==='wrong'){tone(196,0,.22,'square',.07);tone(147,.13,.3,'square',.07)}
+  else if(kind==='found'){tone(784,0,.12,'triangle',.2);tone(1047,.09,.16,'triangle',.2);tone(1319,.18,.24,'triangle',.16)}
+  else if(kind==='win'){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.13,.34,'triangle',.2))}
+ }catch(e){}}
+function shareResult(name){const t=`🏆 نتيجتي بمسابقة ${name} من مركز الطحان: ${S.points} نقطة و${S.stars} نجمة! جرّب تتحداني:`;open('https://wa.me/?text='+encodeURIComponent(t+' '+location.href),'_blank')}
+/* ===== Crossword =====
+   Coordinates: r = row (top→down), c = letter position.
+   Grid is dir=rtl, so c=0 is the rightmost column: أفقي words read right→left, عمودي top→down. */
+const CLUES={منزل:'مكان السكن والعائلة',دمشق:'عاصمة سوريا',جبل:'مرتفع صخري عالٍ',قطار:'وسيلة نقل تسير على سكة حديد',ثلج:'أبيض يتساقط في الشتاء',بحر:'ماء واسع مالح',وردة:'زهرة حمراء مشهورة',
+لغة:'وسيلة التواصل والكلام',ساعة:'تقيس الوقت',مسرح:'مكان العروض التمثيلية',نهر:'مجرى ماء عذب',عمل:'الجهد والشغل',سفينة:'وسيلة نقل في البحر',
+مسرح2:'',حديقة:'مكان أخضر للتنزه',شجرة:'نبات كبير له جذع وأغصان',قلم:'أداة الكتابة',سوريا:'بلدنا الحبيب',نور:'ضد الظلام'};
+const CW=[
+[['منزل',0,0,'H'],['دمشق',-1,0,'V'],['جبل',-2,3,'V'],['قطار',2,0,'H'],['ثلج',-2,1,'H'],['بحر',-1,3,'H'],['وردة',-2,5,'V']],
+[['لغة',0,0,'H'],['ثلج',-1,0,'V'],['ساعة',-3,2,'V'],['مسرح',-3,1,'H'],['نهر',-5,3,'V'],['عمل',-1,2,'H'],['سفينة',-5,0,'H']],
+[['نهر',0,0,'H'],['مسرح',-2,2,'V'],['حديقة',1,2,'H'],['شجرة',-2,6,'V'],['قلم',-2,0,'H'],['سوريا',-2,4,'V'],['نور',0,0,'V']]];
+let cwLevel=0,cwDone=false,cwWords=[],cwCells={},cwSel=null; // cwSel = word index
+const norm=s=>(s||'').trim().replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+CW.forEach((_,i)=>{const b=document.createElement('button');b.textContent='المستوى '+(i+1);b.onclick=()=>loadCross(i);$('cwLevels').appendChild(b)});
+function loadCross(i){cwLevel=i;cwDone=false;[...$('cwLevels').children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ const raw=CW[i];
+ let rs=[],cs=[];raw.forEach(([w,r,c,d])=>[...w].forEach((ch,j)=>{rs.push(r+(d==='V'?j:0));cs.push(c+(d==='H'?j:0))}));
+ const r0=Math.min(...rs),c0=Math.min(...cs),rows=Math.max(...rs)-r0+1,cols=Math.max(...cs)-c0+1;
+ cwWords=raw.map(([w,r,c,d])=>({w,r:r-r0,c:c-c0,d,clue:CLUES[w]||'',cells:[...w].map((ch,j)=>[r-r0+(d==='V'?j:0),c-c0+(d==='H'?j:0)])}));
+ cwCells={};
+ cwWords.forEach((wd,wi)=>wd.cells.forEach(([r,c],j)=>{const k=r+','+c;cwCells[k]=cwCells[k]||{r,c,answer:[...wd.w][j],words:[]};cwCells[k].words.push(wi)}));
+ /* classic numbering: scan rows top→bottom, right→left (c ascending = rightmost first in RTL) */
+ let num=0;const startNum={};
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+   const starts=cwWords.filter(wd=>wd.r===r&&wd.c===c);
+   if(starts.length){num++;starts.forEach(wd=>wd.num=num);startNum[r+','+c]=num}}
+ const g=$('cwGrid');g.innerHTML='';g.style.gridTemplateColumns=`repeat(${cols},var(--cs,48px))`;
+ g.style.setProperty('--cs',`min(${Math.floor(88/cols)}vw,52px)`);
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+   const div=document.createElement('div');const cell=cwCells[r+','+c];
+   if(!cell){div.className='cell black';g.appendChild(div);continue}
+   div.className='cell';div.dataset.key=r+','+c;
+   if(startNum[r+','+c]){const n=document.createElement('span');n.className='num';n.textContent=startNum[r+','+c];div.appendChild(n)}
+   const inp=document.createElement('input');inp.maxLength=1;inp.autocomplete='off';inp.setAttribute('aria-label','خلية '+r+' '+c);
+   inp.addEventListener('focus',()=>onCellFocus(r,c));
+   inp.addEventListener('click',()=>onCellClick(r,c));
+   inp.addEventListener('input',()=>onCellInput(r,c,inp));
+   inp.addEventListener('keydown',e=>onCellKey(e,r,c,inp));
+   div.appendChild(inp);cell.el=div;cell.inp=inp;g.appendChild(div)}
+ const mk=(wd,wi)=>{const b=document.createElement('button');b.className='clue';b.dataset.wi=wi;
+   b.innerHTML=`<span class="n">${wd.num}</span><span>${wd.clue} <span class="len">(${[...wd.w].length} حروف)</span></span>`;
+   b.onclick=()=>selectWord(wi,true);return b};
+ $('cluesH').innerHTML='';$('cluesV').innerHTML='';
+ cwWords.map((wd,wi)=>[wd,wi]).sort((a,b)=>a[0].num-b[0].num).forEach(([wd,wi])=>$(wd.d==='H'?'cluesH':'cluesV').appendChild(mk(wd,wi)));
+ $('cwMsg').textContent='املأ الشبكة ثم اضغط تحقق.';
+ selectWord(cwWords.findIndex(w=>w.d==='H'),false);updateCrossBar()}
+function cellAt(r,c){return cwCells[r+','+c]}
+function selectWord(wi,focus){cwSel=wi;const wd=cwWords[wi];
+ document.querySelectorAll('#cwGrid .cell').forEach(el=>el.classList.remove('hl'));
+ wd.cells.forEach(([r,c])=>cellAt(r,c).el.classList.add('hl'));
+ document.querySelectorAll('.clue').forEach(b=>b.classList.toggle('on',+b.dataset.wi===wi));
+ $('cwCurrent').innerHTML=`<b>${wd.num} ${wd.d==='H'?'أفقي ➡️':'عمودي ⬇️'}</b> — ${wd.clue} (${[...wd.w].length} حروف)`;
+ if(focus){const firstEmpty=wd.cells.map(([r,c])=>cellAt(r,c)).find(cl=>!cl.inp.value)||cellAt(wd.r,wd.c);firstEmpty.inp.focus();markActive(firstEmpty)}}
+function markActive(cell){document.querySelectorAll('#cwGrid .cell').forEach(el=>el.classList.remove('active'));if(cell)cell.el.classList.add('active')}
+let lastFocusKey='';
+function onCellFocus(r,c){const cell=cellAt(r,c);markActive(cell);
+ if(cwSel===null||!cell.words.includes(cwSel)){const wi=cell.words.find(w=>cwWords[w].d==='H')??cell.words[0];selectWord(wi,false);markActive(cell)}
+ lastFocusKey=r+','+c}
+function onCellClick(r,c){const cell=cellAt(r,c);
+ /* second tap on a crossing cell toggles direction */
+ if(cell.words.length>1&&cell.words.includes(cwSel)&&lastFocusKey===r+','+c&&document.activeElement===cell.inp){
+   const other=cell.words.find(w=>w!==cwSel);selectWord(other,false);markActive(cell)}}
+function onCellInput(r,c,inp){inp.value=inp.value.replace(/[^ء-ي]/g,'').slice(-1);
+ inp.classList.remove('good','bad');updateCrossBar();refreshClueDone();
+ if(inp.value&&cwSel!==null){const wd=cwWords[cwSel];const idx=wd.cells.findIndex(([rr,cc])=>rr===r&&cc===c);
+  if(idx>-1&&idx<wd.cells.length-1){const [nr,nc]=wd.cells[idx+1];cellAt(nr,nc).inp.focus()}}}
+function onCellKey(e,r,c,inp){
+ if(e.key==='Backspace'&&!inp.value&&cwSel!==null){const wd=cwWords[cwSel];const idx=wd.cells.findIndex(([rr,cc])=>rr===r&&cc===c);
+  if(idx>0){e.preventDefault();const [pr,pc]=wd.cells[idx-1];const p=cellAt(pr,pc);p.inp.focus();p.inp.value='';updateCrossBar();refreshClueDone()}}
+ const dirs={ArrowLeft:[0,1],ArrowRight:[0,-1],ArrowUp:[-1,0],ArrowDown:[1,0]}; /* RTL: left = next column visually */
+ if(dirs[e.key]){const [dr,dc]=dirs[e.key];const n=cellAt(r+dr,c+dc);if(n){e.preventDefault();n.inp.focus()}}}
+function refreshClueDone(){document.querySelectorAll('.clue').forEach(b=>{const wd=cwWords[+b.dataset.wi];
+ const done=wd.cells.every(([r,c],j)=>norm(cellAt(r,c).inp.value)===norm([...wd.w][j]));b.classList.toggle('done',done)})}
+function updateCrossBar(){const ins=Object.values(cwCells).map(cl=>cl.inp);$('cwBar').style.width=(ins.filter(i=>i.value).length/ins.length*100)+'%'}
+function checkCross(){const cells=Object.values(cwCells);let ok=0;
+ cells.forEach(cl=>{const good=norm(cl.inp.value)===norm(cl.answer);cl.inp.classList.toggle('good',good);cl.inp.classList.toggle('bad',!good);if(good)ok++});
+ refreshClueDone();
+ if(ok===cells.length&&!cwDone){cwDone=true;playSound('win');celebrate();award(100+cwLevel*50,3);$('cwMsg').textContent='🎉 أحسنت! أكملت المستوى وحصلت على '+(100+cwLevel*50)+' نقطة و3 نجوم. جرّب المستوى اللي بعده أو لعبة ثانية!'}
+ else{playSound(ok>0?'correct':'wrong');$('cwMsg').textContent=`أصبت ${ok} من ${cells.length} حرفاً. تابع!`}}
+function hintCross(){const cell=Object.values(cwCells).find(cl=>norm(cl.inp.value)!==norm(cl.answer));
+ if(cell){cell.inp.value=cell.answer;cell.inp.classList.add('good');S.points=Math.max(0,S.points-5);save();updateCrossBar();refreshClueDone();$('cwMsg').textContent='تلميح مقابل 5 نقاط 💡'}}
+loadCross(0);
+/* General quiz */
+const QUIZ=[
+[['ما عاصمة سوريا؟',['حلب','دمشق','حمص','اللاذقية'],1],['كم عدد أيام السنة الكبيسة؟',['365','366','364','360'],1],['ما أكبر كوكب في المجموعة الشمسية؟',['زحل','المريخ','المشتري','الأرض'],2],['ما لغة البرازيل الرسمية؟',['الإسبانية','البرتغالية','الفرنسية','الإنجليزية'],1],['كم ضلعاً للمثلث؟',['2','3','4','5'],1],['كم شهراً في السنة؟',['10','11','12','13'],2],['ما الحيوان الملقّب بسفينة الصحراء؟',['الحصان','الجمل','الفيل','الأسد'],1]],
+[['ما أطول نهر في أفريقيا؟',['الأمازون','النيل','الفرات','الدانوب'],1],['من رسم لوحة الموناليزا؟',['بيكاسو','دافنشي','فان غوخ','رامبرانت'],1],['ما العنصر الكيميائي رمزه O؟',['ذهب','أكسجين','حديد','فضة'],1],['في أي قارة تقع معظم أراضي مصر؟',['آسيا','أوروبا','أفريقيا','أمريكا'],2],['كم دقيقة في ثلاث ساعات؟',['120','150','180','210'],2],['ما أكبر محيطات العالم؟',['الأطلسي','الهندي','الهادئ','المتجمد الشمالي'],2],['كم ضلعاً للشكل السداسي؟',['5','6','7','8'],1]],
+[['ما أصغر دولة في العالم؟',['موناكو','الفاتيكان','مالطا','سان مارينو'],1],['ما سرعة الضوء تقريباً؟',['300 ألف كم/ث','150 ألف كم/ث','30 ألف كم/ث','مليون كم/ث'],0],['أي مدينة سورية تشتهر بقلعتها على تل؟',['حلب','درعا','طرطوس','إدلب'],0],['ما الغاز الذي تمتصه النباتات؟',['الأكسجين','النيتروجين','ثاني أكسيد الكربون','الهيدروجين'],2],['كم عدد ألوان قوس قزح؟',['5','6','7','8'],2],['ما أسرع حيوان بري؟',['الأسد','الفهد','الغزال','الحصان'],1],['ما عملة اليابان؟',['اليوان','الوون','الين','الروبية'],2]]];
+let qLevel=0,qIdx=0,qScore=0,qList=QUIZ[0];
+QUIZ.forEach((_,i)=>{const b=document.createElement('button');b.textContent='المستوى '+(i+1);b.onclick=()=>startQuiz(i);$('quizLevels').appendChild(b)});
+function startQuiz(i){qLevel=i;qList=QUIZ[i];qIdx=0;qScore=0;$('quizTitle').textContent='المعلومات العامة — المستوى '+(i+1);
+ [...$('quizLevels').children].forEach((b,j)=>b.classList.toggle('on',j===i));showQ()}
+function showQ(){const [q,opts]=qList[qIdx];$('quizMeta').textContent=`السؤال ${qIdx+1} من ${qList.length} • نقاط الجولة: ${qScore}`;$('quizQ').textContent=q;$('quizMsg').textContent='';$('nextBtn').style.display='none';$('quizBar').style.width=(qIdx/qList.length*100)+'%';
+ $('quizOpts').innerHTML='';opts.forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>answer(b,j);$('quizOpts').appendChild(b)})}
+function answer(btn,j){const correct=qList[qIdx][2];[...$('quizOpts').children].forEach((b,k)=>{b.disabled=true;if(k===correct)b.classList.add('right')});
+ if(j===correct){playSound('correct');qScore+=20;$('quizMsg').textContent='✅ إجابة صحيحة! +20 نقطة'}else{playSound('wrong');btn.classList.add('wrong');S.hearts=Math.max(0,S.hearts-1);save();$('quizMsg').textContent='❌ إجابة خاطئة، خسرت قلباً.'}
+ $('nextBtn').textContent=qIdx===qList.length-1?'عرض النتيجة 🏆':'السؤال التالي ←';$('nextBtn').style.display='inline-block'}
+function nextQ(){if(qIdx<qList.length-1){qIdx++;showQ()}else{const stars=qScore>=120?3:qScore>=80?2:qScore>=40?1:0;award(qScore,stars);playSound('win');celebrate();$('quizBar').style.width='100%';$('quizQ').textContent='🏆 انتهت الجولة!';$('quizOpts').innerHTML='';$('quizMeta').textContent='';$('quizMsg').textContent=`نتيجتك ${qScore} نقطة و${stars} نجوم. شاركها مع رفقاتك، وجرّب المستوى اللي بعده أو لعبة ثانية! 🎉`;$('nextBtn').style.display='none'}}
+startQuiz(0);
+
+/* ===== Word search: أفقي وعمودي ومائل، كلمة سر مختلفة بكل مستوى ===== */
+const WS=[{"grid": [["ح", "ن", "ي", "ق", "ك", "س"], ["ج", "ك", "د", "ل", "ت", "ي"], ["ا", "ح", "ا", "م", "ا", "ا"], ["د", "ر", "س", "ي", "ب", "ر"], ["ق", "ط", "ا", "ر", "ا", "ة"], ["م", "ك", "ت", "ب", "ة", "ت"]], "placed": [{"w": "حكايات", "cells": [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5]]}, {"w": "سيارة", "cells": [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5]]}, {"w": "كتاب", "cells": [[0, 4], [1, 4], [2, 4], [3, 4]]}, {"w": "قلم", "cells": [[0, 3], [1, 3], [2, 3]]}, {"w": "يد", "cells": [[0, 2], [1, 2]]}, {"w": "درس", "cells": [[3, 0], [3, 1], [3, 2]]}, {"w": "قطار", "cells": [[4, 0], [4, 1], [4, 2], [4, 3]]}, {"w": "مكتبة", "cells": [[5, 0], [5, 1], [5, 2], [5, 3], [5, 4]]}], "secret": "نجاح", "sec": [[0, 1], [1, 0], [2, 0], [2, 1]]}, {"grid": [["ا", "م", "س", "ن", "ك", "س", "م", "ا"], ["ق", "ل", "ت", "و", "ت", "ي", "ك", "ل"], ["ب", "ل", "م", "ر", "ا", "ا", "ت", "ج"], ["ع", "ل", "م", "د", "ب", "ر", "ب", "ا"], ["ق", "ط", "ا", "ر", "ر", "ة", "ا", "م"], ["ط", "ا", "ئ", "ر", "ة", "س", "ت", "ع"], ["ح", "ك", "ا", "ي", "ا", "ت", "ة", "ة"]], "placed": [{"w": "المدرسة", "cells": [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6]]}, {"w": "الجامعة", "cells": [[0, 7], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7]]}, {"w": "مكتبات", "cells": [[0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6]]}, {"w": "سيارة", "cells": [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5]]}, {"w": "كتاب", "cells": [[0, 4], [1, 4], [2, 4], [3, 4]]}, {"w": "نور", "cells": [[0, 3], [1, 3], [2, 3]]}, {"w": "علم", "cells": [[3, 0], [3, 1], [3, 2]]}, {"w": "قطار", "cells": [[4, 0], [4, 1], [4, 2], [4, 3]]}, {"w": "طائرة", "cells": [[5, 0], [5, 1], [5, 2], [5, 3], [5, 4]]}, {"w": "حكايات", "cells": [[6, 0], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5]]}], "secret": "مستقبل", "sec": [[0, 1], [0, 2], [1, 2], [1, 0], [2, 0], [2, 1]]}, {"grid": [["ا", "د", "م", "ع", "ك", "م", "ح", "ا", "ا"], ["ق", "ل", "ش", "ل", "ت", "د", "ك", "ل", "ل"], ["ف", "ن", "ت", "م", "ا", "ر", "ا", "ط", "م"], ["ق", "م", "ر", "خ", "ب", "س", "ي", "ا", "ك"], ["ق", "ط", "ا", "ر", "ص", "ة", "ا", "ئ", "ت"], ["س", "ي", "ا", "ر", "ة", "ص", "ت", "ر", "ب"], ["ج", "ا", "م", "ع", "ا", "ت", "ا", "ة", "ا"], ["ا", "ل", "م", "ن", "ح", "د", "ر", "ت", "ت"]], "placed": [{"w": "التخصصات", "cells": [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7]]}, {"w": "المكتبات", "cells": [[0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [6, 8], [7, 8]]}, {"w": "الطائرة", "cells": [[0, 7], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7]]}, {"w": "حكايات", "cells": [[0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6]]}, {"w": "مدرسة", "cells": [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5]]}, {"w": "كتاب", "cells": [[0, 4], [1, 4], [2, 4], [3, 4]]}, {"w": "علم", "cells": [[0, 3], [1, 3], [2, 3]]}, {"w": "فن", "cells": [[2, 0], [2, 1]]}, {"w": "قمر", "cells": [[3, 0], [3, 1], [3, 2]]}, {"w": "قطار", "cells": [[4, 0], [4, 1], [4, 2], [4, 3]]}, {"w": "سيارة", "cells": [[5, 0], [5, 1], [5, 2], [5, 3], [5, 4]]}, {"w": "جامعات", "cells": [[6, 0], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5]]}, {"w": "المنحدر", "cells": [[7, 0], [7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [7, 6]]}], "secret": "دمشق", "sec": [[0, 1], [0, 2], [1, 2], [1, 0]]}];
+let wsLevel=0,wsFound=new Set(),wsMistakes=0,wsDone=new Set(),wsAnchor=null,wsSel=[],wsDragging=false,wsFoundLines=[];
+WS.forEach((_,i)=>{const b=document.createElement('button');b.textContent='المستوى '+(i+1);b.onclick=()=>loadWS(i);$('wsLevels').appendChild(b)});
+function wsCellEl(r,c){return document.querySelector(`#wsGrid .wcell[data-r="${r}"][data-c="${c}"]`)}
+function loadWS(i){wsLevel=i;wsFound=new Set();wsFoundLines=[];wsMistakes=0;wsAnchor=null;wsSel=[];
+ [...$('wsLevels').children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ const L=WS[i],cols=L.grid[0].length,g=$('wsGrid');
+ g.style.gridTemplateColumns=`repeat(${cols},var(--ws,44px))`;
+ g.style.setProperty('--ws',Math.min(48,Math.floor((Math.min(innerWidth,560)-70)/cols))+'px');
+ g.innerHTML='';
+ L.grid.forEach((row,r)=>row.forEach((ch,c)=>{const d=document.createElement('div');
+  d.className='wcell';d.textContent=ch;d.dataset.r=r;d.dataset.c=c;d.setAttribute('role','gridcell');
+  d.addEventListener('pointerdown',e=>{e.preventDefault();wsDown(r,c)});
+  g.appendChild(d)}));
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('class','ws-lines');svg.id='wsLines';g.appendChild(svg);requestAnimationFrame(wsDrawLines);
+ $('wsWords').innerHTML=L.placed.map((p,j)=>`<span id="wsw${j}">${p.w}</span>`).join('');
+ $('wsSecret').className='ws-secret';$('wsSecret').textContent='';
+ $('wsMsg').textContent='';updateWSBar();}
+function updateWSBar(){$('wsBar').style.width=(wsFound.size/WS[wsLevel].placed.length*100)+'%'}
+function wsLine(a,b){const dr=Math.sign(b[0]-a[0]),dc=Math.sign(b[1]-a[1]);
+ const len=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));
+ if(len===0)return[a];
+ if(!(dr===0||dc===0||Math.abs(b[0]-a[0])===Math.abs(b[1]-a[1])))return null;
+ return Array.from({length:len+1},(_,j)=>[a[0]+dr*j,a[1]+dc*j]);}
+function wsPaint(){document.querySelectorAll('#wsGrid .wcell.sel').forEach(e=>e.classList.remove('sel'));
+ wsSel.forEach(([r,c])=>{const e=wsCellEl(r,c);if(e)e.classList.add('sel')});wsDrawLines()}
+function wsCenter(cell){const e=wsCellEl(cell[0],cell[1]);if(!e)return null;
+ return[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2]}
+function wsDrawLines(){const svg=$('wsLines'),g=$('wsGrid');if(!svg||!g)return;
+ svg.setAttribute('viewBox',`0 0 ${g.offsetWidth} ${g.offsetHeight}`);
+ svg.setAttribute('width',g.offsetWidth);svg.setAttribute('height',g.offsetHeight);
+ const mk=(cells,color,w,op)=>{if(!cells||cells.length<2)return'';
+  const a=wsCenter(cells[0]),b=wsCenter(cells[cells.length-1]);if(!a||!b)return'';
+  return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`};
+ svg.innerHTML=wsFoundLines.map(cells=>mk(cells,'#ffffff',11,.85)+mk(cells,'#16a34a',6,.95)).join('')
+  +(wsSel.length>1?mk(wsSel,'#ffffff',11,.8)+mk(wsSel,'#f59e0b',6,.95):'');}
+addEventListener('resize',()=>{if($('wsLines'))wsDrawLines()});
+function wsDown(r,c){
+ if(wsAnchor&&!(wsAnchor[0]===r&&wsAnchor[1]===c)){const line=wsLine(wsAnchor,[r,c]);
+  wsAnchor=null;if(line){wsSel=line;wsPaint();wsCheck();return}}
+ wsAnchor=[r,c];wsDragging=true;wsSel=[[r,c]];wsPaint();}
+document.addEventListener('pointermove',e=>{if(!wsDragging||!wsAnchor)return;
+ const el=document.elementFromPoint(e.clientX,e.clientY);
+ if(!el||!el.classList||!el.classList.contains('wcell'))return;
+ const line=wsLine(wsAnchor,[+el.dataset.r,+el.dataset.c]);
+ if(line){wsSel=line;wsPaint()}});
+document.addEventListener('pointerup',()=>{if(!wsDragging)return;wsDragging=false;
+ if(wsSel.length>1){wsAnchor=null;wsCheck()}});
+function wsCheck(){const L=WS[wsLevel],key=wsSel.map(x=>x.join(',')).sort().join('|');
+ const selLetters=wsSel.map(([r,c])=>L.grid[r][c]).join(''),revLetters=[...selLetters].reverse().join('');
+ const j=L.placed.findIndex((p,k)=>!wsFound.has(k)&&(p.cells.map(x=>x.join(',')).sort().join('|')===key||p.w===selLetters||p.w===revLetters));
+ if(j>=0){playSound('found');wsFound.add(j);const pts=10+wsLevel*5;award(pts,0);
+  wsSel.forEach(([r,c])=>wsCellEl(r,c).classList.add('found'));wsFoundLines.push(wsSel.slice());
+  $('wsw'+j).classList.add('done');updateWSBar();
+  $('wsMsg').textContent=`✅ لقيت «${L.placed[j].w}» +${pts} نقطة`;
+  if(wsFound.size===L.placed.length)wsWin();}
+ else if(wsSel.length>1){playSound('wrong');wsMistakes++;
+  if(wsMistakes%3===0){S.hearts=Math.max(0,S.hearts-1);save();
+   $('wsMsg').textContent='❌ مو هي الكلمة، خسرت قلباً. ركّز أكتر!'}
+  else $('wsMsg').textContent='❌ مو هي الكلمة، جرّب غيرها.'}
+ wsSel=[];setTimeout(wsPaint,350);}
+function wsWin(){playSound('win');celebrate();const L=WS[wsLevel];
+ L.grid.forEach((row,r)=>row.forEach((_,c)=>{const e=wsCellEl(r,c);
+  if(!e.classList.contains('found'))e.classList.add('faded')}));
+ L.sec.forEach(([r,c])=>{const e=wsCellEl(r,c);e.classList.remove('faded');e.classList.add('secret')});
+ const stars=wsMistakes===0?3:wsMistakes<=2?2:1;
+ if(!wsDone.has(wsLevel)){wsDone.add(wsLevel);award(30+wsLevel*10,stars)}
+ $('wsSecret').textContent=`🔑 كلمة السر هي: ${L.secret} — ربحت ${stars} نجوم!`;
+ $('wsSecret').classList.add('show');$('wsMsg').textContent='🏆 أحسنت! كشفت كل الكلمات وكلمة السر. جرّب المستوى اللي بعده أو لعبة ثانية!';}
+function hintWS(){const L=WS[wsLevel],j=L.placed.findIndex((_,k)=>!wsFound.has(k));
+ if(j<0)return;S.points=Math.max(0,S.points-5);save();
+ const[r,c]=L.placed[j].cells[0],e=wsCellEl(r,c);
+ e.classList.add('hintcell');setTimeout(()=>e.classList.remove('hintcell'),1600);
+ $('wsMsg').textContent=`💡 تلميح مقابل 5 نقاط: كلمة «${L.placed[j].w}» بتبدأ من الحرف المظلّل بالأزرق.`}
+loadWS(0);
+</script>
+<script>
+/* Motion v12 — Web Animations API: runs independently of CSS animation settings.
+   If the device asks for reduced motion we keep it slower/gentler, but still visible,
+   because Khaled explicitly asked for lively icons. */
+(function(){
+ var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+ document.documentElement.dataset.motion=reduced?'gentle':'full';
+ document.documentElement.dataset.motionVersion='12';
+ var A=reduced?0.55:1; /* amplitude factor */
+ function anim(sel,frames,dur,delay){
+   document.querySelectorAll(sel).forEach(function(el,i){
+     if(!el.animate)return;
+     el.getAnimations().forEach(function(a){a.cancel()});
+     el.animate(frames,{duration:dur*(reduced?1.6:1),delay:(delay||0)+i*180,iterations:Infinity,easing:'ease-in-out',direction:'alternate',fill:'both'});
+   });
+ }
+ function start(){
+   anim('.trophy',[
+     {transform:'translateY(0px) rotate(-2deg) scale(1)'},
+     {transform:'translateY('+(-14*A)+'px) rotate(2deg) scale('+(1+0.045*A)+')'}
+   ],1400,0);
+   anim('.ic-heart',[
+     {transform:'scale(1)',filter:'brightness(1)'},
+     {transform:'scale('+(1+0.42*A)+')',filter:'brightness(1.25) drop-shadow(0 0 9px #ff4d6d)'},
+     {transform:'scale(1.05)'},
+     {transform:'scale('+(1+0.3*A)+')',filter:'brightness(1.18) drop-shadow(0 0 8px #ff4d6d)'}
+   ],850,150);
+   anim('.ic-star',[
+     {transform:'scale(1) rotate(-8deg)',filter:'brightness(1)'},
+     {transform:'scale('+(1+0.42*A)+') rotate(20deg)',filter:'brightness(1.4) drop-shadow(0 0 11px #ffd84d)'}
+   ],1100,350);
+   anim('.ic-points',[
+     {transform:'translateY(2px) rotate(-8deg) scale(1)',filter:'brightness(1)'},
+     {transform:'translateY('+(-8*A)+'px) rotate(8deg) scale('+(1+0.22*A)+')',filter:'brightness(1.25) drop-shadow(0 5px 8px #f59e0b)'}
+   ],1050,550);
+   anim('.card .sticker',[
+     {transform:'translateY(0px) rotate(-1.4deg)'},
+     {transform:'translateY('+(-9*A)+'px) rotate(1.4deg)'}
+   ],1500,200);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ /* restart if page restored from back/forward cache (common on phones) */
+ addEventListener('pageshow',function(){setTimeout(start,60)});
+})();
+</script>
+
+<script>
+(function(){
+ var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+ document.querySelectorAll('.racing-card .wheel').forEach(function(w,i){
+   if(w.animate)w.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:reduced?1400:(i?380:460),iterations:Infinity,easing:'linear'});
+ });
+ var lines=document.querySelector('.racing-card .speedlines');
+ if(lines&&lines.animate)lines.animate([{backgroundPosition:'0 0'},{backgroundPosition:'-124px 0'}],{duration:reduced?1600:550,iterations:Infinity,easing:'linear'});
+})();
+let racingStarting=false;
+function startRacing(){
+ if(racingStarting)return;racingStarting=true;
+ const card=document.getElementById('racingCard');card.classList.add('rev');
+ card.querySelectorAll('.wheel').forEach(function(w){w.getAnimations().forEach(function(a){a.playbackRate=4})});
+ if(navigator.vibrate)navigator.vibrate([40,30,90]);
+ if(!muted){try{
+  AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended')AC.resume();
+  const t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+  o.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=950;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.08);
+  [55,110,75,165,90,230,125].forEach(function(v,i){o.frequency.setValueAtTime(v,t+i*.17);o2.frequency.setValueAtTime(v*1.5+3,t+i*.17)});
+  g.gain.exponentialRampToValueAtTime(.0001,t+1.35);
+  o.connect(f);o2.connect(f);f.connect(g);g.connect(AC.destination);
+  o.start(t);o2.start(t);o.stop(t+1.4);o2.stop(t+1.4);
+ }catch(e){}}
+ setTimeout(function(){location.href='https://altahhan-racing-preview.vercel.app/?v=1'},muted?350:1250);
+}
+document.getElementById('racingCard').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();startRacing()}});
+</script>
+</body></html>

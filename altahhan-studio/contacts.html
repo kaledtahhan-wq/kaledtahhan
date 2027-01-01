@@ -1,0 +1,228 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>أرقام واتساب — الطحّان Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#14532d 0,#052e22 48%,#02150f 100%);color:#f5efe0;min-height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding:36px 20px 64px}
+a.back{color:#f6c453;text-decoration:none;font-weight:700}
+h1{font-size:clamp(26px,4.5vw,38px);margin:14px 0 6px}h1 span{color:#e99b0c}
+.sub{color:#cfe3d8;line-height:1.8;margin:0 0 26px}
+.panel{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:24px;margin-bottom:20px;backdrop-filter:blur(10px)}
+label{font-weight:800;display:block;margin-bottom:10px}
+textarea,input[type=text],input[type=search]{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.28);color:#fff;font-size:16px;outline:none;font-family:inherit}
+textarea{min-height:130px;resize:vertical;line-height:1.9}
+textarea:focus,input:focus{border-color:#e99b0c}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+button{padding:13px 22px;border:0;border-radius:14px;background:linear-gradient(145deg,#f6c453,#e99b0c);color:#231600;font-size:15px;font-weight:800;cursor:pointer}
+button.ghost{background:rgba(255,255,255,.09);color:#f5efe0;border:1px solid rgba(255,255,255,.22)}
+button:disabled{opacity:.45;cursor:default}
+.msg{margin-top:12px;color:#f6c453;min-height:22px;line-height:1.7}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.stat{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 18px;text-align:center}
+.stat b{font-size:22px;color:#f6c453;display:block}.stat span{font-size:12px;color:#cfe3d8}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right;font-size:15px}
+th{color:#f6c453}.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+td button{padding:6px 12px;font-size:13px;border-radius:10px}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(233,155,12,.18);color:#f6c453;border:1px solid rgba(233,155,12,.4)}
+.empty{color:#9db8ab;text-align:center;padding:26px;line-height:1.9}
+.hint{color:#9db8ab;font-size:13px;line-height:1.9;margin-top:10px}
+</style></head><body><div class="wrap">
+<a class="back" href="/">← عودة إلى الاستوديو</a>
+<h1>أرقام <span>واتساب</span></h1>
+<p class="sub">الصق أرقام مَن راسلوك دفعة واحدة — بالاسم إن وُجد أو بدونه وبأي صيغة — فتُزال المكررات، ويُسمّى المجهول User مع آخر أربع خانات، ثم صدّر ملفاً تستورده في جهات اتصال Google فتتزامن الأسماء مع هاتفك. كل شيء يعمل داخل متصفحك، ولا يتصل بواتساب إطلاقاً.</p>
+
+<div class="panel"><label for="paste">لصق الأرقام دفعة واحدة</label>
+<textarea id="paste" placeholder="مثال:&#10;أحمد الحلبي 0991234567&#10;0955 666 777&#10;+963 944 111 222"></textarea>
+<div class="row"><button id="analyze">تحليل وإضافة</button><button class="ghost" id="sample">مثال للتجربة</button></div>
+<div class="msg" id="msg"></div>
+<p class="hint">صيغ مقبولة: 0991… أو ‎+963…‎ أو 00963… أو بأرقام عربية ٠٩٩١… — سطر لكل رقم، والاسم اختياري قبل الرقم أو بعده.</p></div>
+
+
+<div class="panel"><label for="importFile">استيراد ملف أرقام</label>
+<p class="hint" style="margin-top:0">اختر ملفاً صدّرته من أداة الأندرويد أو أي مصدر آخر بصيغة CSV أو vCard ‏(.vcf) أو TXT، فيُقرأ داخل متصفحك وتُدمج أرقامه مع الموجود وتُزال المكررات.</p>
+<div class="row"><input type="file" id="importFile" accept=".csv,.vcf,.vcard,.txt,text/csv,text/vcard,text/plain" style="flex:1;min-width:220px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.28);color:#fff;font-size:15px;font-family:inherit"></div>
+<div class="msg" id="msgImport"></div></div>
+
+<div class="panel"><label>إضافة رقم واحد</label>
+<div class="row" style="margin-top:0"><input type="text" id="oneName" placeholder="الاسم (اختياري)" style="flex:1;min-width:160px">
+<input type="text" id="oneNum" placeholder="الرقم" style="flex:1;min-width:160px"><button id="addOne">إضافة</button></div>
+<div class="msg" id="msg1"></div></div>
+
+<div class="panel">
+<div class="stats"><div class="stat"><b id="stTotal">0</b><span>جهة محفوظة</span></div>
+<div class="stat"><b id="stNew">0</b><span>لم تُصدَّر بعد</span></div>
+<div class="stat"><b id="stSaved">0</b><span>صُدّرت</span></div></div>
+<input type="search" id="search" placeholder="بحث بالاسم أو الرقم…">
+<div class="row"><button id="expVcf">تصدير vCard</button><button id="expCsv">تصدير CSV لجهات اتصال Google</button>
+<button class="ghost" id="copyList">نسخ القائمة</button><button class="ghost" id="clearSaved">حذف المصدّرة</button></div>
+<div id="list"></div>
+<p class="hint">التصدير يعلّم الجهات المصدّرة حتى لا تكررها في المرة القادمة. البيانات محفوظة في متصفح هذا الجهاز فقط.</p></div>
+</div>
+<script>
+const KEY='tahhan-contacts-v1';
+let contacts=[]; try{contacts=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){contacts=[]}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(contacts));render()}
+function normDigits(s){return s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))}
+function normalize(raw){
+ let d=normDigits(String(raw)).replace(/[^\d+]/g,'');
+ if(d.startsWith('00'))d='+'+d.slice(2);
+ if(d.startsWith('+'))d=d.slice(1);
+ if(d.startsWith('963'))d=d.slice(3);
+ if(d.startsWith('0'))d=d.slice(1);
+ if(!/^9\d{8}$/.test(d))return null;
+ return '+963'+d;
+}
+function parseLine(line){
+ const m=normDigits(line).match(/(\+?\d[\d\s\-()]{7,}\d)/);
+ if(!m)return null;
+ const num=normalize(m[1]); if(!num)return null;
+ let name=line.replace(m[1],'').replace(/[\-:،,|]/g,' ').replace(/\s+/g,' ').trim();
+ return {name,num};
+}
+function addContacts(items){
+ let added=0,dup=0;
+ for(const it of items){
+  if(contacts.some(c=>c.num===it.num)){dup++;continue}
+  const name=it.name||('User '+it.num.slice(-4));
+  contacts.push({name,num:it.num,saved:false,at:Date.now()});added++;
+ }
+ return {added,dup};
+}
+$('analyze').onclick=()=>{
+ const lines=$('paste').value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ const items=[],bad=[];
+ for(const l of lines){const p=parseLine(l); if(p)items.push(p); else bad.push(l)}
+ const r=addContacts(items); save();
+ $('msg').textContent=`أُضيف ${r.added} رقماً جديداً، وتخطّينا ${r.dup} مكرراً`+(bad.length?`، و${bad.length} سطراً لم يُفهم: ${bad.slice(0,3).join(' / ')}`:'')+'.';
+ if(r.added)$('paste').value='';
+};
+$('sample').onclick=()=>{$('paste').value='أحمد الحلبي 0991234567\n0955 666 777\n+963 944 111 222\nأحمد الحلبي 0991234567\n٠٩٣٣ ٤٤٤ ٥٥٥'};
+$('addOne').onclick=()=>{
+ const num=normalize($('oneNum').value);
+ if(!num){$('msg1').textContent='الرقم غير صحيح، تأكد منه.';return}
+ const r=addContacts([{name:$('oneName').value.trim(),num}]); save();
+ $('msg1').textContent=r.added?'أُضيف الرقم بنجاح.':'هذا الرقم موجود أصلاً، لم يُكرَّر.';
+ if(r.added){$('oneName').value='';$('oneNum').value=''}
+};
+function download(name,content,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function exportable(){const fresh=contacts.filter(c=>!c.saved);return fresh.length?fresh:contacts}
+$('expVcf').onclick=()=>{
+ const list=exportable(); if(!list.length)return;
+ const vcf=list.map(c=>`BEGIN:VCARD\r\nVERSION:3.0\r\nFN:${c.name}\r\nTEL;TYPE=CELL:${c.num}\r\nEND:VCARD`).join('\r\n');
+ download('tahhan-contacts.vcf',vcf,'text/vcard');
+ list.forEach(c=>c.saved=true);save();
+};
+$('expCsv').onclick=()=>{
+ const list=exportable(); if(!list.length)return;
+ const esc=s=>'"'+String(s).replace(/"/g,'""')+'"';
+ const csv='Name,Phone 1 - Type,Phone 1 - Value\n'+list.map(c=>[esc(c.name),'Mobile',c.num].join(',')).join('\n');
+ download('tahhan-contacts.csv','\ufeff'+csv,'text/csv;charset=utf-8');
+ list.forEach(c=>c.saved=true);save();
+};
+$('copyList').onclick=async()=>{
+ const txt=contacts.map(c=>`${c.name} ${c.num}`).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('msg').textContent='نُسخت القائمة كاملة.'}catch(e){$('msg').textContent='تعذّر النسخ من المتصفح.'}
+};
+$('clearSaved').onclick=()=>{contacts=contacts.filter(c=>!c.saved);save()};
+$('search').oninput=render;
+function render(){
+ $('stTotal').textContent=contacts.length;
+ $('stNew').textContent=contacts.filter(c=>!c.saved).length;
+ $('stSaved').textContent=contacts.filter(c=>c.saved).length;
+ const q=$('search').value.trim();
+ const list=contacts.filter(c=>!q||c.name.includes(q)||c.num.includes(q));
+ if(!list.length){$('list').innerHTML='<div class="empty">لا جهات بعد. الصق أرقامك في الأعلى أو جرّب «مثال للتجربة».</div>';return}
+ $('list').innerHTML='<table><tr><th>الاسم</th><th>الرقم</th><th>الحالة</th><th></th></tr>'+
+  list.map(c=>{const i=contacts.indexOf(c);return `<tr><td>${c.name.replace(/</g,'&lt;')}</td><td class="num">${c.num}</td><td>${c.saved?'<span class="badge">مصدّرة</span>':'جديدة'}</td><td><button class="ghost" onclick="renameC(${i})">تسمية</button> <button class="ghost" onclick="delC(${i})">حذف</button></td></tr>`}).join('')+'</table>';
+}
+window.renameC=i=>{const n=prompt('الاسم الجديد',contacts[i].name);if(n&&n.trim()){contacts[i].name=n.trim();save()}};
+window.delC=i=>{if(confirm('حذف '+contacts[i].name+'؟')){contacts.splice(i,1);save()}};
+
+function decodeQP(v){
+ try{const bytes=[];const t=v.replace(/=\r?\n/g,'');
+  for(let i=0;i<t.length;i++){if(t[i]==='='&&/^[0-9A-Fa-f]{2}$/.test(t.substr(i+1,2))){bytes.push(parseInt(t.substr(i+1,2),16));i+=2}else bytes.push(t.charCodeAt(i)&255)}
+  return new TextDecoder('utf-8').decode(new Uint8Array(bytes));}catch(e){return v}
+}
+function cleanName(n){return String(n||'').replace(/["']/g,'').replace(/\s+/g,' ').trim()}
+function parseVCard(text){
+ const lines=text.replace(/\r\n/g,'\n').replace(/\n[ \t]/g,'').split('\n');
+ const items=[];let cur=null,bad=0;
+ for(const line of lines){
+  if(/^BEGIN:VCARD/i.test(line)){cur={name:'',num:''};continue}
+  if(/^END:VCARD/i.test(line)){if(cur){const num=normalize(cur.num);if(num)items.push({name:cleanName(cur.name),num});else bad++;cur=null}continue}
+  if(!cur)continue;
+  const i=line.indexOf(':');if(i<0)continue;
+  const key=line.slice(0,i).toUpperCase();let val=line.slice(i+1).trim();
+  if(key.includes('ENCODING=QUOTED-PRINTABLE'))val=decodeQP(val);
+  if(key.startsWith('FN'))cur.name=val;
+  else if(key.startsWith('N')&&!cur.name)cur.name=val.split(';').filter(Boolean).reverse().join(' ');
+  else if(key.startsWith('TEL')&&!cur.num)cur.num=val.replace(/^tel:/i,'');
+ }
+ return {items,bad};
+}
+function splitCsvLine(line,delim){
+ const out=[];let cur='',q=false;
+ for(let i=0;i<line.length;i++){const c=line[i];
+  if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+  else if(c==='"')q=true;
+  else if(c===delim){out.push(cur.trim());cur=''}
+  else cur+=c;}
+ out.push(cur.trim());return out;
+}
+function parseCsv(text){
+ const lines=text.replace(/^\ufeff/,'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+ if(!lines.length)return {items:[],bad:0};
+ const delim=[';',',','\t'].sort((a,b)=>lines[0].split(b).length-lines[0].split(a).length)[0];
+ const rows=lines.map(l=>splitCsvLine(l,delim));
+ let nameIdx=-1,phoneIdx=-1,start=0;
+ const head=rows[0].map(h=>h.toLowerCase());
+ head.forEach((h,i)=>{
+  if(nameIdx<0&&/(^|\b)(name|fn|full name)(\b|$)|الاسم|اسم/.test(h))nameIdx=i;
+  if(phoneIdx<0&&/(phone|tel|mobile|number|الرقم|رقم|هاتف|جوال)/.test(h))phoneIdx=i;
+ });
+ if(nameIdx>=0||phoneIdx>=0)start=1;
+ const items=[];let bad=0;
+ for(let r=start;r<rows.length;r++){
+  const cells=rows[r];let num=null,used=-1;
+  const order=phoneIdx>=0?[phoneIdx,...cells.keys()].filter((v,i,a)=>a.indexOf(v)===i):[...cells.keys()];
+  for(const i of order){const n=normalize(cells[i]||'');if(n){num=n;used=i;break}}
+  if(!num){const p=parseLine(cells.join(' '));if(p){items.push(p);continue}bad++;continue}
+  let name=nameIdx>=0?cleanName(cells[nameIdx]):'';
+  if(!name||normalize(name)){const other=cells.find((c,i)=>i!==used&&c&&!normalize(c)&&/[^\d\s+\-()]/.test(c));name=cleanName(other||'')}
+  if(/^(name|phone|mobile|الاسم|الرقم)$/i.test(name))name='';
+  items.push({name,num});
+ }
+ return {items,bad};
+}
+function parseTxt(text){
+ const items=[];let bad=0;
+ for(const line of text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean)){
+  const p=parseLine(line);if(p)items.push(p);else bad++;
+ }
+ return {items,bad};
+}
+async function readImportFile(file){
+ const buf=await file.arrayBuffer();
+ let text=new TextDecoder('utf-8').decode(buf);
+ if((text.match(/\ufffd/g)||[]).length>3){try{text=new TextDecoder('windows-1256').decode(buf)}catch(e){}}
+ return text;
+}
+$('importFile').addEventListener('change',async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const text=await readImportFile(file);
+  const ext=(file.name.split('.').pop()||'').toLowerCase();
+  let r;
+  if(ext==='vcf'||ext==='vcard'||/BEGIN:VCARD/i.test(text))r=parseVCard(text);
+  else if(ext==='csv')r=parseCsv(text);
+  else r=parseTxt(text);
+  if(!r.items.length){$('msgImport').textContent='لم نجد أرقاماً صالحة في ملف «'+file.name+'». تأكد أن الصيغة CSV أو vCard أو TXT وأن الأرقام سورية بصيغة 09… أو ‎+963…‎.';return}
+  const res=addContacts(r.items);save();
+  $('msgImport').textContent=`استُورد ${res.added} رقماً جديداً من ملف «${file.name}»، وتخطّينا ${res.dup} مكرراً`+(r.bad?`، و${r.bad} سطراً أو بطاقة لم تُفهم`:'')+'.';
+ }catch(err){$('msgImport').textContent='تعذّرت قراءة الملف، جرّب ملفاً آخر بصيغة CSV أو vCard أو TXT.'}
+ e.target.value='';
+});
+render();
+</script></body></html>

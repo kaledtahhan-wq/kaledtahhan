@@ -1,0 +1,63 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>الطحّان Studio</title>
+<link rel="icon" href="/logo.png">
+<script>try{var t=localStorage.getItem('altahhan-studio-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg1:#0e4d38;--bg2:#083626;--bg3:#04231a;--text:#f5efe0;--muted:#9db8ab;--gold:#c9a86a;--card:rgba(255,255,255,.055);--border:rgba(255,255,255,.13);--iconbg:rgba(201,168,106,.16);--iconborder:rgba(201,168,106,.35)}
+html[data-theme="light"]{--bg1:#eaf6ef;--bg2:#dcefe4;--bg3:#cfe8da;--text:#0b3527;--muted:#41685a;--gold:#9a7a3f;--card:rgba(255,255,255,.72);--border:rgba(11,53,39,.16);--iconbg:rgba(154,122,63,.14);--iconborder:rgba(154,122,63,.4)}
+body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,var(--bg1) 0,var(--bg2) 48%,var(--bg3) 100%);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+.wrap{max-width:1120px;margin:0 auto;padding:42px 22px 64px}
+header{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.mark{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#e6d3a3,#c9a86a);box-shadow:0 18px 44px rgba(201,168,106,.28);flex:none}
+.mark img{width:100%;height:100%;object-fit:cover;display:block}
+h1{margin:0;font-size:clamp(30px,5vw,46px);letter-spacing:.2px}h1 span{color:var(--gold)}
+.topicons{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.topbtn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);cursor:pointer;transition:.25s;padding:0}
+.topbtn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,106,.55),transparent);margin:30px 0 34px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.app{display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none;color:inherit;text-align:center;padding:10px 4px;border-radius:26px;transition:.25s}
+.app:hover{transform:translateY(-4px)}
+.appico{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:44px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(10px);overflow:hidden;flex:none}
+.app:hover .appico{border-color:var(--gold)}
+.appico img{width:100%;height:100%;object-fit:cover;display:block}
+.appico svg{width:52px;height:52px;display:block}
+.appico.bell{background:linear-gradient(145deg,#38bdf8,#2563eb);border-color:rgba(56,189,248,.6);box-shadow:0 16px 38px rgba(37,99,235,.35)}
+.appname{font-size:17px;font-weight:800;line-height:1.55;overflow-wrap:break-word;max-width:100%}
+footer{margin-top:44px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9}
+@media(max-width:640px){
+.wrap{padding:26px 16px 48px}
+.mark{width:54px;height:54px;border-radius:17px}
+header{gap:12px}
+.topbtn{width:42px;height:42px;font-size:20px}
+.grid{grid-template-columns:repeat(2,1fr);gap:14px}
+.appico{width:82px;height:82px;border-radius:24px;font-size:38px}
+.appico svg{width:46px;height:46px}
+.appname{font-size:15px}
+}
+</style></head><body><div class="wrap">
+<header><div class="mark"><img src="/logo.png" alt="شعار مركز الطحّان"></div><h1>الطحّان <span>Studio</span></h1>
+<div class="topicons">
+<a class="topbtn" href="https://altahhan.vercel.app/" target="_blank" rel="noopener" title="موقع المركز" aria-label="موقع المركز">🌐</a>
+<button class="topbtn" id="themeBtn" type="button" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل الوضع الليلي والنهاري">💡</button>
+</div></header>
+<div class="rule"></div>
+<main class="grid">
+<a class="app" href="/tools.html"><span class="appico">🧰</span><span class="appname">أدوات Studio</span></a>
+<a class="app" href="/contacts.html"><span class="appico"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25D366" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.5L4 29l7.8-2c1.3.7 2.7 1 4.2 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3z"/><path fill="#fff" d="M23.3 19.1c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a9.7 9.7 0 0 1-4.8-4.2c-.4-.6.3-.6 1-2 .1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><span class="appname">أداة حفظ أرقام إلى واتساب</span></a>
+<a class="app" href="/svu-checker.html"><span class="appico"><img src="/assets/svu.webp" alt="شعار SVU الجامعة الافتراضية"></span><span class="appname">فحص الجامعة السورية الافتراضية SVU</span></a>
+<a class="app" href="/notifications.html"><span class="appico bell"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="6" width="26" height="34" rx="4" fill="#fff" opacity=".92"/><rect x="12" y="12" width="16" height="3.5" rx="1.75" fill="#2563eb"/><rect x="12" y="19" width="16" height="3.5" rx="1.75" fill="#38bdf8"/><rect x="12" y="26" width="10" height="3.5" rx="1.75" fill="#93c5fd"/><circle cx="34" cy="34" r="10" fill="#f59e0b"/><path d="M34 28a5 5 0 0 1 5 5c0 2 .8 3 1.6 3.8H27.4C28.2 36 29 35 29 33a5 5 0 0 1 5-5z" fill="#fff"/><circle cx="34" cy="39.5" r="1.8" fill="#fff"/></svg></span><span class="appname">منشئ صفحات الإشعارات</span></a>
+<a class="app" href="/usage.html"><span class="appico" style="font-size:34px;display:grid;place-items:center">📊</span><span class="appname">استهلاك Vercel الشهري</span></a>
+
+</main>
+<footer>الطحّان Studio — مساحة خاصة محمية بكلمة مرور<br>العلم مجاني… والدعاء بيكفيه</footer>
+</div>
+<script>
+document.getElementById('themeBtn').addEventListener('click',function(){
+var next=document.documentElement.dataset.theme==='light'?'dark':'light';
+document.documentElement.dataset.theme=next;
+try{localStorage.setItem('altahhan-studio-theme',next)}catch(e){}
+});
+</script>
+</body></html>

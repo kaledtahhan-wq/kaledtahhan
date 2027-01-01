@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تشييك إشعارات طلاب الافتراضية - مركز الطحان</title>
+<style>
+:root{--em:#0b3d2e;--em2:#0e6b4e;--ivory:#f7f3ea;--paper:#fffdf8;--ink:#17352a;--muted:#5f7268;--line:#e3ddcf;--champ:#c9a86a}
+*{box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--ivory);color:var(--ink);margin:0;padding:0 16px 48px;min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(22px,4.5vw,34px);margin:0;padding:34px 0 8px;color:var(--em);letter-spacing:.2px}
+h1::after{content:"";display:block;width:64px;height:3px;border-radius:3px;background:var(--champ);margin-top:14px}
+.note{color:var(--muted);line-height:1.9;max-width:760px}
+.warn{background:#fdf6e9;border:1px solid #ecdcb8;color:#6b5518;border-radius:16px;padding:12px 16px;line-height:1.8;font-size:14px}
+.toolbar{position:sticky;top:10px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0;padding:12px;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(11,61,46,.08)}
+.toolbar select{width:auto;margin:0}
+#rows{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){#rows{grid-template-columns:1fr 1fr}}
+@media(min-width:1120px){#rows{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-top:4px solid #cbd5cf;border-radius:22px;padding:20px;box-shadow:0 12px 32px rgba(11,61,46,.07)}
+.card.cat-review{border-top-color:#d9a441}.card.cat-confirmed{border-top-color:#1d9d63}.card.cat-unconfirmed{border-top-color:#d9534f}
+input,select{width:100%;min-height:50px;padding:12px 14px;margin:5px 0;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+input:focus,select:focus{outline:2px solid rgba(14,107,78,.35);border-color:var(--em2)}
+.phoneRow{display:flex;gap:8px;align-items:stretch}.phoneRow input{flex:1;direction:ltr;text-align:left}
+.wa{background:#1faa55;color:#fff;display:flex;align-items:center;justify-content:center;min-width:54px;border-radius:14px;font-size:22px;text-decoration:none;margin:5px 0}
+select.cat{font-weight:700}select.cat-review{background:#fdf3d7}select.cat-confirmed{background:#e2f4e8}select.cat-unconfirmed{background:#fde8e8}
+button{background:var(--em);color:#fff;border:0;padding:12px 18px;border-radius:14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:50px}
+button:hover{background:var(--em2)}button:disabled{opacity:.5}
+.save{background:#fff;color:var(--em);border:1.5px solid var(--em)}
+.save:hover{background:#eef5f0}
+.del{background:#fff;color:#b91c1c;border:1.5px solid #f0c9c9}.del:hover{background:#fdf0f0}
+.clear{background:#fff;color:#8a2b2b;border:1.5px solid #e8caca}.clear:hover{background:#fdf0f0}
+.cardBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cardBtns button{flex:1}
+.result{background:#f0f6f1;border:1px solid #dcebe0;border-radius:14px;padding:12px 14px;margin-top:12px;white-space:pre-wrap;line-height:1.8;font-size:14.5px}
+#savedMsg{color:var(--em2);font-weight:700}
+label{font-size:14px;color:var(--muted)}
+</style></head>
+<body><div class="wrap"><h1>تشييك إشعارات طلاب الجامعة الافتراضية</h1>
+<p class="note">أدخل اسم الطالب واسم المستخدم وكلمة المرور، واختر تصنيفه، ثم اضغط «حفظ البيانات». بعدها كل مرة تفتح الأداة تلقى الطلاب جاهزين وتضغط «تشغيل التشييك» فقط. يمكنك تعديل أي حقل بأي وقت ثم الحفظ من جديد.</p>
+<p class="warn">تنبيه أمان: عند الحفظ تُخزَّن البيانات مشفرة على خادم الاستديو المحمي بكلمة مرور، حتى تلقاها على أي جهاز بعد تسجيل الدخول. كلمات المرور لا تظهر لأحد غيرك.</p>
+<div class="toolbar">
+<button class="save" onclick="saveAll()">💾 حفظ البيانات</button>
+<button onclick="addRow()">+ إضافة طالب</button>
+<button onclick="runAll()" id="run">تشغيل التشييك</button>
+<button class="clear" onclick="clearAll()">مسح كل البيانات</button>
+<label>عرض: <select id="filter" onchange="applyFilter()">
+<option value="all">كل التصنيفات</option>
+<option value="review">قيد المراجعة</option>
+<option value="confirmed">مؤكد</option>
+<option value="unconfirmed">غير مؤكد</option>
+</select></label>
+<span id="savedMsg"></span>
+</div>
+<div id="rows"></div>
+<script>
+const KEY='svu-checker-students-v1';
+const rows=document.getElementById('rows');
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addRow(data){
+ data=data||{};
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=
+  '<input class="name" placeholder="اسم الطالب" oninput="paintWaCard(this)" value="'+esc(data.name)+'">'+
+  '<input class="user" placeholder="اسم المستخدم" autocomplete="off" value="'+esc(data.user)+'">'+
+  '<input class="pass" type="password" placeholder="كلمة المرور" autocomplete="off" value="'+esc(data.pass)+'">'+
+  '<div class="phoneRow"><input class="phone" type="tel" inputmode="tel" placeholder="رقم الهاتف 09xxxxxxxx" value="'+esc(data.phone)+'" oninput="paintWa(this)"><a class="wa" target="_blank" rel="noopener" title="فتح محادثة واتساب" aria-label="واتساب">💬</a></div>'+
+  '<label>التصنيف:<select class="cat" onchange="paintCat(this)">'+
+   '<option value="review">🟡 قيد المراجعة</option>'+
+   '<option value="confirmed">🟢 مؤكد</option>'+
+   '<option value="unconfirmed">🔴 غير مؤكد</option>'+
+  '</select></label>'+
+  '<div class="cardBtns"><button class="save" onclick="saveCard(this)">💾 حفظ هذا الطالب</button>'+
+  '<button class="del" onclick="delRow(this)">حذف الطالب</button></div>'+
+  '<div class="result">بانتظار التشغيل</div>';
+ rows.appendChild(d);
+ const sel=d.querySelector('.cat');
+ sel.value=['review','confirmed','unconfirmed'].includes(data.cat)?data.cat:'review';
+ paintCat(sel);
+ paintWa(d.querySelector('.phone'));
+ applyFilter();
+ return d;
+}
+function normPhone(v){let n=String(v||'').replace(/[^0-9]/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('0'))n='963'+n.slice(1);else if(n.startsWith('9')&&n.length===9)n='963'+n;return n}
+function paintWaCard(el){paintWa(el.closest('.card').querySelector('.phone'))}
+function paintWa(inp){const card=inp.closest('.card');const a=card.querySelector('.wa');const n=normPhone(inp.value);let href=n?('https://wa.me/'+n):'#';const last=card.dataset.lastText;if(n&&last){const name=card.querySelector('.name').value.trim();const msg='مرحباً '+name+' 👋 معك مركز الطحان. شيّكنا حسابك بالجامعة الافتراضية، وآخر إشعار وصلك: «'+last+'»'+(card.dataset.note?' ملاحظة التدقيق: '+card.dataset.note:'')+(card.dataset.action?' ⚠️ هالإشعار بيتطلب إجراء منك.':'')+' إذا بدك أي مساعدة أو توضيح، رد علينا هون.';href+='?text='+encodeURIComponent(msg)}a.href=href;a.style.opacity=n?'1':'.4';a.title=last?'إرسال آخر إشعار واتساب':'فتح محادثة واتساب';a.onclick=n?null:function(e){e.preventDefault();alert('أدخل رقم هاتف صحيح أولاً')}}
+function saveCard(btn){saveAll(true);const old=btn.textContent;btn.textContent='تم الحفظ ✓';setTimeout(()=>btn.textContent=old,2000)}
+function paintCat(sel){
+ const card=sel.closest('.card');
+ card.classList.remove('cat-review','cat-confirmed','cat-unconfirmed');
+ card.classList.add('cat-'+sel.value);
+ sel.classList.remove('cat-review','cat-confirmed','cat-unconfirmed');
+ sel.classList.add('cat-'+sel.value);
+ applyFilter();
+}
+function delRow(btn){
+ if(!confirm('حذف هذا الطالب من الأداة؟'))return;
+ btn.closest('.card').remove();
+ saveAll(true);
+}
+function collect(){
+ return [...document.querySelectorAll('.card')].map(c=>({
+  name:c.querySelector('.name').value.trim(),
+  user:c.querySelector('.user').value.trim(),
+  pass:c.querySelector('.pass').value,
+  phone:c.querySelector('.phone').value.trim(),
+  cat:c.querySelector('.cat').value
+ })).filter(s=>s.name||s.user||s.pass||s.phone);
+}
+async function saveAll(silent){
+ const data=collect();
+ try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+ try{
+  const r=await fetch('/api/students',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({students:data})});
+  const j=await r.json().catch(()=>({}));
+  if(!j.ok)throw 0;
+  if(!silent){const m=document.getElementById('savedMsg');m.textContent='تم الحفظ على الخادم ✓';setTimeout(()=>m.textContent='',3000)}
+ }catch(e){if(!silent)alert('حُفظ على هذا الجهاز فقط، تعذر الحفظ على الخادم')}
+}
+async function loadAll(){
+ try{
+  const r=await fetch('/api/students');const j=await r.json().catch(()=>({}));
+  if(j.ok&&Array.isArray(j.students)&&j.students.length){j.students.forEach(addRow);try{localStorage.setItem(KEY,JSON.stringify(j.students))}catch(e){}return}
+ }catch(e){}
+ try{
+  const data=JSON.parse(localStorage.getItem(KEY)||'[]');
+  if(Array.isArray(data)&&data.length){data.forEach(addRow);return}
+ }catch(e){}
+ addRow();addRow();addRow();
+}
+function clearAll(){
+ if(!confirm('مسح كل الطلاب وكلمات المرور من الخادم وهذا الجهاز؟'))return;
+ localStorage.removeItem(KEY);fetch('/api/students',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({students:[]})}).catch(()=>{});
+ rows.innerHTML='';
+ addRow();
+ document.getElementById('savedMsg').textContent='تم المسح ✓';
+}
+function applyFilter(){
+ const f=document.getElementById('filter').value;
+ document.querySelectorAll('.card').forEach(c=>{
+  c.style.display=(f==='all'||c.querySelector('.cat').value===f)?'':'none';
+ });
+}
+async function check(card){
+ const u=card.querySelector('.user').value.trim(),p=card.querySelector('.pass').value,out=card.querySelector('.result');
+ if(!u||!p){out.textContent='أدخل اسم المستخدم وكلمة المرور';return}
+ out.textContent='جار التشييك...';
+ try{
+  const r=await fetch('/api/svu-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&j.error!=='login'){out.textContent='انتهت جلسة الاستديو، سجل الدخول من جديد ثم أعد التشييك';return}
+  if(!j.ok){out.textContent=j.message||'تعذر التشييك، حاول بعد قليل';return}
+  if(j.empty){out.textContent='لا توجد إشعارات';return}
+  const m=j.last;
+  out.textContent='آخر إشعار ('+m.date+'):\n'+m.text+(m.checkerNote?'\nملاحظة التدقيق: '+m.checkerNote:'')+(m.requiresStudentAction?'\nيتطلب إجراء من الطالب':'');
+  card.dataset.lastText=m.text;card.dataset.note=m.checkerNote||'';card.dataset.action=m.requiresStudentAction?'1':'';paintWa(card.querySelector('.phone'));
+ }catch(e){out.textContent='تعذر الاتصال، تأكد من الإنترنت وحاول من جديد'}
+}
+async function runAll(){
+ const run=document.getElementById('run');run.disabled=true;
+ for(const c of document.querySelectorAll('.card')){
+  if(c.style.display==='none')continue;
+  await check(c);
+ }
+ run.disabled=false;
+}
+loadAll();
+</script></div></body></html>
