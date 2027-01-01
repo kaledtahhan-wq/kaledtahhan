@@ -117,6 +117,14 @@ td.t,th.t{text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.3p
 .adhanBig{display:block;width:100%;border:0;border-radius:20px;padding:22px;font-family:'Tajawal';font-size:26px;font-weight:900;cursor:pointer;min-height:84px;margin:0 0 14px;box-shadow:0 12px 30px #000a}
 .adhanBig.stop{background:linear-gradient(135deg,#f5c542,#d99a16);color:#3a2700}
 .adhanBig:active{transform:scale(.97)}
+.owlHome{position:fixed;top:8px;left:8px;padding:6px;z-index:99;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.owlHome img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #f5c542;display:block;box-shadow:0 8px 24px #0009,0 0 18px #f5c54240;opacity:1;transition:opacity .9s ease;animation:owlFloat 3.6s ease-in-out infinite}
+.owlHome.dim img{opacity:.45;box-shadow:0 4px 14px #0006}
+.owlHome:hover img,.owlHome:focus-visible img,.owlHome:active img{opacity:1}
+.owlHome .lbl{font-family:'Tajawal',sans-serif;font-size:10.5px;font-weight:800;color:#ffe9a8;background:rgba(6,35,26,.85);border:1px solid rgba(245,197,66,.65);border-radius:999px;padding:1px 7px;line-height:1.5;opacity:0;animation:owlOnce 3s ease .4s 1 forwards;pointer-events:none}
+@keyframes owlFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes owlOnce{0%{opacity:0;transform:translateY(-4px)}18%{opacity:1;transform:translateY(0)}75%{opacity:1}100%{opacity:0;transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.owlHome img{animation:none;transition:opacity .3s ease}}
 </style></head><body>
 <header><span class="moon" id="moonPhase" aria-label="هلال رمضان"></span><h1>رمضان كريم</h1><p class="sub">أوقات الصلاة بمحافظات سوريا وروزنامة رمضان بتوقيت دمشق</p></header>
 <div class="wrap">
@@ -591,4 +599,4 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 renderAdhanUI();registerAdhanSW();setInterval(checkAdhan,1000);checkAdhan();
 if(adhanCfg.enabled)scheduleAdhanNotifications();
 
-</script></body></html>
+</script><a class="owlHome" id="owlHome" href="https://altahhan.vercel.app/" aria-label="موقعنا — مركز الطحان"><img src="assets/owl.webp?v=24" alt="بومة مركز الطحان" width="38" height="38"><span class="lbl">موقعنا</span></a><script>setTimeout(()=>document.getElementById("owlHome").classList.add("dim"),3000)</script></body></html>
